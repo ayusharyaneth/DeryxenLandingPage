@@ -130,7 +130,7 @@ function DevelopmentStatus() {
       <div className="section-index">03 <span /> DEVELOPMENT STATUS</div>
       <div className="status-layout">
         <div className="status-copy">
-          <h2 id="status-heading">Built in the open.<br /><span>Still taking shape.</span></h2>
+          <h2 id="status-heading">Documented in the open.<br /><span>Still taking shape.</span></h2>
           <p>Deryxen is at an early stage. The public repository currently documents the product direction and contribution guidance; the application implementation and release process have not yet been published.</p>
           <div className="status-actions">
             <a className="button button-primary" href={REPOSITORY_URL} target="_blank" rel="noreferrer">Follow development <ArrowUpRight size={16} /></a>
