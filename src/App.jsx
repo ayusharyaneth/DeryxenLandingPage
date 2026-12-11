@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 
 const REPOSITORY_URL = 'https://github.com/ayusharyaneth/Deryxen';
-const README_URL = REPOSITORY_URL + '/blob/main/README.md#overview';
+const README_URL = REPOSITORY_URL + '/blob/main/README.md';
 const CHANGELOG_URL = REPOSITORY_URL + '/blob/main/CHANGELOG.md';
 
 const plannedAreas = [
