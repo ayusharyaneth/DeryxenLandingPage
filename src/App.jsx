@@ -20,7 +20,7 @@ const plannedAreas = [
 const projectFacts = [
   ['Project stage', 'Early development'],
   ['Target platform', 'Windows'],
-  ['Language direction', 'Rust'],
+  ['Language direction', 'Rust (intended)'],
   ['Public application build', 'Not available'],
   ['Installer / release', 'Not published'],
   ['UI framework', 'To be determined'],
@@ -138,7 +138,7 @@ function DevelopmentStatus() {
           </div>
         </div>
         <div className="status-panel">
-          <div className="status-panel-head"><span>PROJECT RECORD</span><span className="status-panel-state"><i /> CURRENT</span></div>
+          <div className="status-panel-head"><span>PROJECT RECORD</span><span className="status-panel-state"><i /> DOCUMENTED</span></div>
           <dl>
             {projectFacts.map(([label, value]) => (
               <div className="fact-row" key={label}><dt>{label}</dt><dd>{value}</dd></div>
@@ -166,6 +166,7 @@ export default function App() {
     root.classList.toggle('theme-dark', theme === 'dark');
     root.classList.toggle('theme-light', theme === 'light');
     root.style.colorScheme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#09090b' : '#fafafa');
     try { localStorage.setItem('deryxen-theme', theme); }
     catch { /* The page remains usable when storage is unavailable. */ }
   }, [theme]);
