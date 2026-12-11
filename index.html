@@ -2,17 +2,34 @@
 <html lang="en" class="theme-dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#09090b" />
-    <meta name="description" content="Deryxen — Shape your desktop. Your way. A customizable Windows desktop experience." />
+    <meta name="description" content="Deryxen is a Windows desktop customization project exploring a more personal workspace with a configurable application dock, useful widgets and system insights." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Deryxen — Shape your desktop. Your way." />
-    <meta property="og:description" content="A more personal Windows desktop. Explore the vision behind Deryxen." />
-    <title>Deryxen — Shape your desktop. Your way.</title>
+    <meta property="og:title" content="Deryxen — Your desktop, on your terms." />
+    <meta property="og:description" content="A Windows desktop customization project in early development. Explore the product direction and follow along on GitHub." />
+    <meta property="og:url" content="https://deryxen.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Deryxen — Your desktop, on your terms." />
+    <meta name="twitter:description" content="A more personal Windows desktop. Explore the direction behind Deryxen." />
+    <title>Deryxen — Your desktop, on your terms.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2309090b'/%3E%3Cpath d='M8 27 20 9l12 18M13 21h14' fill='none' stroke='%2338bdf8' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2309090b'/%3E%3Cpath d='M8 27 20 9l12 18M13 21h14' fill='none' stroke='%2338bdf8' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <script>
+      try {
+        if (localStorage.getItem('deryxen-theme') === 'light') {
+          document.documentElement.classList.replace('theme-dark', 'theme-light');
+        }
+      } catch {
+        // Keep the default dark theme when storage is unavailable.
+      }
+    </script>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
