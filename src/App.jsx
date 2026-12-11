@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Activity, Command, Dock, Github, Keyboard, Laptop, Layers3, Menu, Monitor, Moon, Palette, PanelsTopLeft, Sparkles, Sun, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Activity, Command, Code2, Dock, Keyboard, Laptop, Layers3, Menu, Monitor, Moon, Palette, PanelsTopLeft, Sparkles, Sun, X } from 'lucide-react';
 
 const repoUrl = 'https://github.com/ayusharyaneth/Deryxen';
 const features = [
@@ -75,7 +75,7 @@ export default function App() {
         <p className="planned-note"><span/> These are planned areas of the product. Functionality and scope may evolve during development.</p>
       </section>
       <section className="principles-section section-wrap" id="principles"><Reveal><div className="section-kicker">03 <span/> DESIGN PRINCIPLES</div><h2>Simple ideas.<br/><em>Thoughtful details.</em></h2></Reveal><div className="principle-list">{principles.map(([num,title,text],i)=><Reveal key={num} delay={i*.07} className="principle-row"><span className="principle-num">{num}</span><h3>{title}</h3><p>{text}</p><ArrowUpRight size={16}/></Reveal>)}</div></section>
-      <section className="closing-section section-wrap"><Reveal><div className="closing-card"><div className="closing-orbit" aria-hidden="true"/><div className="section-kicker">04 <span/> FOLLOW THE PROJECT</div><h2>A more personal<br/><em>desktop starts here.</em></h2><p>Follow Deryxen as the idea takes shape. Development updates and future releases will be shared on GitHub.</p><div className="closing-actions"><a className="button button-primary" href={repoUrl} target="_blank" rel="noreferrer">Explore the repository <ArrowUpRight size={16}/></a><span><Github size={15}/> Open source project</span></div></div></Reveal></section>
+      <section className="closing-section section-wrap"><Reveal><div className="closing-card"><div className="closing-orbit" aria-hidden="true"/><div className="section-kicker">04 <span/> FOLLOW THE PROJECT</div><h2>A more personal<br/><em>desktop starts here.</em></h2><p>Follow Deryxen as the idea takes shape. Development updates and future releases will be shared on GitHub.</p><div className="closing-actions"><a className="button button-primary" href={repoUrl} target="_blank" rel="noreferrer">Explore the repository <ArrowUpRight size={16}/></a><span><Code2 size={15}/> Open source project</span></div></div></Reveal></section>
     </main>
     <footer className="site-footer section-wrap"><div className="footer-main"><Brand footer/><span className="footer-tagline">Shape your desktop. Your way.</span><a href="#top" className="back-top">Back to top <ArrowUpRight size={14}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Deryxen</span><span>Made with intention. <span className="footer-accent">✳</span></span><a href={repoUrl} target="_blank" rel="noreferrer">Source repository <ArrowUpRight size={12}/></a></div></footer>
   </div>;
