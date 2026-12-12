@@ -12,7 +12,10 @@ function ThemeToggle({ theme, onToggle }) {
     <button
       className="icon-btn"
       type="button"
-      onClick={onToggle}
+      onClick={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        onToggle({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+      }}
       aria-label={label}
       title={label}
     >
@@ -127,6 +130,10 @@ export default function Header({ theme, onToggleTheme }) {
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
+
+        {open && (
+          <div className="nav-scrim" aria-hidden="true" onClick={() => setOpen(false)} />
+        )}
       </div>
     </header>
   );

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import AreasSection from './components/AreasSection';
 import ClosingSection from './components/ClosingSection';
 import Footer from './components/Footer';
@@ -21,7 +22,7 @@ function readStoredTheme() {
 export default function App() {
   const [theme, setTheme] = useState(readStoredTheme);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('theme-dark', theme === 'dark');
     root.classList.toggle('theme-light', theme === 'light');
@@ -29,7 +30,9 @@ export default function App() {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', theme === 'dark' ? '#09090b' : '#fafafa');
+  }, [theme]);
 
+  useEffect(() => {
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {
@@ -37,14 +40,47 @@ export default function App() {
     }
   }, [theme]);
 
+  const toggleTheme = (origin) => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!document.startViewTransition || reduceMotion || !origin) {
+      setTheme(next);
+      return;
+    }
+
+    const root = document.documentElement;
+    const { x, y } = origin;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    root.style.setProperty('--theme-x', `${x}px`);
+    root.style.setProperty('--theme-y', `${y}px`);
+    root.style.setProperty('--theme-r', `${radius}px`);
+
+    try {
+      const transition = document.startViewTransition(() => {
+        flushSync(() => setTheme(next));
+      });
+      transition.finished
+        .catch(() => {})
+        .finally(() => {
+          root.style.removeProperty('--theme-x');
+          root.style.removeProperty('--theme-y');
+          root.style.removeProperty('--theme-r');
+        });
+    } catch {
+      setTheme(next);
+    }
+  };
+
   return (
     <div className="site" id="top">
       <a className="skip-link" href="#main">Skip to content</a>
 
-      <Header
-        theme={theme}
-        onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
-      />
+      <Header theme={theme} onToggleTheme={toggleTheme} />
 
       <main id="main">
         <Hero />
