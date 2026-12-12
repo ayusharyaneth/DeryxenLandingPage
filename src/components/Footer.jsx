@@ -18,7 +18,7 @@ export default function Footer() {
           <div className="footer-brand">
             <Brand />
             <p className="footer-tagline">
-              A more personal Windows desktop.
+              Shape your desktop. Your way.
               <br />
               In early development.
             </p>
