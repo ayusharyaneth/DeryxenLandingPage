@@ -36,8 +36,8 @@
 
   --text: #f4f4f5;
   --text-2: #a1a1aa;
-  --text-3: #71717a;
-  --text-4: #52525b;
+  --text-3: #8f8f98;
+  --text-4: #7a7a82;
 
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.12);
@@ -67,8 +67,8 @@
 
   --text: #18181b;
   --text-2: #52525b;
-  --text-3: #71717a;
-  --text-4: #a1a1aa;
+  --text-3: #5f5f68;
+  --text-4: #71717a;
 
   --border: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.12);
@@ -513,6 +513,11 @@ html:active-view-transition * {
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1;
+}
+
+.brand-mark svg {
+  width: 12px;
+  height: 14px;
 }
 
 .primary-nav {
