@@ -29,9 +29,9 @@ export default function Hero() {
             <span className="eyebrow-mark" aria-hidden="true" />
             <span className="eyebrow-text">Deryxen</span>
             <span className="eyebrow-divider" aria-hidden="true">/</span>
-            <span className="eyebrow-status">Windows desktop workspace</span>
+            <span className="eyebrow-status">Windows 10/11 desktop dock</span>
             <span className="eyebrow-divider" aria-hidden="true">/</span>
-            <span className="eyebrow-status">Early development</span>
+            <span className="eyebrow-status">Rust + Tauri 2 · Early development</span>
           </motion.p>
 
           <h1 className="hero-title" id="hero-title">
@@ -46,9 +46,9 @@ export default function Hero() {
           <div className="hero-subgrid">
             <motion.div className="hero-copy" {...enterProps(0.2, 14)}>
               <p className="hero-lead">
-                Deryxen brings your applications, glanceable widgets, and system insights into one
-                considered Windows workspace — shape how it looks, what it shows, and how it works
-                around you.
+                Deryxen brings application launching, running tasks, lazy system modules, and live
+                personalization into one cohesive Windows workspace — built on a pure Rust core
+                with an unhurried, focused interface.
               </p>
 
               <div className="hero-actions">
@@ -58,12 +58,12 @@ export default function Hero() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <span>Follow on GitHub</span>
+                  <span>Explore repository</span>
                   <span className="btn-split-meta">MIT</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
                 <a className="btn btn-secondary" href="#interface">
-                  Explore workbench <ArrowDown size={15} aria-hidden="true" />
+                  Explore interface <ArrowDown size={15} aria-hidden="true" />
                 </a>
               </div>
             </motion.div>
@@ -71,19 +71,19 @@ export default function Hero() {
             <motion.dl className="hero-facts" {...enterProps(0.26, 14)}>
               <div>
                 <dt>Platform</dt>
-                <dd>Windows</dd>
+                <dd>Windows 10/11 x64</dd>
               </div>
               <div>
-                <dt>Language</dt>
-                <dd>Rust (intended)</dd>
+                <dt>Core &amp; shell</dt>
+                <dd>Rust + Tauri 2</dd>
               </div>
               <div>
-                <dt>Status</dt>
-                <dd>Early development</dd>
+                <dt>Implementation</dt>
+                <dd>Working dock (source)</dd>
               </div>
               <div>
-                <dt>Builds</dt>
-                <dd>Not yet public</dd>
+                <dt>Releases</dt>
+                <dd>No installer yet</dd>
               </div>
             </motion.dl>
           </div>
@@ -91,7 +91,7 @@ export default function Hero() {
 
         <motion.div className="hero-stage-wrap" {...enterProps(0.3, 18)}>
           <div className="hero-annotation" aria-hidden="true">
-            <span>Try the dock &amp; focus</span>
+            <span>Switch views or click the dock</span>
             <svg viewBox="0 0 64 28" fill="none">
               <path
                 d="M4 6 C22 4, 38 12, 56 22 M50 23 L57 23 L54 16"
@@ -110,16 +110,16 @@ export default function Hero() {
             <CircleDot size={15} strokeWidth={1.8} />
           </span>
           <p className="availability-copy">
-            <strong>No public build yet.</strong> Deryxen is in early development; the public
-            repository documents the product direction, not released software.
+            <strong>Source build only — no public installer yet.</strong> The dock, 9-tab settings,
+            and core modules build from source on Windows 10/11 x64; a signed release is still ahead.
           </p>
           <a
             className="availability-link"
-            href={LINKS.readme}
+            href={LINKS.build}
             target="_blank"
             rel="noreferrer"
           >
-            Project details <ArrowUpRight size={14} aria-hidden="true" />
+            Build &amp; parity docs <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
       </div>

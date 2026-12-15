@@ -5,16 +5,16 @@ import SectionHead from './SectionHead';
 
 const CLARITY = [
   {
-    label: 'Documented',
-    text: 'Product direction, design principles and contribution guidance.',
+    label: 'Working (source)',
+    text: 'Cargo workspace, frameless Windows dock, running tasks, 9-tab live settings with search, and JSON config persistence.',
   },
   {
-    label: 'Planned',
-    text: 'Five connected areas of the desktop experience.',
+    label: 'Partial',
+    text: 'Lazy Clock, CPU, RAM, and Net modules, transform icon effects, tray menu, and per-monitor DPI sizing.',
   },
   {
-    label: 'Not yet available',
-    text: 'Application build, installer and public release.',
+    label: 'Not yet released',
+    text: 'Signed Windows installer, theme packs, Recycler/Email/Weather modules, and ARM64 builds.',
   },
 ];
 
@@ -27,12 +27,12 @@ export default function StatusSection() {
             index="04"
             label="Development status"
             id="status-title"
-            title={<>Built in the open.<br />{' '}Documented honestly.</>}
+            title={<>Built in the open.<br />{' '}Tracked honestly.</>}
           />
           <p className="status-lead">
-            Deryxen is at an early stage. The public repository currently documents the product
-            direction and contribution guidance; the application implementation and release
-            process have not been published.
+            Deryxen is in active early development (v0.1.0). The Rust core, platform integrations,
+            and Tauri 2 interface build from source for Windows 10/11 x64 — while a public
+            installer and remaining parity modules are still ahead.
           </p>
 
           <ul className="status-clarity">
@@ -55,11 +55,19 @@ export default function StatusSection() {
             </a>
             <a
               className="text-link"
+              href={LINKS.architecture}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Architecture docs <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <a
+              className="text-link"
               href={LINKS.changelog}
               target="_blank"
               rel="noreferrer"
             >
-              Read the changelog <ArrowUpRight size={15} aria-hidden="true" />
+              Changelog <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -67,7 +75,7 @@ export default function StatusSection() {
         <Reveal className="record">
           <div className="record-head">
             <span>Project record</span>
-            <span className="record-state"><i aria-hidden="true" /> Early development</span>
+            <span className="record-state"><i aria-hidden="true" /> v0.1.0 · Early development</span>
           </div>
 
           <dl className="record-list">
@@ -80,7 +88,7 @@ export default function StatusSection() {
           </dl>
 
           <div className="record-foot">
-            <span>Source: public project repository</span>
+            <span>Source: ayusharyaneth/Deryxen</span>
             <a
               href={LINKS.repository}
               target="_blank"

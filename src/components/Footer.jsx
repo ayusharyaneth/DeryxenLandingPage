@@ -4,6 +4,9 @@ import Brand from './Brand';
 
 const FOOTER_LINKS = [
   { label: 'Repository', href: LINKS.repository },
+  { label: 'Architecture', href: LINKS.architecture },
+  { label: 'Parity matrix', href: LINKS.parity },
+  { label: 'Build guide', href: LINKS.build },
   { label: 'Changelog', href: LINKS.changelog },
   { label: 'Contributing', href: LINKS.contributing },
   { label: 'MIT license', href: LINKS.license },
@@ -20,7 +23,7 @@ export default function Footer() {
             <p className="footer-tagline">
               Shape your desktop. Your way.
               <br />
-              In early development.
+              Windows 10/11 · Rust + Tauri 2 · MIT
             </p>
           </div>
 
@@ -35,7 +38,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Deryxen</span>
-          <span>Windows · Rust direction · Early development</span>
+          <span>Windows 10/11 x64 · Rust + Tauri 2 · Source build</span>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>

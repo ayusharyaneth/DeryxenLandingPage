@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import { Activity } from 'lucide-react';
+import { Activity, Clock } from 'lucide-react';
 
 export default function GlanceStudy() {
-  const [quiet, setQuiet] = useState(true);
-  const [brightness, setBrightness] = useState(70);
+  const [lazyModules, setLazyModules] = useState(true);
+  const [opacity, setOpacity] = useState(82);
 
   return (
     <div className="study-stage">
       <div className="stage-head">
-        <span>Desktop surfaces</span>
+        <span>Lazy dock modules</span>
         <span>Study / 02</span>
       </div>
 
@@ -16,59 +16,70 @@ export default function GlanceStudy() {
         <div className="insight-panel">
           <div className="panel-head">
             <Activity size={12} strokeWidth={1.8} aria-hidden="true" />
-            <span>System insights</span>
+            <span>System meters</span>
           </div>
 
-          <ul className="meters" aria-label="Illustrative system activity">
+          <ul className="meters" aria-label="Illustrative dock module activity">
             <li>
-              <span>Processor</span>
-              <span className="meter" aria-hidden="true"><i style={{ width: '58%' }} /></span>
+              <span>CPU meter</span>
+              <span className="meter" aria-hidden="true">
+                <i style={{ width: lazyModules ? '46%' : '12%' }} />
+              </span>
             </li>
             <li>
-              <span>Memory</span>
-              <span className="meter" aria-hidden="true"><i style={{ width: '42%' }} /></span>
+              <span>RAM usage</span>
+              <span className="meter" aria-hidden="true">
+                <i style={{ width: lazyModules ? '61%' : '18%' }} />
+              </span>
             </li>
             <li>
-              <span>Storage</span>
-              <span className="meter" aria-hidden="true"><i style={{ width: '71%' }} /></span>
+              <span>Net I/O</span>
+              <span className="meter" aria-hidden="true">
+                <i style={{ width: lazyModules ? '34%' : '8%' }} />
+              </span>
             </li>
           </ul>
 
-          <p className="panel-note">Illustrative values</p>
+          <p className="panel-note">
+            <Clock size={10} aria-hidden="true" style={{ display: 'inline', marginRight: 5 }} />
+            Clock · CPU · RAM · Net
+          </p>
         </div>
 
         <div className="widget-stack">
           <div className="widget">
             <div className="widget-row">
-              <span>Do not disturb</span>
+              <span>Lazy polling</span>
               <button
                 type="button"
                 className="switch"
                 role="switch"
-                aria-checked={quiet}
-                aria-label="Do not disturb preview"
-                onClick={() => setQuiet((value) => !value)}
+                aria-checked={lazyModules}
+                aria-label="Lazy module polling preview"
+                onClick={() => setLazyModules((value) => !value)}
               >
                 <span className="switch-thumb" />
               </button>
             </div>
-            <span className="widget-note">{quiet ? 'On · quiet workspace' : 'Off · notifications allowed'}</span>
+            <span className="widget-note">
+              {lazyModules ? 'Active · modules docked' : 'Idle · zero polling cost'}
+            </span>
           </div>
 
           <div className="widget">
             <div className="widget-row">
-              <span>Display brightness</span>
-              <span className="widget-value">{brightness}%</span>
+              <span>Dock surface opacity</span>
+              <span className="widget-value">{opacity}%</span>
             </div>
             <input
               className="range"
               type="range"
-              min="20"
+              min="45"
               max="100"
-              step="5"
-              value={brightness}
-              aria-label="Display brightness preview"
-              onChange={(event) => setBrightness(Number(event.target.value))}
+              step="1"
+              value={opacity}
+              aria-label="Dock surface opacity preview"
+              onChange={(event) => setOpacity(Number(event.target.value))}
             />
           </div>
         </div>
@@ -76,7 +87,7 @@ export default function GlanceStudy() {
 
       <div className="stage-foot">
         <span>Illustrative values</span>
-        <span>Not live system data</span>
+        <span>Only polls when docked</span>
       </div>
     </div>
   );

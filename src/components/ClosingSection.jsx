@@ -7,22 +7,25 @@ export default function ClosingSection() {
     <section className="closing" aria-labelledby="closing-title">
       <div className="container">
         <Reveal className="closing-frame">
+          <span className="crosshair crosshair-tl" aria-hidden="true" />
+          <span className="crosshair crosshair-tr" aria-hidden="true" />
+
           <div className="closing-card">
             <p className="section-index">
               <span className="idx-num">05</span>
               <span className="idx-slash" aria-hidden="true">/</span>
-              <span>Follow the project</span>
+              <span>Follow the repository</span>
             </p>
 
             <h2 id="closing-title">
-              A clearer desktop
+              A calmer Windows desktop,
               <br />{' '}
-              <span className="accent-text">starts with an idea.</span>
+              <span className="accent-text">built in Rust.</span>
             </h2>
 
             <p>
-              Follow the repository for project updates as Deryxen moves from concept towards
-              implementation.
+              Inspect the Cargo workspace, read the parity matrix, or build Deryxen from source on
+              Windows 10/11 as it moves toward its first public release.
             </p>
 
             <div className="closing-actions">
@@ -32,15 +35,15 @@ export default function ClosingSection() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Follow Deryxen on GitHub <ArrowUpRight size={16} aria-hidden="true" />
+                Explore Deryxen on GitHub <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a
                 className="text-link"
-                href={LINKS.changelog}
+                href={LINKS.build}
                 target="_blank"
                 rel="noreferrer"
               >
-                Read the changelog <ArrowUpRight size={15} aria-hidden="true" />
+                Build instructions <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
 

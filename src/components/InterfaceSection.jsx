@@ -13,24 +13,24 @@ export default function InterfaceSection() {
           index="02"
           label="Interface studies"
           id="interface-title"
-          title={<>The parts of the desktop,<br className="br-wide" />{' '}considered together.</>}
-          lead="Each area is designed to work on its own and as part of one workspace. The studies below show the planned direction through interface components — they are not screenshots of released software."
+          title={<>The parts of the dock,<br className="br-wide" />{' '}considered together.</>}
+          lead="Each surface is designed to work cleanly on its own and inside one Tauri 2 shell. Try the interactive studies below — reflecting the launcher, lazy modules, and live-apply settings built in the repository."
         />
 
         <Reveal className="specimen specimen-dock">
           <div className="specimen-copy">
             <p className="specimen-label">
-              <span>01</span> Application dock
-              <em>Planned</em>
+              <span>01</span> Application dock &amp; effects
+              <em>Working</em>
             </p>
-            <h3>Quick access, without the clutter.</h3>
+            <h3>Quick access, with tactile icon feedback.</h3>
             <p>
-              A configurable place for the applications you reach for most, so your workspace
-              starts with what matters instead of a search.
+              Launch pinned programs, switch running tasks, and pair hover or launch actions with
+              transform-family icon effects including Magnify, Bounce, Glow, and Spin.
             </p>
             <p className="specimen-hint">
               <MousePointer2 size={13} strokeWidth={1.8} aria-hidden="true" />
-              Select an app to preview the dock
+              Switch an effect preset and hover the dock
             </p>
           </div>
           <DockStudy />
@@ -40,13 +40,13 @@ export default function InterfaceSection() {
           <Reveal className="specimen specimen-glance">
             <div className="specimen-copy">
               <p className="specimen-label">
-                <span>02</span> Widgets &amp; insights
-                <em>Planned</em>
+                <span>02</span> Dock modules &amp; insights
+                <em>Partial</em>
               </p>
-              <h3>Useful information, within reach.</h3>
+              <h3>Zero-cost until you place them.</h3>
               <p>
-                Compact widgets for everyday information and controls, alongside a glanceable view
-                of system activity and resource usage.
+                Analog and digital Clock, CPU, RAM, and Net bandwidth meters only spawn polling
+                when docked — keeping background usage minimal when hidden.
               </p>
             </div>
             <GlanceStudy />
@@ -55,13 +55,13 @@ export default function InterfaceSection() {
           <Reveal className="specimen specimen-appearance" delay={0.05}>
             <div className="specimen-copy">
               <p className="specimen-label">
-                <span>03</span> Personalization
-                <em>Planned</em>
+                <span>03</span> Live-apply personalization
+                <em>Working</em>
               </p>
-              <h3>A workspace that feels like yours.</h3>
+              <h3>A workspace that updates as you tune it.</h3>
               <p>
-                Appearance options are intended to shape the desktop around your preferences. Try
-                the preview.
+                Every change to accent tokens, transparency, and layout applies immediately and
+                saves to versioned JSON config — no OK/Cancel dialogs required.
               </p>
             </div>
             <AppearanceStudy />

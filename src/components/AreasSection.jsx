@@ -1,41 +1,69 @@
+import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { AREAS, LINKS } from '../content';
 import Reveal from './Reveal';
 import SectionHead from './SectionHead';
 
+const FILTERS = ['All', 'Working', 'Partial'];
+
 export default function AreasSection() {
+  const [filter, setFilter] = useState('All');
+
+  const visibleAreas = filter === 'All'
+    ? AREAS
+    : AREAS.filter((area) => area.state === filter);
+
   return (
     <section className="section areas" id="areas" aria-labelledby="areas-title">
       <div className="container">
         <div className="areas-head">
           <SectionHead
             index="03"
-            label="Planned areas"
+            label="Capabilities & parity"
             id="areas-title"
-            title={<>Five areas.<br />{' '}One workspace.</>}
-            lead="The direction is organised around five connected parts of the desktop experience. All five are planned; none are available in a public build yet."
+            title={<>Five areas.<br />{' '}Tracked honestly.</>}
+            lead="Deryxen organizes the Windows desktop experience into five connected areas. Items marked Working run from source today; Partial items are actively expanding."
           />
-          <a
-            className="text-link areas-link"
-            href={LINKS.readme}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Read the project overview <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+
+          <div className="areas-controls">
+            <div className="areas-filter" role="group" aria-label="Filter capabilities by status">
+              {FILTERS.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={filter === item ? 'is-active' : ''}
+                  aria-pressed={filter === item}
+                  onClick={() => setFilter(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+            <a
+              className="text-link areas-link"
+              href={LINKS.parity}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View parity matrix <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <Reveal>
           <ol className="areas-list">
-            {AREAS.map(({ number, title, description, icon: Icon }) => (
+            {visibleAreas.map(({ number, title, description, state, detail, icon: Icon }) => (
               <li className="area" key={number}>
                 <span className="area-number" aria-hidden="true">{number}</span>
                 <span className="area-icon" aria-hidden="true">
                   <Icon size={17} strokeWidth={1.7} />
                 </span>
-                <h3 className="area-title">{title}</h3>
+                <div className="area-main">
+                  <h3 className="area-title">{title}</h3>
+                  <span className="area-detail">{detail}</span>
+                </div>
                 <p className="area-copy">{description}</p>
-                <span className="area-state">Planned</span>
+                <span className={`area-state area-state-${state.toLowerCase()}`}>{state}</span>
               </li>
             ))}
           </ol>
