@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Code2, Folder, Globe, Music2 } from 'lucide-react';
 
 const ACCENTS = {
@@ -11,6 +12,7 @@ const PREVIEW_ICONS = [Folder, Globe, Code2, Music2];
 export default function AppearanceStudy() {
   const [mode, setMode] = useState('dark');
   const [accent, setAccent] = useState('azure');
+  const reduceMotion = useReducedMotion();
 
   const previewStyle = {
     '--demo-bg': mode === 'dark' ? '#09090b' : '#fafafa',
@@ -33,20 +35,29 @@ export default function AppearanceStudy() {
           <div className="control-group">
             <span className="control-label" id="appearance-mode-label">Mode</span>
             <div className="segmented" role="group" aria-labelledby="appearance-mode-label">
-              <button
-                type="button"
-                aria-pressed={mode === 'dark'}
-                onClick={() => setMode('dark')}
-              >
-                Dark
-              </button>
-              <button
-                type="button"
-                aria-pressed={mode === 'light'}
-                onClick={() => setMode('light')}
-              >
-                Light
-              </button>
+              {['dark', 'light'].map((m) => {
+                const isPressed = mode === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={isPressed}
+                    onClick={() => setMode(m)}
+                  >
+                    {isPressed && (
+                      <motion.span
+                        className="segmented-pill"
+                        layoutId={reduceMotion ? undefined : 'appearance-mode-pill'}
+                        transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="segmented-text">
+                      {m === 'dark' ? 'Dark' : 'Light'}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 

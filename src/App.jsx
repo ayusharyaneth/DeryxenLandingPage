@@ -7,6 +7,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import IdeaSection from './components/IdeaSection';
 import InterfaceSection from './components/InterfaceSection';
+import SectionRail from './components/SectionRail';
 import StatusSection from './components/StatusSection';
 
 const THEME_KEY = 'deryxen-theme';
@@ -81,6 +82,7 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
 
       <Header theme={theme} onToggleTheme={toggleTheme} />
+      <SectionRail />
 
       <main id="main">
         <Hero />

@@ -25,6 +25,7 @@ export const LINKS = {
 
 export const NAV = [
   { href: '#overview', label: 'Overview' },
+  { href: '#idea', label: 'Philosophy' },
   { href: '#interface', label: 'Interface' },
   { href: '#areas', label: 'Areas' },
   { href: '#status', label: 'Status' },
