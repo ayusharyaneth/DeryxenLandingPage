@@ -1,91 +1,130 @@
-import { ArrowUpRight } from 'lucide-react';
-import { DOC_LINKS, REPO_STATUS, STACK_LAYERS } from '../data/deryxen';
+import { useState } from 'react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { BUILD_COMMANDS, DOC_LINKS, STACK_LAYERS } from '../data/deryxen';
 import { SectionReveal } from './MotionPrimitives';
 
 export default function FoundationSection() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    const snippet = BUILD_COMMANDS.join('\n');
+    try {
+      await navigator.clipboard.writeText(snippet);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
-    <section className="section foundation-section" id="foundation" aria-labelledby="foundation-title">
+    <section id="foundation" className="ff-framed-band">
       <div className="container">
-        <SectionReveal className="foundation-head">
-          <div>
-            <p className="eyebrow-tag">04 · Technical Foundation</p>
-            <h2 className="section-heading" id="foundation-title">
-              Rust core, isolated Windows APIs, Tauri 2 shell.
-            </h2>
-          </div>
-          <p className="section-copy">
-            Core configuration and search logic live in pure Rust so unit tests run on any host,
-            while Windows-specific integrations are isolated in a dedicated platform crate.
-          </p>
-        </SectionReveal>
+        <div className="ff-frame-shell">
+          <span className="ff-corner-tick is-tl" aria-hidden="true" />
+          <span className="ff-corner-tick is-tr" aria-hidden="true" />
 
-        <div className="stack-grid">
-          {STACK_LAYERS.map((item, idx) => (
-            <SectionReveal className="stack-card" key={item.crate} delay={idx * 0.05} y={14}>
-              <div className="stack-card-top">
-                <span className="stack-layer">Layer {item.layer}</span>
-                <span className="stack-kind">{item.kind}</span>
+          <div className="ff-section-pad">
+            <SectionReveal className="ff-split-header">
+              <div>
+                <span className="ff-eyebrow">Technical Foundation</span>
+                <h2 className="ff-section-title">
+                  Split cleanly across pure Rust, Win32, and Tauri 2
+                </h2>
               </div>
-              <h3 className="stack-crate">{item.crate}</h3>
-              <p className="stack-detail">{item.detail}</p>
+              <p className="ff-section-lead">
+                OS-specific Windows API calls stay isolated inside <code>deryxen-platform</code>,
+                configuration schemas stay pure in <code>deryxen-core</code>, and the frosted dock
+                renders over WebView2.
+              </p>
             </SectionReveal>
-          ))}
-        </div>
 
-        <div className="status-split" id="status">
-          <SectionReveal className="status-narrative">
-            <p className="eyebrow-tag">05 · Development Status</p>
-            <h2 className="section-heading">Built in the open, before v1.0.</h2>
-            <p className="section-copy">
-              Deryxen is in early development. The dock launcher, task tracking, 9-tab settings, and
-              initial modules build from source on Windows 10/11 x64 using Cargo and pnpm — while a
-              public installer, theme packs, and remaining modules are still ahead.
-            </p>
-            <div className="status-links">
-              <a
-                className="cta-pill"
-                href={DOC_LINKS.build}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>Build from source</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <a
-                className="inline-link"
-                href={DOC_LINKS.architecture}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>Architecture docs</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <a
-                className="inline-link"
-                href={DOC_LINKS.changelog}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>Changelog</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
+            <div className="ff-stack-triad">
+              {STACK_LAYERS.map((layer, index) => {
+                const Icon = layer.icon;
+                return (
+                  <SectionReveal key={layer.crate} delay={index * 0.06} className="ff-stack-card">
+                    <div className="ff-stack-card-top">
+                      <span className="ff-stack-num">{layer.layer}</span>
+                      <span className="ff-stack-kind">{layer.kind}</span>
+                    </div>
+                    <div className="ff-stack-name-row">
+                      <span className="ff-stack-icon">
+                        <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
+                      </span>
+                      <h3 className="ff-stack-crate">{layer.crate}</h3>
+                    </div>
+                    <p className="ff-stack-detail">{layer.detail}</p>
+                  </SectionReveal>
+                );
+              })}
             </div>
-          </SectionReveal>
 
-          <SectionReveal className="status-ledger" delay={0.06}>
-            <div className="ledger-head">
-              <span>Repository record</span>
-              <span className="ledger-badge">Early development</span>
-            </div>
-            <dl className="ledger-rows">
-              {REPO_STATUS.map(([label, value]) => (
-                <div className="ledger-row" key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
+            <div className="ff-build-bar">
+              <div className="ff-build-meta">
+                <span className="ff-eyebrow">Build From Source</span>
+                <h3>Try the Cargo + Tauri 2 workspace locally</h3>
+                <p>
+                  Requires Rust toolchain, pnpm, and Windows WebView2 runtime. Tested on Windows
+                  10/11 x64.
+                </p>
+                <div className="ff-build-links">
+                  <a
+                    className="inline-link"
+                    href={DOC_LINKS.architecture}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span>docs/architecture.md</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                  <a
+                    className="inline-link"
+                    href={DOC_LINKS.build}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span>docs/build.md</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
                 </div>
-              ))}
-            </dl>
-          </SectionReveal>
+              </div>
+
+              <div className="ff-terminal-card">
+                <div className="ff-terminal-head">
+                  <span className="ff-terminal-label">Windows PowerShell</span>
+                  <button
+                    type="button"
+                    className="ff-copy-btn"
+                    onClick={handleCopy}
+                    aria-label="Copy build commands"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={13} aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={13} aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <pre className="ff-terminal-code">
+                  <code>
+                    {BUILD_COMMANDS.map((cmd, idx) => (
+                      <span key={cmd} className="ff-cmd-line">
+                        <span className="ff-cmd-prompt">$</span> {cmd}
+                        {idx < BUILD_COMMANDS.length - 1 ? '\n' : ''}
+                      </span>
+                    ))}
+                  </code>
+                </pre>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

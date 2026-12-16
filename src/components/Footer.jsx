@@ -4,6 +4,7 @@ import Brand from './Brand';
 
 const FOOTER_LINKS = [
   { label: 'Experience', href: '#experience' },
+  { label: 'Capabilities', href: '#capabilities' },
   { label: 'Customize', href: '#customize' },
   { label: 'Architecture', href: DOC_LINKS.architecture, external: true },
   { label: 'Parity', href: DOC_LINKS.parity, external: true },
@@ -18,38 +19,40 @@ export default function Footer() {
   };
 
   return (
-    <footer className="site-footer">
+    <footer className="ff-footer">
       <div className="container">
-        <div className="footer-row">
-          <div className="footer-identity">
-            <Brand />
-            <span className="footer-divider" aria-hidden="true" />
-            <p className="footer-tagline">Shape your desktop. Your way.</p>
+        <div className="ff-footer-panel">
+          <div className="ff-footer-top">
+            <div className="ff-footer-brand">
+              <Brand />
+              <span className="ff-footer-sep" aria-hidden="true" />
+              <p className="ff-footer-tagline">Shape your desktop. Your way.</p>
+            </div>
+
+            <nav className="ff-footer-nav" aria-label="Footer navigation">
+              {FOOTER_LINKS.map(({ label, href, external }) =>
+                external ? (
+                  <a key={label} href={href} target="_blank" rel="noreferrer">
+                    <span>{label}</span>
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <a key={label} href={href}>
+                    {label}
+                  </a>
+                ),
+              )}
+            </nav>
           </div>
 
-          <nav className="footer-links" aria-label="Footer navigation">
-            {FOOTER_LINKS.map(({ label, href, external }) =>
-              external ? (
-                <a key={label} href={href} target="_blank" rel="noreferrer">
-                  <span>{label}</span>
-                  <ArrowUpRight size={12} aria-hidden="true" />
-                </a>
-              ) : (
-                <a key={label} href={href}>
-                  {label}
-                </a>
-              ),
-            )}
-          </nav>
-        </div>
-
-        <div className="footer-colophon">
-          <span>© {new Date().getFullYear()} Deryxen · MIT · Windows 10/11 x64</span>
-          <div className="footer-colophon-right">
-            <span>Early development · Source build</span>
-            <a className="footer-top-link" href="#top" onClick={scrollToTop}>
-              Top ↑
-            </a>
+          <div className="ff-footer-bottom">
+            <span>© {new Date().getFullYear()} Deryxen · MIT License · Windows 10/11 x64</span>
+            <div className="ff-footer-meta">
+              <span>Early development · Source build</span>
+              <a className="ff-footer-top-link" href="#top" onClick={scrollToTop}>
+                Top ↑
+              </a>
+            </div>
           </div>
         </div>
       </div>
