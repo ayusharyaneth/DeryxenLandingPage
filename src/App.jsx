@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import BackToTop from './components/BackToTop';
+import CapabilitiesStatusSection from './components/CapabilitiesStatusSection';
 import CustomizationSection from './components/CustomizationSection';
 import DownloadSection from './components/DownloadSection';
 import ExperienceSection from './components/ExperienceSection';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import ReleaseCta from './components/ReleaseCta';
 
 const THEME_KEY = 'deryxen-theme';
 
@@ -86,7 +86,7 @@ export default function App() {
         <Hero theme={theme} />
         <ExperienceSection />
         <CustomizationSection />
-        <ReleaseCta />
+        <CapabilitiesStatusSection />
         <DownloadSection />
       </main>
 

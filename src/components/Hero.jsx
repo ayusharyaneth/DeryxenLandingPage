@@ -27,7 +27,7 @@ export default function Hero({ theme = 'light' }) {
 
           <div className="ff-hero-copy">
             <motion.a
-              href="#status"
+              href="#capabilities"
               className="ff-status-pill"
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -72,8 +72,25 @@ export default function Hero({ theme = 'light' }) {
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
 
-              <a className="ff-secondary-btn" href="#customize">
-                <span>Try Dock Studio</span>
+              <a
+                className="ff-secondary-btn"
+                href="#download"
+                onClick={(e) => {
+                  const target = document.querySelector('#download');
+                  if (target) {
+                    e.preventDefault();
+                    const targetY = target.getBoundingClientRect().top + window.scrollY - 84;
+                    window.scrollTo({
+                      top: Math.max(0, targetY),
+                      behavior: reduceMotion ? 'auto' : 'smooth',
+                    });
+                    if (window.history?.replaceState) {
+                      window.history.replaceState(null, '', '#download');
+                    }
+                  }
+                }}
+              >
+                <span>Download Now</span>
                 <ArrowDown size={14} aria-hidden="true" />
               </a>
             </motion.div>

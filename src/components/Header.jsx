@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { ArrowUpRight, Moon, Sun } from 'lucide-react';
+import { ArrowUpRight, Download, Moon, Sun } from 'lucide-react';
 import { DOC_LINKS, NAV_ITEMS } from '../data/deryxen';
 import Brand from './Brand';
 import GitHubMark from './GitHubMark';
@@ -236,14 +236,23 @@ export default function Header({ theme, onToggleTheme }) {
           </button>
 
           <a
-            className="cta-pill nav-cta"
+            className="theme-btn nav-github-btn"
             href={DOC_LINKS.repository}
             target="_blank"
             rel="noreferrer"
+            aria-label="View Deryxen on GitHub"
+            title="View Deryxen on GitHub"
           >
-            <GitHubMark size={13} />
-            <span>View Source</span>
-            <ArrowUpRight size={13} aria-hidden="true" />
+            <GitHubMark size={15} />
+          </a>
+
+          <a
+            className="cta-pill nav-cta"
+            href="#download"
+            onClick={(e) => handleNavClick(e, '#download')}
+          >
+            <Download size={13} aria-hidden="true" />
+            <span>Download</span>
           </a>
 
           <button
@@ -291,24 +300,21 @@ export default function Header({ theme, onToggleTheme }) {
               <div className="mobile-drawer-actions">
                 <a
                   className="mobile-drawer-doc"
-                  href={DOC_LINKS.build}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setOpen(false)}
-                >
-                  <span>Build documentation</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-                <a
-                  className="cta-pill mobile-drawer-cta"
                   href={DOC_LINKS.repository}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setOpen(false)}
                 >
-                  <GitHubMark size={14} />
                   <span>View Deryxen on GitHub</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <a
+                  className="cta-pill mobile-drawer-cta"
+                  href="#download"
+                  onClick={(e) => handleNavClick(e, '#download')}
+                >
+                  <Download size={14} aria-hidden="true" />
+                  <span>Download</span>
                 </a>
               </div>
             </motion.div>

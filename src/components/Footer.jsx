@@ -5,9 +5,9 @@ import GitHubMark from './GitHubMark';
 
 const SECTION_LINKS = [
   { label: 'Experience', href: '#experience' },
-  { label: 'Capabilities', href: '#capabilities' },
   { label: 'Customize', href: '#customize' },
-  { label: 'Status', href: '#status' },
+  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'Download', href: '#download' },
 ];
 
 export default function Footer() {
