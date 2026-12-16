@@ -2565,16 +2565,16 @@ svg {
    ========================================================================== */
 
 .ff-footer {
-  padding-bottom: clamp(0.85rem, 1.6vw, 1.2rem);
+  padding-bottom: clamp(0.85rem, 1.6vw, 1.25rem);
 }
 
 .ff-footer-card {
-  border-radius: 20px;
+  border-radius: 18px;
   border: 1px solid var(--footer-border);
   background: var(--footer-bg);
   color: var(--footer-text);
   box-shadow: var(--footer-shadow);
-  padding: 14px clamp(16px, 2.4vw, 24px);
+  padding: 16px clamp(16px, 2.5vw, 24px) 13px;
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
@@ -2586,34 +2586,36 @@ svg {
   font-size: 0.98rem;
 }
 
-.ff-footer-main {
+.ff-footer-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 20px;
+  gap: 12px 24px;
 }
 
-.ff-footer-identity {
+.ff-footer-brand {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px 12px;
+  min-width: 0;
 }
 
 .ff-footer-divider {
   width: 1px;
-  height: 13px;
+  height: 14px;
   background: var(--footer-divider);
+  flex: none;
 }
 
-.ff-footer-copyright {
-  font-size: 0.78rem;
+.ff-footer-tagline {
+  font-size: 0.82rem;
   color: var(--footer-muted);
   letter-spacing: -0.01em;
 }
 
-.ff-footer-tiles {
+.ff-footer-links {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2638,13 +2640,46 @@ svg {
   transition:
     color var(--dur-fast) ease,
     border-color var(--dur-fast) ease,
-    background-color var(--dur-fast) ease;
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-auth);
 }
 
 .ff-foot-tile:hover {
   color: var(--footer-text);
   border-color: var(--footer-tile-border-hover);
   background: var(--footer-tile-bg-hover);
+}
+
+.ff-foot-tile:active {
+  transform: translateY(1px);
+}
+
+.ff-foot-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ff-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--footer-divider);
+}
+
+.ff-footer-copyright,
+.ff-footer-meta {
+  font-size: 0.76rem;
+  color: var(--footer-muted);
+  letter-spacing: -0.01em;
+}
+
+.ff-footer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
 }
 
 /* ==========================================================================
@@ -2993,20 +3028,45 @@ svg {
 
   .ff-footer-card {
     border-radius: 16px;
-    padding: 12px 14px;
+    padding: 15px 14px 12px;
   }
 
-  .ff-footer-main {
-    gap: 8px;
+  .ff-footer-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
 
-  .ff-footer-identity {
+  .ff-footer-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .ff-footer-divider {
+    display: none;
+  }
+
+  .ff-footer-tagline {
+    font-size: 0.8rem;
+  }
+
+  .ff-footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+    width: 100%;
   }
 
   .ff-foot-tile {
-    height: 36px;
-    padding-inline: 11px;
+    width: 100%;
+    height: 38px;
+    padding-inline: 10px;
+  }
+
+  .ff-footer-bottom {
+    margin-top: 12px;
+    padding-top: 9px;
   }
 }
 
@@ -3070,7 +3130,7 @@ svg {
 
 @media (max-width: 768px) {
   .ff-footer {
-    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
   }
 
   .go-top-btn {
