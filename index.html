@@ -3,28 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f5f4f0" />
-    <meta name="description" content="Deryxen is a Windows 10/11 desktop dock built with Rust and Tauri 2 — uniting application launching, running tasks, lazy system modules, and live-apply personalization." />
+    <meta name="theme-color" content="#f8f7f4" />
+    <meta
+      name="description"
+      content="Deryxen — Shape your desktop. Your way. A Windows 10/11 desktop customization project built with Rust and Tauri 2."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Deryxen — Shape your desktop. Your way." />
-    <meta property="og:description" content="A Windows 10/11 desktop dock built with Rust and Tauri 2. Launch apps, track running tasks, and tune live settings in one focused workspace." />
+    <meta
+      property="og:description"
+      content="A Windows desktop customization project in early development, unifying an application dock, widgets, system insights, and appearance controls."
+    />
     <meta property="og:url" content="https://deryxen.ayusharyan.in/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Deryxen — Shape your desktop. Your way." />
-    <meta name="twitter:description" content="Shape your desktop, your way. A Rust + Tauri 2 Windows desktop dock in early development." />
+    <meta
+      name="twitter:description"
+      content="Shape your desktop. Your way. Explore the Deryxen Windows workspace project on GitHub."
+    />
     <title>Deryxen — Shape your desktop. Your way.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23141416'/%3E%3Cpath d='M13 11h6.5a9 9 0 0 1 0 18H13z' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='28' r='2.5' fill='%233b49df'/%3E%3C/svg%3E" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8cff'/%3E%3Cstop offset='1' stop-color='%23102046'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M13 11h6.5a9 9 0 0 1 0 18H13z' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
     <script>
       try {
         if (localStorage.getItem('deryxen-theme') === 'dark') {
           document.documentElement.classList.replace('theme-light', 'theme-dark');
         }
       } catch {
-        // Keep the default light theme when storage is unavailable.
+        // Default to light theme if storage is unavailable.
       }
     </script>
   </head>
