@@ -12,7 +12,6 @@ import {
   PanelsTopLeft,
   Settings2,
   ShieldCheck,
-  SlidersHorizontal,
   SquareTerminal,
 } from 'lucide-react';
 
@@ -34,9 +33,8 @@ export const DOC_LINKS = {
 
 export const NAV_ITEMS = [
   { href: '#experience', label: 'Experience' },
-  { href: '#capabilities', label: 'Capabilities' },
   { href: '#customize', label: 'Customize' },
-  { href: '#status', label: 'Status' },
+  { href: '#capabilities', label: 'Capabilities' },
 ];
 
 export const DOCK_LAUNCHERS = [
@@ -127,61 +125,106 @@ export const PRODUCT_AREAS = [
     id: 'dock',
     index: '01',
     title: 'Application Dock',
-    status: 'Implemented',
+    status: 'Available',
     summary:
-      'Frameless always-on-top dock with pinned executables, shell folders, running application tracking, count badges, reflections, and six hover/launch transform effects.',
+      'Frameless always-on-top dock with pinned executables, shell folders, running application tracking, count badges, reflections, and six transform effects.',
     repoDetail:
       'Core launcher, task enumeration, 4-edge placement, and Magnify/Bounce/Squish/Fade/Spin/Glow build from source.',
-    chips: ['44px icon tiles', 'Task badges', '4 monitor edges', '6 transform effects'],
+    items: [
+      { label: 'Pinned apps, shell folders & 44px tiles', state: 'Available' },
+      { label: 'Running task tracking & grouping badges', state: 'Available' },
+      { label: 'Bottom, Left, Right & Top edge placement', state: 'Available' },
+      { label: 'Six CSS hover/launch transform effects', state: 'Available' },
+    ],
     icon: Dock,
   },
   {
     id: 'widgets',
     index: '02',
     title: 'Desktop Widgets',
-    status: 'Partial',
+    status: 'In Development',
     summary:
       'Compact modular surfaces positioned inline alongside your launchers, engineered so unpinned modules consume zero background cycles.',
     repoDetail:
-      'Analog & digital Clock module active today; Recycler, Email checker, and Weather modules remain planned.',
-    chips: ['Analog / Digital Clock', 'Lazy activation', 'Recycler (planned)', 'Weather (planned)'],
+      'Analog & digital Clock module works today; Recycler, Email checker, and Weather modules remain planned.',
+    items: [
+      { label: 'Analog & digital Clock dock module', state: 'Available' },
+      { label: 'Lazy activation (zero idle polling)', state: 'Available' },
+      { label: 'Recycler bin module', state: 'Planned' },
+      { label: 'Email checker & Weather modules', state: 'Planned' },
+    ],
     icon: PanelsTopLeft,
   },
   {
     id: 'insights',
     index: '03',
     title: 'System Insights',
-    status: 'Partial',
+    status: 'In Development',
     summary:
       'Real-time CPU load, memory occupancy, and per-adapter network throughput rendered cleanly inline inside the dock pill.',
     repoDetail:
-      'Live CPU, RAM, and Net meters (gauge & histogram) active today; rich hover popout details are planned.',
-    chips: ['Live CPU gauge', 'Memory usage', 'Network histogram', 'Popout details (planned)'],
+      'Live CPU, RAM, and Net meters (gauge & histogram) work today; rich hover popout details are planned.',
+    items: [
+      { label: 'Live CPU & RAM dock meters', state: 'Available' },
+      { label: 'Network bandwidth gauge & histogram', state: 'Available' },
+      { label: 'Rich hover popout breakdowns', state: 'Planned' },
+    ],
     icon: Activity,
   },
   {
     id: 'personalization',
     index: '04',
     title: 'Personalization',
-    status: 'Implemented',
+    status: 'Available',
     summary:
-      'Nine-tab desktop customization studio with live accent tokens, frosted backdrop blur, surface transparency, and atomic JSON configuration persistence.',
+      'Nine-tab desktop customization UI with live accent tokens, frosted backdrop blur, surface transparency, and atomic JSON configuration persistence.',
     repoDetail:
       'Accent tokens (--accent), opacity, blur, and schema-versioned config implemented; external theme packs planned.',
-    chips: ['Live --accent token', 'Backdrop blur', '9 settings tabs', 'Theme packs (planned)'],
+    items: [
+      { label: '9-tab live-apply Settings UI + Ctrl+K search', state: 'Available' },
+      { label: 'Live --accent color, opacity & glass blur', state: 'Available' },
+      { label: 'Versioned JSON config persistence', state: 'Available' },
+      { label: 'Shareable external theme packs', state: 'Planned' },
+    ],
     icon: Palette,
   },
   {
     id: 'shortcuts',
     index: '05',
     title: 'Shortcuts & Controls',
-    status: 'Partial',
+    status: 'In Development',
     summary:
-      'Direct keyboard and pointer workflows: global activation shortcut, configurable left/right click bindings, Ctrl+K settings search, and Windows system tray controls.',
+      'Direct keyboard and pointer workflows: global activation shortcut, configurable left/right click bindings, Ctrl+K search, and Windows system tray controls.',
     repoDetail:
-      'Global hotkey, click actions, Ctrl+K search, and tray menu work today; screen edge bump & fullscreen auto-hide detection are planned.',
-    chips: ['Global hotkey', 'Tray menu', 'Ctrl+K settings search', 'Edge bump (planned)'],
+      'Global hotkey, click actions, Ctrl+K search, and tray menu work today; screen edge bump & fullscreen auto-hide remain planned.',
+    items: [
+      { label: 'Global activation hotkey & tray menu', state: 'Available' },
+      { label: 'Per-button left/right click bindings', state: 'Available' },
+      { label: 'Screen edge bump trigger', state: 'Planned' },
+      { label: 'Fullscreen auto-hide detection', state: 'Planned' },
+    ],
     icon: Keyboard,
+  },
+];
+
+export const RELEASE_FACTS = [
+  {
+    label: 'Project Stage',
+    value: 'Early development (v0.1.0 Cargo + Tauri 2)',
+    note: 'MIT License · Open source',
+    icon: ShieldCheck,
+  },
+  {
+    label: 'Target Platform',
+    value: 'Windows 10 & Windows 11 (x64 · WebView2)',
+    note: 'ARM64 Windows not built or tested',
+    icon: Monitor,
+  },
+  {
+    label: 'Distribution',
+    value: 'Source build today (no public installer yet)',
+    note: 'Build locally via cargo + pnpm',
+    icon: HardDrive,
   },
 ];
 
@@ -189,49 +232,49 @@ export const SETTINGS_CATEGORIES = [
   {
     id: 'content',
     label: 'Content',
-    badge: 'Implemented',
+    badge: 'Available',
     note: 'Add or reorder pinned apps, Windows shell folders, and separators stored cleanly in versioned config.',
   },
   {
     id: 'modules',
     label: 'Modules',
-    badge: 'Partial',
+    badge: 'In Development',
     note: 'Enable Clock, CPU, RAM, and Net meters inline. Modules only poll while explicitly attached to your dock.',
   },
   {
     id: 'position',
     label: 'Position',
-    badge: 'Implemented',
+    badge: 'Available',
     note: 'Select Bottom, Left, Right, or Top screen edge with per-monitor DPI scaling and offset controls.',
   },
   {
     id: 'behavior',
     label: 'Behavior',
-    badge: 'Partial',
+    badge: 'In Development',
     note: 'Configure global activation hotkey, appbar space reservation, and window task grouping behavior.',
   },
   {
     id: 'appearance',
     label: 'Appearance',
-    badge: 'Implemented',
+    badge: 'Available',
     note: 'Adjust live --accent color hex, surface opacity (--dock-bg), glass blur, and optional dock reflections.',
   },
   {
     id: 'effects',
     label: 'Effects',
-    badge: 'Implemented',
+    badge: 'Available',
     note: 'Switch between six CSS transform effects: Magnify, Bounce, Squish, Fade, Spin, and Glow.',
   },
   {
     id: 'tasks',
     label: 'Tasks',
-    badge: 'Implemented',
+    badge: 'Available',
     note: 'Inspect live Windows process & window enumeration supplied by the deryxen-platform crate.',
   },
   {
     id: 'general',
     label: 'General',
-    badge: 'Implemented',
+    badge: 'Available',
     note: 'Manage Windows tray integration, startup persistence, and direct JSON configuration portability.',
   },
   {
@@ -239,38 +282,5 @@ export const SETTINGS_CATEGORIES = [
     label: 'About',
     badge: 'v0.1.0',
     note: 'Cargo workspace v0.1.0 · MIT License · Architecture & capability parity documentation.',
-  },
-];
-
-export const PARITY_LEDGER = [
-  {
-    dimension: 'Project stage',
-    icon: ShieldCheck,
-    now: 'Early development (v0.1.0 Cargo workspace)',
-    scope: 'Honest pre-1.0 source repository',
-  },
-  {
-    dimension: 'Target OS',
-    icon: Monitor,
-    now: 'Windows 10 & Windows 11 (x64 · WebView2)',
-    scope: 'ARM64 Windows not built or tested',
-  },
-  {
-    dimension: 'Implemented today',
-    icon: Dock,
-    now: 'Dock, task badges, 9-tab settings, Clock/CPU/RAM/Net',
-    scope: 'Global hotkey, tray menu, live CSS tokens',
-  },
-  {
-    dimension: 'Planned next',
-    icon: SlidersHorizontal,
-    now: 'Edge bump, fullscreen detection, theme packs',
-    scope: 'Recycler, Email, Weather dock widgets',
-  },
-  {
-    dimension: 'Distribution',
-    icon: HardDrive,
-    now: 'Build from source (cargo + pnpm tauri build)',
-    scope: 'No public installer or signed release yet',
   },
 ];
