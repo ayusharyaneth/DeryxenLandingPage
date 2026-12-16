@@ -135,7 +135,7 @@ export default function AboutPage({ onNavigate }) {
                   showModules
                   showSettingsOverlay
                   activeSettingTab="Appearance"
-                  caption="Windows 11 · Rust + Tauri 2 · Workspace v0.1.0"
+                  caption="Deryxen · Windows 11 Preview"
                 />
               </div>
             </div>

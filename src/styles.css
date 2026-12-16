@@ -924,22 +924,26 @@ svg {
 }
 
 .ff-exp-stage-pane .real-dock-pill,
-.ff-studio-stage-pane .real-dock-pill {
+.ff-studio-stage-pane .real-dock-pill,
+.about-hero-stage .real-dock-pill {
   gap: 5px;
   padding: 7px 9px;
 }
 
 .ff-exp-stage-pane .dock-tile,
-.ff-studio-stage-pane .dock-tile {
-  width: 36px;
-  height: 36px;
+.ff-studio-stage-pane .dock-tile,
+.about-hero-stage .dock-tile {
+  width: 34px;
+  height: 34px;
   border-radius: 10px;
 }
 
 .ff-exp-stage-pane .dock-module-badge,
 .ff-exp-stage-pane .dock-module-meter,
 .ff-studio-stage-pane .dock-module-badge,
-.ff-studio-stage-pane .dock-module-meter {
+.ff-studio-stage-pane .dock-module-meter,
+.about-hero-stage .dock-module-badge,
+.about-hero-stage .dock-module-meter {
   padding: 5px 6px;
   font-size: 0.63rem;
 }
@@ -3755,7 +3759,6 @@ svg {
 .doc-inline-toc-btn {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   width: 100%;
   min-height: 40px;
@@ -3766,6 +3769,10 @@ svg {
   font-weight: 560;
   color: var(--text);
   cursor: pointer;
+}
+
+.doc-inline-toc-btn span {
+  margin-right: auto;
 }
 
 .doc-inline-toc-btn svg.is-rotated {
