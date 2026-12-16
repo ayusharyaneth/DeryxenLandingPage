@@ -32,12 +32,12 @@ export default function CapabilitiesStatusSection() {
   });
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
   const reduceMotion = useReducedMotion();
 
   const totalCards = PRODUCT_AREAS.length;
+  const canPrev = activeIndex > 0;
+  const canNext = activeIndex < totalCards - 1;
 
   const cancelScrollAnim = useCallback(() => {
     if (animRafRef.current) {
@@ -50,20 +50,9 @@ export default function CapabilitiesStatusSection() {
     }
   }, []);
 
-  const updateScrollBounds = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-    const left = track.scrollLeft;
-    setCanPrev(left > 6);
-    setCanNext(left < maxScroll - 6);
-  }, []);
-
   const syncFromScroll = useCallback(() => {
     const track = trackRef.current;
-    if (!track) return;
-    updateScrollBounds();
-    if (lockSyncRef.current) return;
+    if (!track || lockSyncRef.current) return;
 
     const cards = cardRefs.current.filter(Boolean);
     if (cards.length === 0) return;
@@ -86,13 +75,12 @@ export default function CapabilitiesStatusSection() {
       }
     }
     setActiveIndex(closest);
-  }, [updateScrollBounds]);
+  }, []);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return undefined;
 
-    updateScrollBounds();
     let scrollRaf = 0;
     const onScroll = () => {
       if (!scrollRaf) {
@@ -103,24 +91,13 @@ export default function CapabilitiesStatusSection() {
       }
     };
 
-    const onResize = () => updateScrollBounds();
     track.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
-
-    let ro = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(onResize);
-      ro.observe(track);
-    }
-
     return () => {
       cancelScrollAnim();
       if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       track.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
-      if (ro) ro.disconnect();
     };
-  }, [cancelScrollAnim, syncFromScroll, updateScrollBounds]);
+  }, [cancelScrollAnim, syncFromScroll]);
 
   const scrollToIndex = useCallback(
     (nextIndex) => {
@@ -136,15 +113,17 @@ export default function CapabilitiesStatusSection() {
       setActiveIndex(clamped);
 
       if (reduceMotion) {
+        lockSyncRef.current = true;
         track.scrollLeft = targetLeft;
-        updateScrollBounds();
+        window.requestAnimationFrame(() => {
+          lockSyncRef.current = false;
+        });
         return;
       }
 
       const startLeft = track.scrollLeft;
       const delta = targetLeft - startLeft;
       if (Math.abs(delta) < 1) {
-        updateScrollBounds();
         return;
       }
 
@@ -155,10 +134,8 @@ export default function CapabilitiesStatusSection() {
 
       const step = (now) => {
         const t = Math.min(1, (now - startTime) / duration);
-        // Smooth cubic-out curve matching AUTH_EASE feel
         const eased = 1 - Math.pow(1 - t, 3);
         track.scrollLeft = startLeft + delta * eased;
-        updateScrollBounds();
 
         if (t < 1) {
           animRafRef.current = window.requestAnimationFrame(step);
@@ -166,14 +143,15 @@ export default function CapabilitiesStatusSection() {
           animRafRef.current = 0;
           track.scrollLeft = targetLeft;
           track.style.scrollSnapType = '';
-          lockSyncRef.current = false;
-          updateScrollBounds();
+          window.requestAnimationFrame(() => {
+            lockSyncRef.current = false;
+          });
         }
       };
 
       animRafRef.current = window.requestAnimationFrame(step);
     },
-    [cancelScrollAnim, reduceMotion, totalCards, updateScrollBounds],
+    [cancelScrollAnim, reduceMotion, totalCards],
   );
 
   const handleStep = (dir) => {
@@ -211,7 +189,6 @@ export default function CapabilitiesStatusSection() {
 
     if (drag.moved) {
       track.scrollLeft = drag.startScrollLeft - dx;
-      updateScrollBounds();
     }
   };
 
