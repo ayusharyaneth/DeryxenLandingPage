@@ -1,5 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
-import { DOC_LINKS, PRODUCT_AREAS } from '../data/deryxen';
+import { PRODUCT_AREAS } from '../data/deryxen';
 import { SectionReveal } from './MotionPrimitives';
 
 function statusBadgeClass(state) {
@@ -116,21 +115,6 @@ export default function CapabilitiesStatusSection() {
                   );
                 })}
               </div>
-            </div>
-
-            <div className="ff-cap-foot">
-              <span className="ff-cap-foot-note">
-                MIT License · Windows 11 (x86-64 &amp; ARM64) · Early development
-              </span>
-              <a
-                className="inline-link"
-                href={DOC_LINKS.parity}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>Inspect docs/parity-matrix.md</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
             </div>
           </div>
         </div>
