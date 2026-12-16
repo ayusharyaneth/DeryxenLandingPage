@@ -1,10 +1,9 @@
-import { ArrowUpRight, Download, Package } from 'lucide-react';
-import { DOC_LINKS, OFFICIAL_RELEASE } from '../data/deryxen';
+import { ArrowUpRight, Package } from 'lucide-react';
+import { DOC_LINKS } from '../data/deryxen';
+import GitHubMark from './GitHubMark';
 import { SectionReveal } from './MotionPrimitives';
 
 export default function DownloadSection() {
-  const hasRelease = Boolean(OFFICIAL_RELEASE?.downloadUrl);
-
   return (
     <section id="download" className="ff-download-section" aria-labelledby="download-heading">
       <div className="container">
@@ -19,9 +18,7 @@ export default function DownloadSection() {
               </h2>
 
               <p className="ff-download-subtitle">
-                {hasRelease
-                  ? 'Download the official pre-built Windows package below.'
-                  : 'Deryxen will be distributed via official pre-built Windows Packages.'}
+                Deryxen will be distributed via official pre-built Windows Packages.
               </p>
             </div>
 
@@ -31,69 +28,31 @@ export default function DownloadSection() {
                   <span className="ff-dl-icon-box" aria-hidden="true">
                     <Package size={16} strokeWidth={1.8} />
                   </span>
-                  <h3>
-                    {hasRelease ? OFFICIAL_RELEASE.assetName : 'Windows Installer'}
-                  </h3>
+                  <h3>Windows Installer</h3>
                 </div>
 
-                {hasRelease ? (
-                  <span className="ff-status-tag is-ready">
-                    {OFFICIAL_RELEASE.version}
-                    {OFFICIAL_RELEASE.publishedAt ? ` · ${OFFICIAL_RELEASE.publishedAt}` : ''}
-                  </span>
-                ) : (
-                  <span className="ff-status-tag is-partial">Coming Soon</span>
-                )}
+                <span className="ff-status-tag is-partial">Coming Soon</span>
               </div>
 
-              {hasRelease ? (
-                <p className="ff-dl-card-desc">
-                  Verified pre-built installer for Windows 11 (x86-64 &amp; ARM64 · WebView2).
+              <div className="ff-dl-empty-state" role="status">
+                <strong>No public release available yet</strong>
+                <p>
+                  Official pre-built Windows installers are not yet published. Use GitHub Releases
+                  below to check for and download official pre-built packages as they become
+                  available.
                 </p>
-              ) : (
-                <div className="ff-dl-empty-state" role="status">
-                  <strong>No public release available yet</strong>
-                  <p>
-                    Official pre-built Windows installers are not yet published in the repository.
-                    Check GitHub Releases to follow upcoming official packages.
-                  </p>
-                </div>
-              )}
+              </div>
 
               <div className="ff-dl-card-actions">
-                {hasRelease ? (
-                  <a
-                    className="cta-pill cta-lg"
-                    href={OFFICIAL_RELEASE.downloadUrl}
-                    rel="noreferrer"
-                  >
-                    <Download size={16} aria-hidden="true" />
-                    <span>Download for Windows</span>
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    className="ff-dl-disabled-btn"
-                    aria-disabled="true"
-                  >
-                    <Download size={16} aria-hidden="true" />
-                    <span>Download for Windows · Coming Soon</span>
-                  </button>
-                )}
-
                 <a
-                  className="ff-dl-text-link"
-                  href={
-                    hasRelease && OFFICIAL_RELEASE.releaseNotesUrl
-                      ? OFFICIAL_RELEASE.releaseNotesUrl
-                      : DOC_LINKS.releases
-                  }
+                  className="cta-pill cta-lg"
+                  href={DOC_LINKS.releases}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
-                  <span>{hasRelease ? 'Release notes' : 'View GitHub Releases'}</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <GitHubMark size={16} />
+                  <span>GitHub Release</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </div>
             </article>
