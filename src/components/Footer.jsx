@@ -23,7 +23,7 @@ export default function Footer() {
                 className="ff-foot-tile"
               >
                 <BookOpen size={14} strokeWidth={1.8} aria-hidden="true" />
-                <span>Documentation</span>
+                <span>Docs</span>
               </a>
               <a
                 href={DOC_LINKS.repository}
