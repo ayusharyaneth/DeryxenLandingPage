@@ -101,10 +101,6 @@ export default function DownloadSection() {
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
-
-              <p className="ff-dl-card-note">
-                Target OS: Windows 11 (x86-64 &amp; ARM64 · WebView2).
-              </p>
             </article>
           </div>
         </SectionReveal>

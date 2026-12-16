@@ -21,20 +21,18 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 className="ff-foot-tile"
-                aria-label="Deryxen documentation on GitHub"
-                title="Documentation (README.md)"
               >
                 <BookOpen size={14} strokeWidth={1.8} aria-hidden="true" />
+                <span>Documentation</span>
               </a>
               <a
                 href={DOC_LINKS.repository}
                 target="_blank"
                 rel="noreferrer"
                 className="ff-foot-tile"
-                aria-label="Deryxen GitHub repository"
-                title="GitHub repository"
               >
                 <GitHubMark size={14} />
+                <span>GitHub</span>
               </a>
             </div>
           </div>

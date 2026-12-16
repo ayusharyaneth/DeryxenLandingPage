@@ -2082,16 +2082,6 @@ svg {
   border-color: var(--accent);
 }
 
-.ff-dl-card-note {
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: #4a5c74;
-}
-
-.theme-dark .ff-dl-card-note {
-  color: #96a4bf;
-}
-
 /* ==========================================================================
    Compact Minimal Footer (freefall.run midnight panel, understated & compact)
    ========================================================================== */
@@ -2147,24 +2137,25 @@ svg {
 
 .ff-footer-tiles {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ff-foot-tile {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  min-width: 32px;
-  height: 32px;
-  padding-inline: 8px;
-  border-radius: 9px;
+  gap: 6px;
+  height: 34px;
+  padding-inline: 12px;
+  border-radius: 10px;
   border: 1px solid var(--footer-tile-border);
   background: var(--footer-tile-bg);
-  color: var(--footer-muted);
-  font-size: 0.75rem;
+  color: var(--footer-text);
+  font-size: 0.78rem;
   font-weight: 500;
+  white-space: nowrap;
   text-decoration: none;
   transition:
     color var(--dur-fast) ease,
@@ -2527,8 +2518,8 @@ svg {
   }
 
   .ff-foot-tile {
-    min-width: 34px;
-    height: 34px;
+    height: 36px;
+    padding-inline: 11px;
   }
 }
 
