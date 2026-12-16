@@ -26,7 +26,7 @@ export default function DockStage({
   showSettingsOverlay = false,
   activeSettingTab = 'Appearance',
   interactiveControls = false,
-  caption = 'Windows 11 x64 · Deryxen Dock v0.1.0',
+  caption = 'Windows 11 · Deryxen Dock v0.1.0',
 }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [selectedLauncher, setSelectedLauncher] = useState('settings');

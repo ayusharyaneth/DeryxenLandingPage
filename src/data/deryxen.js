@@ -222,10 +222,10 @@ export const PRODUCT_AREAS = [
     title: 'Platform & Release',
     status: 'Early Dev',
     summary:
-      'Pre-1.0 Rust and Tauri 2 desktop foundation targeting Windows 11 (x64), with official installers upcoming.',
+      'Pre-1.0 Rust and Tauri 2 desktop foundation targeting Windows 11 (x86-64 & ARM64), with official installers upcoming.',
     items: [
       { label: 'Rust + Tauri 2 workspace (v0.1.0)', state: 'Available' },
-      { label: 'Windows 11 x64 (WebView2)', state: 'Available' },
+      { label: 'Windows 11 (x86-64 & ARM64)', state: 'In Development' },
       { label: 'Packaged GitHub Releases', state: 'Planned' },
     ],
     icon: ShieldCheck,
