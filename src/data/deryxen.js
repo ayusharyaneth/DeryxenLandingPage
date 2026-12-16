@@ -4,9 +4,7 @@ import {
   Dock,
   Folder,
   Globe,
-  HardDrive,
   Keyboard,
-  Monitor,
   Music2,
   Palette,
   PanelsTopLeft,
@@ -231,27 +229,6 @@ export const PRODUCT_AREAS = [
       { label: 'Packaged GitHub Releases', state: 'Planned' },
     ],
     icon: ShieldCheck,
-  },
-];
-
-export const RELEASE_FACTS = [
-  {
-    label: 'Project Stage',
-    value: 'Early development (v0.1.0 Cargo + Tauri 2)',
-    note: 'MIT License · Open source',
-    icon: ShieldCheck,
-  },
-  {
-    label: 'Target Platform',
-    value: 'Windows 10 & Windows 11 (x64 · WebView2)',
-    note: 'ARM64 Windows not built or tested',
-    icon: Monitor,
-  },
-  {
-    label: 'Distribution',
-    value: 'Pre-built releases coming soon (no public release yet)',
-    note: 'Windows 10/11 x64 installers planned via GitHub Releases',
-    icon: HardDrive,
   },
 ];
 

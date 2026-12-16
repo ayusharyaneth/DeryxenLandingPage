@@ -1,110 +1,133 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { STORY_STEPS } from '../data/deryxen';
 import DockStage from './DockStage';
 import { AUTH_EASE, SectionReveal } from './MotionPrimitives';
 
 export default function ExperienceSection() {
   const [activeStepIdx, setActiveStepIdx] = useState(0);
-  const stepRefs = useRef([]);
   const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 960px)');
-    if (!media.matches) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = Number(entry.target.getAttribute('data-step-index'));
-            if (!Number.isNaN(idx)) {
-              setActiveStepIdx(idx);
-            }
-          }
-        });
-      },
-      { rootMargin: '-34% 0px -46% 0px', threshold: 0.1 },
-    );
-
-    stepRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
 
   const currentStep = STORY_STEPS[activeStepIdx] || STORY_STEPS[0];
 
+  const handleStepChange = (delta) => {
+    setActiveStepIdx((prev) => (prev + delta + STORY_STEPS.length) % STORY_STEPS.length);
+  };
+
   return (
-    <section id="experience" className="ff-framed-band">
+    <section id="experience" className="ff-framed-band" aria-labelledby="experience-heading">
       <div className="container">
         <div className="ff-frame-shell">
           <span className="ff-corner-tick is-tl" aria-hidden="true" />
           <span className="ff-corner-tick is-tr" aria-hidden="true" />
 
-          {/* Sticky Narrative Walkthrough (freefall.run .how-inspired) */}
-          <div className="ff-section-pad">
-            <SectionReveal className="ff-section-intro-center">
-              <span className="ff-eyebrow">How Deryxen Works</span>
-              <h2 className="ff-section-title">
-                A native Windows surface built to stay out of your way
-              </h2>
+          <div className="ff-section-pad ff-exp-pad">
+            <SectionReveal className="ff-split-header">
+              <div>
+                <span className="ff-eyebrow">Desktop Experience</span>
+                <h2 id="experience-heading" className="ff-section-title">
+                  Designed for Windows workflows that stay unobtrusive
+                </h2>
+              </div>
               <p className="ff-section-lead">
-                From application launching and live window tracking to lazy system widgets and
-                token-based settings—each piece stays quiet until you ask for it.
+                Inspect how Deryxen launches apps, surfaces lazy inline telemetry, reserves monitor
+                appbar space, and applies tokens live across nine settings tabs.
               </p>
             </SectionReveal>
 
-            <div className="ff-story-grid">
-              <div className="ff-story-steps">
-                {STORY_STEPS.map((step, index) => {
-                  const isActive = index === activeStepIdx;
-                  return (
-                    <button
-                      key={step.id}
-                      type="button"
-                      ref={(el) => {
-                        stepRefs.current[index] = el;
-                      }}
-                      data-step-index={index}
-                      className={`ff-story-step ${isActive ? 'is-active' : ''}`}
-                      aria-current={isActive ? 'step' : undefined}
-                      onClick={() => setActiveStepIdx(index)}
-                    >
-                      <span className="ff-step-bar" aria-hidden="true">
-                        {isActive && (
-                          <motion.span
-                            layoutId={reduceMotion ? undefined : 'ff-story-indicator'}
-                            className="ff-step-bar-fill"
-                            transition={{ duration: 0.3, ease: AUTH_EASE }}
-                          />
-                        )}
-                      </span>
-                      <div className="ff-step-body">
-                        <div className="ff-step-meta-row">
-                          <span className="ff-step-num">{step.num}</span>
-                          <span className="ff-step-kicker">{step.meta}</span>
-                        </div>
-                        <h3 className="ff-step-title">{step.title}</h3>
-                        <p className="ff-step-copy">{step.summary}</p>
-                      </div>
-                    </button>
-                  );
-                })}
+            <div
+              className="ff-exp-tabs"
+              role="tablist"
+              aria-label="Deryxen desktop experience workflows"
+            >
+              {STORY_STEPS.map((step, index) => {
+                const active = index === activeStepIdx;
+                return (
+                  <button
+                    key={step.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={`ff-exp-tab ${active ? 'is-active' : ''}`}
+                    onClick={() => setActiveStepIdx(index)}
+                  >
+                    <span className="ff-exp-tab-num">{step.num}</span>
+                    <span className="ff-exp-tab-label">{step.tabLabel}</span>
+                    {active && (
+                      <motion.span
+                        layoutId={reduceMotion ? undefined : 'ff-exp-tab-bar'}
+                        className="ff-exp-tab-indicator"
+                        transition={{ duration: 0.26, ease: AUTH_EASE }}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="ff-exp-workbench">
+              <div className="ff-exp-stage-pane">
+                <DockStage
+                  edge={currentStep.edge}
+                  effect={currentStep.effect}
+                  showModules={currentStep.showModules}
+                  showSettingsOverlay={currentStep.showSettingsOverlay}
+                  activeSettingTab="Appearance"
+                  caption={`${currentStep.num} · ${currentStep.meta}`}
+                />
               </div>
 
-              <div className="ff-story-sticky">
-                <div className="ff-story-canvas-frame">
-                  <div className="ff-story-ambient" aria-hidden="true" />
-                  <DockStage
-                    edge={currentStep.edge}
-                    effect={currentStep.effect}
-                    showModules={currentStep.showModules}
-                    showSettingsOverlay={currentStep.showSettingsOverlay}
-                    activeSettingTab="Appearance"
-                    caption={`${currentStep.num} · ${currentStep.meta}`}
-                  />
+              <div className="ff-exp-spec-pane">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentStep.id}
+                    className="ff-exp-spec-body"
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: AUTH_EASE }}
+                  >
+                    <span className="ff-exp-spec-kicker">
+                      {currentStep.num} / 0{STORY_STEPS.length} · {currentStep.meta}
+                    </span>
+                    <h3 className="ff-exp-spec-title">{currentStep.title}</h3>
+                    <p className="ff-exp-spec-copy">{currentStep.summary}</p>
+
+                    <dl className="ff-exp-specs">
+                      {currentStep.specs.map(([key, val]) => (
+                        <div key={key} className="ff-exp-spec-row">
+                          <dt>{key}</dt>
+                          <dd>{val}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="ff-exp-pager">
+                  <span className="ff-exp-pager-count">
+                    Workflow {currentStep.num} of 0{STORY_STEPS.length}
+                  </span>
+                  <div className="ff-exp-pager-btns">
+                    <button
+                      type="button"
+                      className="ff-exp-arrow-btn"
+                      aria-label="Previous workflow"
+                      onClick={() => handleStepChange(-1)}
+                    >
+                      <ChevronLeft size={16} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      className="ff-exp-arrow-btn"
+                      aria-label="Next workflow"
+                      onClick={() => handleStepChange(1)}
+                    >
+                      <ChevronRight size={16} aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
