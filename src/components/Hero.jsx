@@ -101,7 +101,7 @@ export default function Hero({ theme = 'light' }) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, delay: 0.18, ease: AUTH_EASE }}
             >
-              v0.1.0 Cargo workspace · Source build today · MIT License
+              v0.1.0 Early development · Windows 10/11 x64 · MIT License
             </motion.p>
           </div>
 

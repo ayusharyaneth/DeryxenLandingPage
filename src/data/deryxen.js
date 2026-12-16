@@ -17,6 +17,9 @@ import {
 
 export const REPO_URL = 'https://github.com/ayusharyaneth/Deryxen';
 
+// Verified pre-built Windows release metadata; set when an official release asset is published.
+export const OFFICIAL_RELEASE = null;
+
 export const DOC_LINKS = {
   repository: REPO_URL,
   releases: `${REPO_URL}/releases`,
@@ -222,8 +225,8 @@ export const RELEASE_FACTS = [
   },
   {
     label: 'Distribution',
-    value: 'Source build today (no public installer yet)',
-    note: 'Build locally via cargo + pnpm',
+    value: 'Pre-built releases coming soon (no public release yet)',
+    note: 'Windows 10/11 x64 installers planned via GitHub Releases',
     icon: HardDrive,
   },
 ];

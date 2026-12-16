@@ -1,28 +1,9 @@
-import { useState } from 'react';
-import { ArrowUpRight, BookOpen, Check, Copy, Package } from 'lucide-react';
-import { DOC_LINKS } from '../data/deryxen';
-import GitHubMark from './GitHubMark';
+import { ArrowUpRight, BookOpen, Download, Package } from 'lucide-react';
+import { DOC_LINKS, OFFICIAL_RELEASE } from '../data/deryxen';
 import { SectionReveal } from './MotionPrimitives';
 
-const SOURCE_RELEASE_CMDS = [
-  'git clone https://github.com/ayusharyaneth/Deryxen.git',
-  'cd Deryxen',
-  'pnpm install',
-  'pnpm tauri build',
-];
-
 export default function DownloadSection() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(SOURCE_RELEASE_CMDS.join('\n'));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  };
+  const hasRelease = Boolean(OFFICIAL_RELEASE?.downloadUrl);
 
   return (
     <section id="download" className="ff-download-section" aria-labelledby="download-heading">
@@ -35,117 +16,108 @@ export default function DownloadSection() {
             <div className="ff-download-head">
               <span className="ff-status-pill is-static">
                 <span className="ff-status-pulse" aria-hidden="true" />
-                <span>Windows 10/11 (x64) · MIT License · Early Development</span>
+                <span>Windows 10/11 (x64) · Official Release · MIT License</span>
               </span>
 
               <h2 id="download-heading" className="ff-download-title">
-                Get Deryxen for Windows
+                Download Deryxen for Windows
               </h2>
 
               <p className="ff-download-subtitle">
                 <strong className="ff-download-tagline">Shape your desktop. Your way.</strong>{' '}
-                Packaged Windows installers are not yet published—check release status on GitHub or
-                build the Cargo + Tauri 2 workspace directly from source.
+                {hasRelease
+                  ? 'Download the official pre-built Windows package below.'
+                  : 'Deryxen will be distributed via official pre-built Windows packages—no public release installer is available yet.'}
               </p>
             </div>
 
-            <div className="ff-dl-grid">
-              <article className="ff-dl-card">
-                <div className="ff-dl-card-head">
-                  <div className="ff-dl-card-title-row">
-                    <span className="ff-dl-icon-box" aria-hidden="true">
-                      <Package size={16} strokeWidth={1.8} />
-                    </span>
-                    <h3>Windows Installer</h3>
-                  </div>
-                  <span className="ff-status-tag is-partial">Not yet published</span>
+            <article className="ff-dl-card ff-dl-release-card">
+              <div className="ff-dl-card-head">
+                <div className="ff-dl-card-title-row">
+                  <span className="ff-dl-icon-box" aria-hidden="true">
+                    <Package size={16} strokeWidth={1.8} />
+                  </span>
+                  <h3>
+                    {hasRelease ? OFFICIAL_RELEASE.assetName : 'Windows Installer'}
+                  </h3>
                 </div>
 
-                <p className="ff-dl-card-desc">
-                  No prebuilt <code>.exe</code> or <code>.msi</code> release exists today. Watch
-                  GitHub Releases for the first packaged x64 build as development progresses.
-                </p>
+                {hasRelease ? (
+                  <span className="ff-status-tag is-ready">
+                    {OFFICIAL_RELEASE.version}
+                    {OFFICIAL_RELEASE.publishedAt ? ` · ${OFFICIAL_RELEASE.publishedAt}` : ''}
+                  </span>
+                ) : (
+                  <span className="ff-status-tag is-partial">Coming Soon</span>
+                )}
+              </div>
 
-                <div className="ff-dl-card-actions">
+              {hasRelease ? (
+                <p className="ff-dl-card-desc">
+                  Verified pre-built installer for Windows 10 and Windows 11 (x64 · WebView2).
+                </p>
+              ) : (
+                <div className="ff-dl-empty-state" role="status">
+                  <strong>No public release available yet</strong>
+                  <p>
+                    Official pre-built Windows installers are not yet published in the repository.
+                    Check GitHub Releases to follow upcoming official packages.
+                  </p>
+                </div>
+              )}
+
+              <div className="ff-dl-card-actions">
+                {hasRelease ? (
                   <a
                     className="cta-pill cta-lg"
-                    href={DOC_LINKS.releases}
-                    target="_blank"
+                    href={OFFICIAL_RELEASE.downloadUrl}
                     rel="noreferrer"
                   >
-                    <GitHubMark size={16} />
-                    <span>Check Release Status</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <Download size={16} aria-hidden="true" />
+                    <span>Download for Windows</span>
                   </a>
-
-                  <a
-                    className="ff-dl-text-link"
-                    href={DOC_LINKS.parity}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <BookOpen size={14} aria-hidden="true" />
-                    <span>Feature parity matrix</span>
-                  </a>
-                </div>
-
-                <p className="ff-dl-card-note">
-                  ARM64 Windows is currently not built or tested.
-                </p>
-              </article>
-
-              <article className="ff-dl-card">
-                <div className="ff-dl-card-head">
-                  <h3>Build from source</h3>
-                  <span className="ff-status-tag is-ready">Available today</span>
-                </div>
-
-                <div className="ff-dl-cmd-box">
-                  <pre className="ff-dl-cmd-pre">
-                    <code>
-                      {SOURCE_RELEASE_CMDS.map((line, i) => (
-                        <span key={line}>
-                          {line}
-                          {i < SOURCE_RELEASE_CMDS.length - 1 ? '\n' : ''}
-                        </span>
-                      ))}
-                    </code>
-                  </pre>
-
+                ) : (
                   <button
                     type="button"
-                    className="ff-dl-copy-btn"
-                    onClick={handleCopy}
-                    aria-label="Copy source build commands"
+                    disabled
+                    className="ff-dl-disabled-btn"
+                    aria-disabled="true"
                   >
-                    {copied ? (
-                      <>
-                        <Check size={13} aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={13} aria-hidden="true" />
-                        <span>Copy</span>
-                      </>
-                    )}
+                    <Download size={16} aria-hidden="true" />
+                    <span>Download for Windows · Coming Soon</span>
                   </button>
-                </div>
+                )}
 
-                <p className="ff-dl-card-note">
-                  Requires Rust, <code>pnpm</code>, and Windows WebView2 runtime.{' '}
-                  <a
-                    className="ff-dl-inline-link"
-                    href={DOC_LINKS.build}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Read docs/build.md
-                    <ArrowUpRight size={12} aria-hidden="true" />
-                  </a>
-                </p>
-              </article>
-            </div>
+                <a
+                  className="ff-dl-text-link"
+                  href={
+                    hasRelease && OFFICIAL_RELEASE.releaseNotesUrl
+                      ? OFFICIAL_RELEASE.releaseNotesUrl
+                      : DOC_LINKS.releases
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>{hasRelease ? 'Release notes' : 'View GitHub Releases'}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+
+                <a
+                  className="ff-dl-text-link"
+                  href={DOC_LINKS.parity}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <BookOpen size={14} aria-hidden="true" />
+                  <span>Feature parity matrix</span>
+                </a>
+              </div>
+
+              <p className="ff-dl-card-note">
+                Target OS: Windows 10 &amp; Windows 11 (x64 · WebView2). ARM64 Windows is not built
+                or tested.
+              </p>
+            </article>
           </div>
         </SectionReveal>
       </div>
