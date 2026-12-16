@@ -1,124 +1,79 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import {
   ACCENT_PRESETS,
+  DOCK_EDGES,
   DOCK_EFFECTS,
-  DOCK_LAUNCHERS,
   SETTINGS_CATEGORIES,
 } from '../data/deryxen';
+import DockStage from './DockStage';
 import { AUTH_EASE, SectionReveal } from './MotionPrimitives';
 
 export default function CustomizationSection() {
-  const [selectedTab, setSelectedTab] = useState('effects');
-  const [query, setQuery] = useState('');
+  const [edge, setEdge] = useState('bottom');
   const [effect, setEffect] = useState('magnify');
-  const [accent, setAccent] = useState(ACCENT_PRESETS[0]);
-  const [blurEnabled, setBlurEnabled] = useState(true);
+  const [accent, setAccent] = useState(ACCENT_PRESETS[0].hex);
+  const [reflection, setReflection] = useState(true);
+  const [showModules, setShowModules] = useState(true);
+  const [glassOpacity, setGlassOpacity] = useState(74);
+  const [activeTabId, setActiveTabId] = useState('appearance');
+  const [query, setQuery] = useState('');
   const reduceMotion = useReducedMotion();
 
-  const matchingTabs = query.trim()
-    ? SETTINGS_CATEGORIES.filter(
-        (tab) =>
-          tab.label.toLowerCase().includes(query.trim().toLowerCase()) ||
-          tab.note.toLowerCase().includes(query.trim().toLowerCase()),
-      )
-    : SETTINGS_CATEGORIES;
+  const filteredCategories = useMemo(() => {
+    const clean = query.trim().toLowerCase();
+    if (!clean) return SETTINGS_CATEGORIES;
+    return SETTINGS_CATEGORIES.filter(
+      (cat) =>
+        cat.label.toLowerCase().includes(clean) ||
+        cat.note.toLowerCase().includes(clean),
+    );
+  }, [query]);
 
   const activeCategory =
-    SETTINGS_CATEGORIES.find((t) => t.id === selectedTab) ?? SETTINGS_CATEGORIES[0];
-  const activeEffect = DOCK_EFFECTS.find((e) => e.id === effect) ?? DOCK_EFFECTS[0];
+    filteredCategories.find((item) => item.id === activeTabId) ||
+    filteredCategories[0] ||
+    SETTINGS_CATEGORIES[0];
+
+  const selectedEffectDetail =
+    DOCK_EFFECTS.find((item) => item.id === effect)?.detail || '';
 
   return (
-    <section className="section customize-section" id="customize" aria-labelledby="customize-title">
+    <section id="customize" className="ff-framed-band">
       <div className="container">
-        <SectionReveal className="customize-header">
-          <div>
-            <p className="eyebrow-tag">03 · Customization Experience</p>
-            <h2 className="section-heading" id="customize-title">
-              Nine live-apply settings tabs. Zero modal dialogs.
-            </h2>
-          </div>
-          <p className="section-copy">
-            Modeled directly on Deryxen’s TypeScript settings workspace: search across categories,
-            pick transform icon effects, and tune accent or surface blur with immediate JSON
-            persistence.
-          </p>
-        </SectionReveal>
+        <div className="ff-frame-shell">
+          <span className="ff-corner-tick is-tl" aria-hidden="true" />
+          <span className="ff-corner-tick is-tr" aria-hidden="true" />
 
-        <SectionReveal className="studio-frame" delay={0.06}>
-          <div className="studio-settings">
-            <div className="studio-nav">
-              <div className="studio-search">
-                <Search size={13} aria-hidden="true" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setQuery(val);
-                    const found = SETTINGS_CATEGORIES.find((t) =>
-                      t.label.toLowerCase().includes(val.trim().toLowerCase()),
-                    );
-                    if (found) setSelectedTab(found.id);
-                  }}
-                  placeholder="Search settings…"
-                  aria-label="Search Deryxen settings tabs"
-                />
-                <kbd>Ctrl K</kbd>
+          <div className="ff-section-pad">
+            <SectionReveal className="ff-split-header">
+              <div>
+                <span className="ff-eyebrow">Interactive Studio</span>
+                <h2 className="ff-section-title">Tune the dock & live tokens yourself</h2>
               </div>
+              <p className="ff-section-lead">
+                Deryxen writes edges, hover transforms, --accent tokens, glass opacity, and inline
+                modules cleanly into schema-versioned JSON—no manual config hunting required.
+              </p>
+            </SectionReveal>
 
-              <div className="studio-tabs" role="tablist" aria-label="Settings categories">
-                {matchingTabs.map((tab) => {
-                  const isActive = selectedTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`studio-tab${isActive ? ' is-active' : ''}`}
-                      onClick={() => setSelectedTab(tab.id)}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-                {matchingTabs.length === 0 && (
-                  <span className="studio-empty">No matching category</span>
-                )}
-              </div>
-            </div>
-
-            <div className="studio-pane">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={activeCategory.id}
-                  initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.18, ease: AUTH_EASE }}
-                >
-                  <div className="studio-pane-head">
-                    <span className="studio-pane-kicker">Settings / {activeCategory.label}</span>
-                    <span className="studio-pane-pill">Persists to config.json</span>
+            <div className="ff-studio-layout">
+              {/* Left: Interactive Control Surface */}
+              <div className="ff-studio-controls">
+                <div className="ff-control-block">
+                  <div className="ff-control-head">
+                    <span className="ff-control-label">Monitor Edge</span>
+                    <code className="ff-control-val">{edge}</code>
                   </div>
-                  <h3 className="studio-pane-title">{activeCategory.label}</h3>
-                  <p className="studio-pane-note">{activeCategory.note}</p>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="studio-controls-grid">
-                <div className="control-card">
-                  <span className="control-title">Transform icon effect</span>
-                  <div className="effect-pills" role="group" aria-label="Icon effect preset">
-                    {DOCK_EFFECTS.map((item) => (
+                  <div className="ff-segmented-row" role="group" aria-label="Monitor edge">
+                    {DOCK_EDGES.map((item) => (
                       <button
                         key={item.id}
                         type="button"
-                        className={effect === item.id ? 'is-active' : ''}
-                        aria-pressed={effect === item.id}
-                        onClick={() => setEffect(item.id)}
+                        className={`ff-seg-btn ${edge === item.id ? 'is-active' : ''}`}
+                        aria-pressed={edge === item.id}
+                        onClick={() => setEdge(item.id)}
                       >
                         {item.label}
                       </button>
@@ -126,57 +81,170 @@ export default function CustomizationSection() {
                   </div>
                 </div>
 
-                <div className="control-card">
-                  <span className="control-title">Accent &amp; surface</span>
-                  <div className="accent-row">
-                    <div className="accent-swatches" role="group" aria-label="Accent color">
-                      {ACCENT_PRESETS.map((preset) => (
-                        <button
-                          key={preset.id}
-                          type="button"
-                          className={`accent-swatch${accent.id === preset.id ? ' is-active' : ''}`}
-                          style={{ backgroundColor: preset.hex }}
-                          aria-label={preset.label}
-                          aria-pressed={accent.id === preset.id}
-                          onClick={() => setAccent(preset)}
+                <div className="ff-control-block">
+                  <div className="ff-control-head">
+                    <span className="ff-control-label">Hover Transform Effect</span>
+                    <code className="ff-control-val">{effect}</code>
+                  </div>
+                  <div className="ff-effect-grid" role="group" aria-label="Dock transform effect">
+                    {DOCK_EFFECTS.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={`ff-effect-btn ${effect === item.id ? 'is-active' : ''}`}
+                        aria-pressed={effect === item.id}
+                        onClick={() => setEffect(item.id)}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="ff-control-hint">{selectedEffectDetail}</p>
+                </div>
+
+                <div className="ff-control-block">
+                  <div className="ff-control-head">
+                    <span className="ff-control-label">Accent Token (--accent)</span>
+                    <code className="ff-control-val">{accent}</code>
+                  </div>
+                  <div className="ff-accent-row" role="group" aria-label="Accent color preset">
+                    {ACCENT_PRESETS.map((preset) => (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        className={`ff-swatch-btn ${accent === preset.hex ? 'is-active' : ''}`}
+                        aria-label={preset.label}
+                        aria-pressed={accent === preset.hex}
+                        onClick={() => setAccent(preset.hex)}
+                      >
+                        <span
+                          className="ff-swatch-dot"
+                          style={{ background: preset.hex }}
+                          aria-hidden="true"
                         />
-                      ))}
-                    </div>
+                        <span>{preset.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="ff-control-block">
+                  <div className="ff-control-head">
+                    <label htmlFor="glass-opacity-slider" className="ff-control-label">
+                      Dock Surface Opacity
+                    </label>
+                    <code className="ff-control-val">{glassOpacity}%</code>
+                  </div>
+                  <input
+                    id="glass-opacity-slider"
+                    type="range"
+                    min={45}
+                    max={92}
+                    step={1}
+                    value={glassOpacity}
+                    onChange={(e) => setGlassOpacity(Number(e.target.value))}
+                    className="ff-range-input"
+                  />
+                  <div className="ff-toggle-pair">
                     <button
                       type="button"
-                      className={`blur-chip${blurEnabled ? ' is-on' : ''}`}
-                      aria-pressed={blurEnabled}
-                      onClick={() => setBlurEnabled((v) => !v)}
+                      className={`ff-check-pill ${reflection ? 'is-on' : ''}`}
+                      aria-pressed={reflection}
+                      onClick={() => setReflection((prev) => !prev)}
                     >
-                      Blur {blurEnabled ? 'On' : 'Off'}
+                      <Sparkles size={13} aria-hidden="true" />
+                      <span>Reflections: {reflection ? 'On' : 'Off'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`ff-check-pill ${showModules ? 'is-on' : ''}`}
+                      aria-pressed={showModules}
+                      onClick={() => setShowModules((prev) => !prev)}
+                    >
+                      <SlidersHorizontal size={13} aria-hidden="true" />
+                      <span>Inline Modules: {showModules ? 'On' : 'Off'}</span>
                     </button>
                   </div>
                 </div>
               </div>
 
-              <div
-                className={`studio-live-dock${blurEnabled ? ' has-blur' : ''}`}
-                style={{ '--preview-accent': accent.hex }}
-              >
-                <div className={`studio-dock-bar effect-${effect}`}>
-                  {DOCK_LAUNCHERS.slice(0, 5).map(({ id, label, icon: Icon }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      className="studio-dock-tile"
-                      aria-label={`Test ${activeEffect.label} on ${label}`}
-                    >
-                      <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
-                    </button>
-                  ))}
+              {/* Right: Live Responsive Stage + 9-Tab Settings Explorer */}
+              <div className="ff-studio-preview-col">
+                <DockStage
+                  edge={edge}
+                  effect={effect}
+                  accent={accent}
+                  reflection={reflection}
+                  glassOpacity={glassOpacity}
+                  showModules={showModules}
+                  showSettingsOverlay={activeCategory.id === 'appearance'}
+                  activeSettingTab={activeCategory.label}
+                  caption={`Live Tokens · --accent ${accent} · ${edge}`}
+                />
+
+                <div className="ff-settings-explorer">
+                  <div className="ff-explorer-head">
+                    <div className="ff-explorer-title-wrap">
+                      <span className="ff-explorer-eyebrow">9-Tab Settings Shell</span>
+                      <span className="ff-explorer-sub">Filter & inspect configuration tabs</span>
+                    </div>
+                    <label className="ff-search-box">
+                      <Search size={13} aria-hidden="true" />
+                      <input
+                        type="search"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Search settings (Ctrl+K)..."
+                        aria-label="Filter Deryxen settings tabs"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="ff-tabs-scroller" role="tablist" aria-label="Settings tabs">
+                    {filteredCategories.map((cat) => {
+                      const isActive = cat.id === activeCategory.id;
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          className={`ff-tab-pill ${isActive ? 'is-active' : ''}`}
+                          onClick={() => setActiveTabId(cat.id)}
+                        >
+                          {cat.label}
+                        </button>
+                      );
+                    })}
+                    {filteredCategories.length === 0 && (
+                      <span className="ff-no-results">No matching tab for “{query}”.</span>
+                    )}
+                  </div>
+
+                  <motion.div
+                    key={activeCategory.id}
+                    className="ff-tab-detail"
+                    initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2, ease: AUTH_EASE }}
+                  >
+                    <div className="ff-tab-detail-head">
+                      <strong>{activeCategory.label}</strong>
+                      <span
+                        className={`ff-status-tag ${
+                          activeCategory.badge === 'Partial' ? 'is-partial' : 'is-ready'
+                        }`}
+                      >
+                        {activeCategory.badge}
+                      </span>
+                    </div>
+                    <p>{activeCategory.note}</p>
+                  </motion.div>
                 </div>
-                <p className="studio-live-caption">
-                  Hover or focus a tile · <strong>{activeEffect.label}</strong> ({activeEffect.detail}) · {accent.label}
-                </p>
               </div>
             </div>
           </div>
-        </SectionReveal>
+        </div>
       </div>
     </section>
   );
