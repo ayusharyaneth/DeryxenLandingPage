@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { RotateCcw, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import {
@@ -8,7 +8,33 @@ import {
   SETTINGS_CATEGORIES,
 } from '../data/deryxen';
 import DockStage from './DockStage';
+import MobileCustomizeView from './MobileCustomizeView';
 import { AUTH_EASE, SectionReveal } from './MotionPrimitives';
+
+const MOBILE_CUSTOMIZE_QUERY = '(max-width: 767px)';
+
+function useIsMobileCustomize() {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(MOBILE_CUSTOMIZE_QUERY).matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mql = window.matchMedia(MOBILE_CUSTOMIZE_QUERY);
+    const onChange = (event) => setIsMobile(event.matches);
+    setIsMobile(mql.matches);
+    if (typeof mql.addEventListener === 'function') {
+      mql.addEventListener('change', onChange);
+      return () => mql.removeEventListener('change', onChange);
+    }
+    mql.addListener(onChange);
+    return () => mql.removeListener(onChange);
+  }, []);
+
+  return isMobile;
+}
 
 const DEFAULTS = {
   edge: 'bottom',
@@ -35,6 +61,7 @@ export default function CustomizationSection() {
   const [activeTabId, setActiveTabId] = useState('appearance');
   const [query, setQuery] = useState('');
   const reduceMotion = useReducedMotion();
+  const isMobile = useIsMobileCustomize();
 
   const isModified =
     edge !== DEFAULTS.edge ||
@@ -80,7 +107,10 @@ export default function CustomizationSection() {
           <span className="ff-corner-tick is-tl" aria-hidden="true" />
           <span className="ff-corner-tick is-tr" aria-hidden="true" />
 
-          <div className="ff-section-pad ff-studio-pad">
+          {isMobile ? (
+            <MobileCustomizeView />
+          ) : (
+            <div className="ff-section-pad ff-studio-pad">
             <SectionReveal className="ff-split-header">
               <div>
                 <span className="ff-eyebrow">Interactive Studio</span>
@@ -330,7 +360,8 @@ export default function CustomizationSection() {
                 </motion.div>
               </div>
             </div>
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
