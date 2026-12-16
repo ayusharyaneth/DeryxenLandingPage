@@ -69,7 +69,7 @@ export default function Footer() {
           <div className="ff-footer-colophon">
             <span className="ff-footer-os">
               <Monitor size={12} strokeWidth={1.8} aria-hidden="true" />
-              <span>Windows 10/11 x64 · Early development (source build)</span>
+              <span>Windows 10/11 x64 · Source build (early dev)</span>
             </span>
 
             <div className="ff-footer-legal">
