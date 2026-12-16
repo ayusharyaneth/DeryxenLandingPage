@@ -2685,7 +2685,9 @@ svg {
   .ff-studio-row:nth-last-child(-n + 2) {
     border-bottom: 0;
   }
+}
 
+@media (max-width: 900px) {
   .ff-cap-card {
     flex: 0 0 calc((100% - 16px) / 1.55);
   }
@@ -2881,7 +2883,12 @@ svg {
   }
 
   .ff-cap-card {
-    flex: 0 0 84%;
+    flex: 0 0 86%;
+    padding: 16px 15px;
+  }
+
+  .ff-cap-card-title {
+    font-size: 1.04rem;
   }
 
   .ff-cap-arrow-btn {
