@@ -4927,10 +4927,6 @@ svg {
 }
 
 @media (max-width: 1199px) {
-  .doc-drawer-trigger {
-    display: inline-flex;
-  }
-
   .doc-layout {
     grid-template-columns: 230px minmax(0, 1fr);
   }
