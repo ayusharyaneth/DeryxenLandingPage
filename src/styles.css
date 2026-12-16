@@ -3130,7 +3130,7 @@ svg {
 
 @media (max-width: 1220px) {
   .ff-footer {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
 }
 
