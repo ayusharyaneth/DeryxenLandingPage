@@ -1,76 +1,80 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { LINKS } from '../content';
-import { EASE_OUT } from './Reveal';
-import WorkspaceStudy from './WorkspaceStudy';
+import { DOC_LINKS } from '../data/deryxen';
+import DockStage from './DockStage';
+import GitHubMark from './GitHubMark';
+import { AUTH_EASE, MaskedLine } from './MotionPrimitives';
 
-export default function Hero() {
+export default function Hero({ theme }) {
   const reduceMotion = useReducedMotion();
 
-  const enterProps = (delay = 0, y = 10) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.38, ease: EASE_OUT, delay },
-        };
-
   return (
-    <section className="hero" id="overview" aria-labelledby="hero-title">
+    <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="container">
-        <div className="hero-header">
-          <div className="hero-headline-col">
-            <motion.a className="hero-pill" href="#architecture" {...enterProps(0, 6)}>
-              <span className="hero-pill-badge">v0.1.0</span>
-              <span>Rust + Tauri 2 for Windows 10/11</span>
+        <div className="hero-top">
+          <div className="hero-left">
+            <motion.a
+              className="status-badge"
+              href="#status"
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: AUTH_EASE }}
+            >
+              <span className="status-badge-dot" aria-hidden="true" />
+              <span>Early development · Windows 10/11 · Rust + Tauri 2</span>
               <ArrowRight size={13} aria-hidden="true" />
             </motion.a>
 
             <h1 className="hero-title" id="hero-title">
-              <motion.span className="hero-title-line" {...enterProps(0.03, 12)}>
-                Shape your desktop.
-              </motion.span>
-              <motion.span className="hero-title-line hero-title-accent" {...enterProps(0.07, 12)}>
+              <MaskedLine delay={0.04}>Shape your desktop.</MaskedLine>
+              <MaskedLine className="hero-title-highlight" delay={0.1}>
                 Your way.
-              </motion.span>
+              </MaskedLine>
             </h1>
           </div>
 
-          <motion.div className="hero-copy-col" {...enterProps(0.09, 10)}>
-            <p className="hero-lead">
-              Deryxen brings application launching, running task tracking, lazy system modules, and
-              9-tab live personalization into one focused Windows dock — built on a pure Rust core.
+          <motion.div
+            className="hero-right"
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.44, ease: AUTH_EASE, delay: 0.12 }}
+          >
+            <p className="hero-summary">
+              Deryxen is a customizable Windows desktop environment in active development — bringing
+              application launching, task switching, glanceable modules, and live appearance
+              controls into one coherent workspace.
             </p>
 
             <div className="hero-actions">
               <a
-                className="btn btn-primary btn-split"
-                href={LINKS.repository}
+                className="cta-pill cta-lg"
+                href={DOC_LINKS.repository}
                 target="_blank"
                 rel="noreferrer"
               >
-                <span>Explore repository</span>
-                <span className="btn-split-meta">MIT</span>
+                <GitHubMark size={15} />
+                <span>Explore on GitHub</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-              <a className="btn btn-secondary" href="#interface">
-                Explore interface <ArrowDown size={15} aria-hidden="true" />
+              <a className="btn-outline" href="#customize">
+                <span>Preview settings</span>
+                <ArrowDown size={15} aria-hidden="true" />
               </a>
             </div>
 
-            <p className="hero-meta-note">
-              <span>Windows 10/11 x64</span>
-              <span aria-hidden="true">·</span>
-              <span>Source build only</span>
-              <span aria-hidden="true">·</span>
-              <span>No public installer yet</span>
+            <p className="hero-footnote">
+              Builds from source on Windows x64 · No public installer yet · MIT License
             </p>
           </motion.div>
         </div>
 
-        <motion.div className="hero-showcase-wrap" {...enterProps(0.12, 12)}>
-          <WorkspaceStudy />
+        <motion.div
+          className="hero-stage-shell"
+          initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.52, ease: AUTH_EASE, delay: 0.18 }}
+        >
+          <DockStage theme={theme} />
         </motion.div>
       </div>
     </section>

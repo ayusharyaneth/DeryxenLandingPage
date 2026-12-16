@@ -1,35 +1,36 @@
 import { ArrowUpRight } from 'lucide-react';
-import { LINKS } from '../content';
+import { DOC_LINKS } from '../data/deryxen';
 import Brand from './Brand';
 
-const COLUMNS = [
+const FOOTER_GROUPS = [
   {
-    heading: 'Navigation',
+    title: 'Explore',
     links: [
-      { label: 'Philosophy', href: '#philosophy' },
-      { label: 'Interface', href: '#interface' },
+      { label: 'Experience', href: '#experience' },
       { label: 'Capabilities', href: '#capabilities' },
-      { label: 'Architecture', href: '#architecture' },
-      { label: 'FAQ', href: '#faq' },
+      { label: 'Customize', href: '#customize' },
+      { label: 'Foundation', href: '#foundation' },
+      { label: 'Status', href: '#status' },
     ],
   },
   {
-    heading: 'Documentation',
+    title: 'Documentation',
     links: [
-      { label: 'Architecture', href: LINKS.architecture, external: true },
-      { label: 'Parity matrix', href: LINKS.parity, external: true },
-      { label: 'Build guide', href: LINKS.build, external: true },
-      { label: 'Testing', href: LINKS.testing, external: true },
+      { label: 'README', href: DOC_LINKS.readme, external: true },
+      { label: 'Architecture', href: DOC_LINKS.architecture, external: true },
+      { label: 'Parity matrix', href: DOC_LINKS.parity, external: true },
+      { label: 'Build guide', href: DOC_LINKS.build, external: true },
+      { label: 'Testing', href: DOC_LINKS.testing, external: true },
     ],
   },
   {
-    heading: 'Repository',
+    title: 'Repository',
     links: [
-      { label: 'GitHub', href: LINKS.repository, external: true },
-      { label: 'Changelog', href: LINKS.changelog, external: true },
-      { label: 'Contributing', href: LINKS.contributing, external: true },
-      { label: 'MIT license', href: LINKS.license, external: true },
-      { label: 'Security', href: LINKS.security, external: true },
+      { label: 'GitHub', href: DOC_LINKS.repository, external: true },
+      { label: 'Changelog', href: DOC_LINKS.changelog, external: true },
+      { label: 'Contributing', href: DOC_LINKS.contributing, external: true },
+      { label: 'MIT license', href: DOC_LINKS.license, external: true },
+      { label: 'Security', href: DOC_LINKS.security, external: true },
     ],
   },
 ];
@@ -38,28 +39,22 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-grid">
-          <div className="footer-brand">
+        <div className="footer-main">
+          <div className="footer-brand-col">
             <Brand />
-            <p className="footer-tagline">
-              A Windows 10/11 desktop dock built with Rust and Tauri 2. Focused by default,
-              documented honestly.
+            <p className="footer-tagline">Shape your desktop. Your way.</p>
+            <p className="footer-summary">
+              Windows 10/11 x64 desktop customization project built with Rust and Tauri 2. Source
+              build only; no public installer yet.
             </p>
-            <div className="footer-meta">
-              <span>v0.1.0</span>
-              <span aria-hidden="true">·</span>
-              <span>Windows x64</span>
-              <span aria-hidden="true">·</span>
-              <span>MIT License</span>
-            </div>
           </div>
 
-          <div className="footer-columns">
-            {COLUMNS.map((col) => (
-              <div className="footer-col" key={col.heading}>
-                <p className="footer-col-title">{col.heading}</p>
+          <div className="footer-nav-groups">
+            {FOOTER_GROUPS.map((group) => (
+              <div className="footer-group" key={group.title}>
+                <p className="footer-group-title">{group.title}</p>
                 <ul>
-                  {col.links.map(({ label, href, external }) => (
+                  {group.links.map(({ label, href, external }) => (
                     <li key={label}>
                       {external ? (
                         <a href={href} target="_blank" rel="noreferrer">
@@ -77,9 +72,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer-bottom">
+        <div className="footer-bar">
           <span>© {new Date().getFullYear()} Deryxen · MIT License</span>
-          <span>Source build only — no public installer yet</span>
+          <span>Windows 10/11 x64 · Rust + Tauri 2</span>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>
