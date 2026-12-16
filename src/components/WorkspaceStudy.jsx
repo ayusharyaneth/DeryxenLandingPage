@@ -2,369 +2,379 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Activity,
-  Keyboard,
+  Clock,
   Layers,
-  Palette,
-  PanelsTopLeft,
   Search,
+  Sparkles,
 } from 'lucide-react';
-import { DOCK_APPS, SETTINGS_TABS } from '../content';
+import { CRATES, DOCK_APPS, SETTINGS_TABS } from '../content';
 
 const APP_DETAILS = {
   files: {
     area: 'deryxen-platform · shell folders',
-    summary: 'Pinned directories and Windows shell paths launched directly from the dock.',
+    summary: 'Open pinned directories and Windows shell paths directly from the dock.',
     shortcut: 'Win + E',
+    tasks: '2 windows',
   },
   browser: {
     area: 'Launcher & task grouping',
-    summary: 'Quick-launch pinned apps with running task indicators and grouping counters.',
+    summary: 'Switch between active browser sessions with grouped task badges.',
     shortcut: 'Win + B',
+    tasks: '3 windows',
   },
   code: {
     area: 'Daily development',
-    summary: 'Always-on-top dock with reserved Windows appbar space so maximized windows never overlap.',
+    summary: 'Always-on-top dock with reserved Windows appbar space so maximized windows stay clear.',
     shortcut: 'Win + C',
+    tasks: '1 window',
   },
   terminal: {
-    area: 'Command workflows',
-    summary: 'Instant access to shell sessions alongside lazy CPU, RAM, and Net bandwidth modules.',
+    area: 'Cargo & shell workflows',
+    summary: 'One-click terminal access paired with lazy CPU, RAM, and Net bandwidth modules.',
     shortcut: 'Win + T',
+    tasks: '1 window',
   },
   music: {
-    area: 'Ambient audio',
-    summary: 'Compact desktop controls styled to stay calm and out of the way during work.',
+    area: 'Background audio',
+    summary: 'Keep everyday playback controls close without crowding the taskbar.',
     shortcut: 'Win + M',
+    tasks: 'Idle',
   },
   settings: {
     area: '9-tab live workspace',
     summary: 'Immediate JSON-persisted settings with an integrated search palette and hash routing.',
-    shortcut: 'Win + ,',
+    shortcut: 'Ctrl + K',
+    tasks: 'Live apply',
   },
 };
 
-const TAB_NOTES = {
-  Content: 'Manage pinned launchers, folders, and separators stored in versioned config.',
-  Modules: 'Toggle lazy dock-resident modules: Clock, CPU, RAM, and Net bandwidth.',
-  Position: 'Choose monitor edge, per-monitor DPI sizing, and reserved screen space.',
-  Behavior: 'Configure activation hotkey, auto-hide rules, and task grouping.',
-  Appearance: 'Adjust accent color, surface transparency, and backdrop blur.',
-  Effects: 'Select transform icon effects: Magnify, Bounce, Squish, Fade, Spin, or Glow.',
-  Tasks: 'Control running window badges, grouping counters, and click actions.',
-  General: 'Startup integration, Windows tray icon behavior, and config management.',
-  About: 'Versioned schema details, MIT license, and documentation links.',
+const TAB_DESCRIPTIONS = {
+  Content: {
+    heading: 'Dock items & launchers',
+    body: 'Reorder pinned programs, shell folders, and separators stored in versioned config.',
+    rows: [
+      ['Pinned launchers', '6 applications'],
+      ['Separators', 'Grouped by context'],
+      ['Config format', 'Versioned JSON (v1+)'],
+    ],
+  },
+  Modules: {
+    heading: 'Lazy dock-resident modules',
+    body: 'Modules spawn polling only when present on the dock — zero idle overhead when absent.',
+    rows: [
+      ['Clock', 'Analog & digital · timezone'],
+      ['CPU & RAM', 'Gauge or histogram'],
+      ['Net meter', 'Per-adapter up / down'],
+    ],
+  },
+  Position: {
+    heading: 'Screen placement & DPI',
+    body: 'Anchor to monitor edges with per-monitor DPI scaling and Windows appbar reserved space.',
+    rows: [
+      ['Reserved space', 'Signed pixel gap'],
+      ['DPI handling', 'Per-monitor aware'],
+      ['Activation', 'Global hotkey'],
+    ],
+  },
+  Behavior: {
+    heading: 'Task tracking & clicks',
+    body: 'Track running Windows applications with grouping counters and left/right click actions.',
+    rows: [
+      ['Task grouping', 'Badge counter active'],
+      ['Click actions', 'Left / right mapped'],
+      ['Auto-hide', 'Hotkey toggle'],
+    ],
+  },
+  Appearance: {
+    heading: 'Surface & accent tokens',
+    body: 'Tune accent color, surface transparency, and backdrop blur with instant visual preview.',
+    rows: [
+      ['Transparency', 'Per-pixel layered'],
+      ['Accent color', 'Live CSS token update'],
+      ['Apply mode', 'Immediate (no OK dialog)'],
+    ],
+  },
+  Effects: {
+    heading: 'Transform icon effects',
+    body: 'Pair hover and launch interactions with GPU-smooth Magnify, Bounce, Squish, Fade, Spin, or Glow.',
+    rows: [
+      ['Hover effect', 'Magnify · Glow · Spin'],
+      ['Launch effect', 'Bounce · Squish · Fade'],
+      ['Motion safety', 'Reduced-motion aware'],
+    ],
+  },
+  Tasks: {
+    heading: 'Running application list',
+    body: 'Enumerate open Windows processes cleanly via deryxen-platform without shell hooks.',
+    rows: [
+      ['Window tracking', 'deryxen-platform'],
+      ['Indicators', 'Active dot + badge'],
+      ['Exclusions', 'Configurable filter'],
+    ],
+  },
+  General: {
+    heading: 'System tray & startup',
+    body: 'Control Windows tray visibility, toggle dock or settings, and manage persistent config.',
+    rows: [
+      ['Tray icon', 'Tauri Windows tray'],
+      ['Persistence', 'Auto-saved on change'],
+      ['Diagnostics', 'Unit-tested core'],
+    ],
+  },
+  About: {
+    heading: 'Deryxen v0.1.0',
+    body: 'MIT-licensed Rust + Tauri 2 Windows dock project built in the open.',
+    rows: [
+      ['Target OS', 'Windows 10/11 (x64)'],
+      ['Stack', 'Rust + Tauri 2 + TS'],
+      ['License', 'MIT'],
+    ],
+  },
 };
 
-const CRATES = [
-  {
-    name: 'deryxen-core',
-    role: 'Pure Rust · OS-independent',
-    desc: 'Versioned config model, JSON persistence, search index, and feature logic.',
-  },
-  {
-    name: 'deryxen-platform',
-    role: 'Windows OS integration',
-    desc: 'Process launching, window enumeration, shell folders, appbar space, and tray.',
-  },
-  {
-    name: 'app/src-tauri',
-    role: 'Tauri 2 + TypeScript / CSS',
-    desc: 'Frameless transparent dock window, 9-tab settings pane, and typed IPC.',
-  },
-];
-
-const STUDY_VIEWS = [
-  { id: 'workspace', label: 'Workspace' },
-  { id: 'settings', label: 'Settings (9 tabs)' },
-  { id: 'architecture', label: 'Crate layout' },
+const MODES = [
+  { id: 'desktop', label: 'Dock & Settings' },
+  { id: 'crates', label: 'Crate Layout' },
 ];
 
 export default function WorkspaceStudy() {
-  const [view, setView] = useState('workspace');
+  const [mode, setMode] = useState('desktop');
   const [activeApp, setActiveApp] = useState('code');
-  const [activeTab, setActiveTab] = useState('Appearance');
-  const [focusMode, setFocusMode] = useState(true);
+  const [activeTab, setActiveTab] = useState('Modules');
+  const [searchQuery, setSearchQuery] = useState('');
   const reduceMotion = useReducedMotion();
 
   const currentApp = DOCK_APPS.find((app) => app.id === activeApp) ?? DOCK_APPS[2];
-  const detail = APP_DETAILS[currentApp.id];
+  const appDetail = APP_DETAILS[currentApp.id];
+  const tabDetail = TAB_DESCRIPTIONS[activeTab];
   const ActiveIcon = currentApp.icon;
 
+  const filteredTabs = searchQuery.trim()
+    ? SETTINGS_TABS.filter((tab) =>
+        tab.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+      )
+    : SETTINGS_TABS;
+
   return (
-    <div className="study">
-      <div
-        className="study-frame"
-        role="region"
-        aria-label="Interactive product preview of Deryxen workspace, 9-tab settings, and Rust crate layout"
-      >
-        <div className="study-head">
-          <span className="study-brand">
-            <span className="study-mark" aria-hidden="true">D</span>
-            <span>Deryxen</span>
-            <span className="study-head-sep" aria-hidden="true">/</span>
-            <span className="study-head-sub">Windows 10/11</span>
+    <div className="showcase" role="region" aria-label="Interactive Deryxen Windows dock and settings showcase">
+      <div className="showcase-bar">
+        <div className="showcase-bar-left">
+          <span className="showcase-window-dots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
           </span>
-
-          <div className="study-view-tabs" role="tablist" aria-label="Preview mode">
-            {STUDY_VIEWS.map(({ id, label }) => {
-              const isSelected = view === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  className={`study-view-tab${isSelected ? ' is-active' : ''}`}
-                  onClick={() => setView(id)}
-                >
-                  {isSelected && (
-                    <motion.span
-                      className="study-view-pill"
-                      layoutId={reduceMotion ? undefined : 'hero-study-tab'}
-                      transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="study-view-label">{label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="study-head-right">
-            <button
-              type="button"
-              className={`study-focus-chip${focusMode ? ' is-on' : ''}`}
-              aria-pressed={focusMode}
-              onClick={() => setFocusMode((v) => !v)}
-            >
-              <span className="study-focus-dot" aria-hidden="true" />
-              <span>{focusMode ? 'Focus: Quiet' : 'Focus: Standard'}</span>
-            </button>
-          </div>
+          <span className="showcase-title">Deryxen · Windows 10/11 Workspace</span>
         </div>
 
-        <div className="study-canvas">
-          <AnimatePresence mode="wait" initial={false}>
-            {view === 'workspace' && (
-              <motion.div
-                key="workspace"
-                className="study-view-pane"
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        <div className="showcase-mode-switch" role="tablist" aria-label="Showcase mode">
+          {MODES.map(({ id, label }) => {
+            const selected = mode === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                className={selected ? 'is-active' : ''}
+                onClick={() => setMode(id)}
               >
-                <div className="study-workbench">
-                  <div className="study-col study-col-left">
-                    <div className="study-card">
-                      <div className="study-card-head">
-                        <Palette size={12} strokeWidth={1.8} aria-hidden="true" />
-                        <span>Personalization</span>
-                        <i>04</i>
-                      </div>
-                      <div className="study-swatches" aria-hidden="true">
-                        <i style={{ background: 'var(--accent)' }} />
-                        <i style={{ background: '#e4e4e7' }} />
-                        <i style={{ background: '#71717a' }} />
-                      </div>
-                      <p className="study-card-note">Live accent &amp; glass controls</p>
-                    </div>
+                {selected && (
+                  <motion.span
+                    className="showcase-mode-pill"
+                    layoutId={reduceMotion ? undefined : 'showcase-mode-pill'}
+                    transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-                    <div className="study-card">
-                      <div className="study-card-head">
-                        <Keyboard size={12} strokeWidth={1.8} aria-hidden="true" />
-                        <span>Global hotkey</span>
-                        <i>05</i>
-                      </div>
-                      <div className="study-keys">
-                        <span>Win</span>
-                        <span>Space</span>
-                      </div>
-                      <p className="study-card-note">Dock activation &amp; search</p>
-                    </div>
-                  </div>
-
-                  <div className="study-center-card">
-                    <div className="study-center-head">
-                      <span className="study-center-badge">
-                        <ActiveIcon size={14} strokeWidth={1.8} aria-hidden="true" />
-                        <span>{currentApp.name}</span>
-                      </span>
-                      <span className="study-center-kbd">{detail.shortcut}</span>
-                    </div>
-
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={currentApp.id}
-                        className="study-center-body"
-                        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      >
-                        <p className="study-center-area">{detail.area}</p>
-                        <p className="study-center-summary">{detail.summary}</p>
-                      </motion.div>
-                    </AnimatePresence>
-
-                    <div className="study-center-foot">
-                      <span>{focusMode ? 'Reserved space active' : 'Standard window bounds'}</span>
-                      <span>{currentApp.note}</span>
-                    </div>
-                  </div>
-
-                  <div className="study-col study-col-right">
-                    <div className="study-card">
-                      <div className="study-card-head">
-                        <Activity size={12} strokeWidth={1.8} aria-hidden="true" />
-                        <span>Lazy modules</span>
-                        <i>03</i>
-                      </div>
-                      <div className="study-meters" aria-hidden="true">
-                        <span className="study-meter"><i style={{ width: '58%' }} /></span>
-                        <span className="study-meter"><i style={{ width: '42%' }} /></span>
-                        <span className="study-meter"><i style={{ width: '28%' }} /></span>
-                      </div>
-                      <p className="study-card-note">CPU · RAM · Net (when docked)</p>
-                    </div>
-
-                    <div className="study-card">
-                      <div className="study-card-head">
-                        <PanelsTopLeft size={12} strokeWidth={1.8} aria-hidden="true" />
-                        <span>Icon effects</span>
-                        <i>02</i>
-                      </div>
-                      <div className="study-widget-row">
-                        <span className="study-pill">Magnify</span>
-                        <span className={`study-toggle${focusMode ? ' is-on' : ''}`} aria-hidden="true">
-                          <i />
-                        </span>
-                      </div>
-                      <div className="study-widget-row">
-                        <span className="study-pill">Glass</span>
-                        <span className="study-slider" aria-hidden="true"><i /></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="study-dock-wrap">
-                  <div className="study-dock" role="group" aria-label="Interactive workspace dock">
-                    {DOCK_APPS.map(({ id, name, icon: Icon }) => {
-                      const isSelected = activeApp === id;
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          className={`study-app${isSelected ? ' is-active' : ''}`}
-                          aria-label={`Preview ${name}`}
-                          aria-pressed={isSelected}
-                          onClick={() => setActiveApp(id)}
-                        >
-                          <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
-                          {isSelected && (
-                            <motion.span
-                              className="study-app-dot"
-                              layoutId={reduceMotion ? undefined : 'hero-dock-dot'}
-                              transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                              aria-hidden="true"
-                            />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {view === 'settings' && (
-              <motion.div
-                key="settings"
-                className="study-settings-pane"
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <div className="study-settings-sidebar">
-                  <div className="study-settings-search">
+      <AnimatePresence mode="wait" initial={false}>
+        {mode === 'desktop' ? (
+          <motion.div
+            key="desktop"
+            className="showcase-desktop"
+            initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="showcase-windows">
+              <div className="showcase-pane showcase-settings">
+                <div className="pane-sidebar">
+                  <div className="pane-search">
                     <Search size={12} aria-hidden="true" />
-                    <span>Search settings…</span>
-                    <kbd>Ctrl K</kbd>
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setSearchQuery(val);
+                        const match = SETTINGS_TABS.find((t) =>
+                          t.toLowerCase().includes(val.trim().toLowerCase()),
+                        );
+                        if (match) setActiveTab(match);
+                      }}
+                      placeholder="Filter 9 tabs…"
+                      aria-label="Filter settings tabs"
+                    />
                   </div>
-                  <div className="study-settings-tabs" role="group" aria-label="Deryxen settings tabs">
-                    {SETTINGS_TABS.map((tab) => (
+                  <div className="pane-tab-list" role="group" aria-label="Deryxen settings tabs">
+                    {filteredTabs.map((tab) => (
                       <button
                         key={tab}
                         type="button"
-                        className={`study-settings-tab${activeTab === tab ? ' is-active' : ''}`}
+                        className={`pane-tab${activeTab === tab ? ' is-active' : ''}`}
                         aria-pressed={activeTab === tab}
                         onClick={() => setActiveTab(tab)}
                       >
                         {tab}
                       </button>
                     ))}
+                    {filteredTabs.length === 0 && (
+                      <span className="pane-empty">No matching tab</span>
+                    )}
                   </div>
                 </div>
 
-                <div className="study-settings-content">
-                  <div className="study-settings-header">
-                    <span className="study-center-area">Settings / {activeTab}</span>
-                    <span className="study-pill">Live apply · JSON</span>
+                <div className="pane-content">
+                  <div className="pane-content-head">
+                    <span className="pane-kicker">Settings / {activeTab}</span>
+                    <span className="pane-badge">Live apply</span>
                   </div>
-                  <h4>{activeTab} configuration</h4>
-                  <p>{TAB_NOTES[activeTab]}</p>
-                  <div className="study-settings-rows">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={activeTab}
+                      initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16 }}
+                    >
+                      <h3 className="pane-heading">{tabDetail.heading}</h3>
+                      <p className="pane-body">{tabDetail.body}</p>
+                      <dl className="pane-rows">
+                        {tabDetail.rows.map(([k, v]) => (
+                          <div key={k}>
+                            <dt>{k}</dt>
+                            <dd>{v}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              <div className="showcase-pane showcase-inspector">
+                <div className="pane-content-head">
+                  <span className="pane-kicker">Focused dock item</span>
+                  <kbd className="pane-kbd">{appDetail.shortcut}</kbd>
+                </div>
+
+                <div className="inspector-app">
+                  <span className="inspector-icon" aria-hidden="true">
+                    <ActiveIcon size={18} strokeWidth={1.75} />
+                  </span>
+                  <div>
+                    <strong>{currentApp.name}</strong>
+                    <span>{appDetail.tasks}</span>
+                  </div>
+                </div>
+
+                <p className="inspector-area">{appDetail.area}</p>
+                <p className="inspector-summary">{appDetail.summary}</p>
+
+                <div className="inspector-modules">
+                  <div className="inspector-mod-head">
+                    <Activity size={12} aria-hidden="true" />
+                    <span>Dock-resident modules</span>
+                  </div>
+                  <div className="inspector-mod-grid">
                     <div>
-                      <span>Persistence</span>
-                      <strong>Versioned config (deryxen-core)</strong>
+                      <span>Clock</span>
+                      <strong><Clock size={11} aria-hidden="true" /> 16:07</strong>
                     </div>
                     <div>
-                      <span>Search indexing</span>
-                      <strong>Tab + section + control matching</strong>
+                      <span>CPU</span>
+                      <strong>18%</strong>
                     </div>
                     <div>
-                      <span>Scroll isolation</span>
-                      <strong>Independent per-tab scroll position</strong>
+                      <span>RAM</span>
+                      <strong>42%</strong>
+                    </div>
+                    <div>
+                      <span>Net</span>
+                      <strong>1.4 MB/s</strong>
                     </div>
                   </div>
                 </div>
-              </motion.div>
-            )}
+              </div>
+            </div>
 
-            {view === 'architecture' && (
-              <motion.div
-                key="architecture"
-                className="study-arch-pane"
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {CRATES.map((crate, idx) => (
-                  <div className="study-crate-card" key={crate.name}>
-                    <div className="study-card-head">
-                      <Layers size={12} strokeWidth={1.8} aria-hidden="true" />
-                      <span>Layer 0{idx + 1}</span>
-                      <i>Rust</i>
-                    </div>
-                    <h4 className="study-crate-name">{crate.name}</h4>
-                    <span className="study-crate-role">{crate.role}</span>
-                    <p className="study-crate-desc">{crate.desc}</p>
-                  </div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        <div className="study-foot">
-          <span>Cargo workspace · v0.1.0</span>
-          <span>Interactive preview · reflects documented architecture</span>
-        </div>
-      </div>
+            <div className="showcase-dock-area">
+              <div className="showcase-dock" role="group" aria-label="Interactive Deryxen dock">
+                {DOCK_APPS.map(({ id, name, icon: Icon }) => {
+                  const isSelected = activeApp === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className={`showcase-dock-item${isSelected ? ' is-active' : ''}`}
+                      aria-label={`Select ${name}`}
+                      aria-pressed={isSelected}
+                      onClick={() => setActiveApp(id)}
+                    >
+                      <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+                      {isSelected && (
+                        <motion.span
+                          className="showcase-dock-dot"
+                          layoutId={reduceMotion ? undefined : 'showcase-dock-dot'}
+                          transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+                <span className="showcase-dock-sep" aria-hidden="true" />
+                <div className="showcase-dock-module" aria-hidden="true">
+                  <Sparkles size={13} />
+                  <span>16:07</span>
+                </div>
+              </div>
+              <p className="showcase-caption">
+                Interactive product preview · reflects documented dock, 9-tab settings, and lazy modules
+              </p>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="crates"
+            className="showcase-crates"
+            initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {CRATES.map((crate) => (
+              <div className="crate-card" key={crate.name}>
+                <div className="crate-head">
+                  <span className="crate-layer">Layer {crate.layer}</span>
+                  <Layers size={14} aria-hidden="true" />
+                </div>
+                <h3 className="crate-name">{crate.name}</h3>
+                <p className="crate-role">{crate.role}</p>
+                <p className="crate-summary">{crate.summary}</p>
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

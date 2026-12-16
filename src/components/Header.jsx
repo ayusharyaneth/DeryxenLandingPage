@@ -20,7 +20,7 @@ function ThemeToggle({ theme, onToggle }) {
       aria-label={label}
       title={label}
     >
-      {isDark ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
+      {isDark ? <Sun size={15} strokeWidth={1.8} /> : <Moon size={15} strokeWidth={1.8} />}
     </button>
   );
 }
@@ -28,7 +28,7 @@ function ThemeToggle({ theme, onToggle }) {
 export default function Header({ theme, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('#overview');
+  const [active, setActive] = useState('#philosophy');
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -51,7 +51,7 @@ export default function Header({ theme, onToggleTheme }) {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible) setActive(`#${visible.target.id}`);
       },
-      { rootMargin: '-40% 0px -52% 0px', threshold: [0, 0.2, 0.5] },
+      { rootMargin: '-38% 0px -52% 0px', threshold: [0, 0.2, 0.5] },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -65,7 +65,7 @@ export default function Header({ theme, onToggleTheme }) {
       if (event.key === 'Escape') setOpen(false);
     };
     const onResize = () => {
-      if (window.innerWidth > 880) setOpen(false);
+      if (window.innerWidth > 900) setOpen(false);
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -91,29 +91,39 @@ export default function Header({ theme, onToggleTheme }) {
                 className="nav-link"
                 aria-current={isActive ? 'true' : undefined}
               >
-                <span>{item.label}</span>
                 {isActive && (
                   <motion.span
-                    className="nav-active-bar"
-                    layoutId={reduceMotion ? undefined : 'nav-active-bar'}
+                    className="nav-pill"
+                    layoutId={reduceMotion ? undefined : 'nav-pill'}
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     aria-hidden="true"
                   />
                 )}
+                <span className="nav-link-text">{item.label}</span>
               </a>
             );
           })}
         </nav>
 
         <div className="header-actions">
+          <a
+            className="header-docs-link"
+            href={LINKS.readme}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Docs
+          </a>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <a
-            className="btn btn-secondary btn-sm header-repo"
+            className="btn btn-primary btn-sm header-repo"
             href={LINKS.repository}
             target="_blank"
             rel="noreferrer"
           >
-            <GitHubMark size={14} /> Repository <ArrowUpRight size={13} aria-hidden="true" />
+            <GitHubMark size={13} />
+            <span>GitHub</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
           </a>
           <button
             className="icon-btn menu-btn"
@@ -123,7 +133,7 @@ export default function Header({ theme, onToggleTheme }) {
             aria-label={open ? 'Close navigation' : 'Open navigation'}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={17} /> : <Menu size={17} />}
           </button>
         </div>
 
@@ -160,17 +170,28 @@ export default function Header({ theme, onToggleTheme }) {
                     <span className="mobile-nav-dot" aria-hidden="true" />
                   </a>
                 ))}
-                <a
-                  className="mobile-nav-repo"
-                  href={LINKS.repository}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setOpen(false)}
-                >
-                  <GitHubMark size={16} />
-                  <span>Follow on GitHub</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
+                <div className="mobile-nav-foot">
+                  <a
+                    className="mobile-nav-secondary"
+                    href={LINKS.readme}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setOpen(false)}
+                  >
+                    Documentation <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                  <a
+                    className="mobile-nav-repo"
+                    href={LINKS.repository}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setOpen(false)}
+                  >
+                    <GitHubMark size={15} />
+                    <span>Follow on GitHub</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
               </motion.nav>
             </>
           )}
