@@ -1,4 +1,4 @@
-import { BookOpen, Monitor } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { DOC_LINKS } from '../data/deryxen';
 import Brand from './Brand';
 import GitHubMark from './GitHubMark';
@@ -19,7 +19,7 @@ export default function Footer() {
             <div className="ff-footer-identity">
               <Brand />
               <span className="ff-footer-divider" aria-hidden="true" />
-              <p className="ff-footer-tagline">Shape your desktop. Your way.</p>
+              <span className="ff-footer-copyright">© {new Date().getFullYear()} Deryxen</span>
             </div>
 
             <div className="ff-footer-right">
@@ -53,21 +53,6 @@ export default function Footer() {
                   <GitHubMark size={14} />
                 </a>
               </div>
-            </div>
-          </div>
-
-          <div className="ff-footer-colophon">
-            <span className="ff-footer-os">
-              <Monitor size={12} strokeWidth={1.8} aria-hidden="true" />
-              <span>Windows 11 (x86-64 &amp; ARM64) · Early dev</span>
-            </span>
-
-            <div className="ff-footer-legal">
-              <a href={DOC_LINKS.license} target="_blank" rel="noreferrer">
-                MIT License
-              </a>
-              <span aria-hidden="true">·</span>
-              <span>© {new Date().getFullYear()} Deryxen</span>
             </div>
           </div>
         </div>
