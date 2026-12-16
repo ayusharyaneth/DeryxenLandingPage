@@ -108,7 +108,7 @@ export default function CustomizationSection() {
                     showModules={showModules}
                     showSettingsOverlay={activeCategory.id === 'appearance'}
                     activeSettingTab={activeCategory.label}
-                    caption={`Live Tokens · --accent ${accent} · ${edge}`}
+                    caption="Deryxen Dock · Live Preview"
                   />
 
                   <div className="ff-studio-token-strip" aria-label="Active dock token values">
