@@ -1,14 +1,12 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import AreasSection from './components/AreasSection';
-import ClosingSection from './components/ClosingSection';
-import FaqSection from './components/FaqSection';
+import CustomizationSection from './components/CustomizationSection';
+import ExperienceSection from './components/ExperienceSection';
 import Footer from './components/Footer';
+import FoundationSection from './components/FoundationSection';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import IdeaSection from './components/IdeaSection';
-import InterfaceSection from './components/InterfaceSection';
-import StatusSection from './components/StatusSection';
+import ReleaseCta from './components/ReleaseCta';
 
 const THEME_KEY = 'deryxen-theme';
 
@@ -30,14 +28,14 @@ export default function App() {
     root.style.colorScheme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0c0d10' : '#f5f4f0');
+      ?.setAttribute('content', theme === 'dark' ? '#0b0e14' : '#f8f7f4');
   }, [theme]);
 
   useEffect(() => {
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {
-      /* The page remains usable when storage is unavailable. */
+      /* Continue cleanly when storage is unavailable. */
     }
   }, [theme]);
 
@@ -78,19 +76,17 @@ export default function App() {
   };
 
   return (
-    <div className="site" id="top">
+    <div className="site">
       <a className="skip-link" href="#main">Skip to content</a>
 
       <Header theme={theme} onToggleTheme={toggleTheme} />
 
       <main id="main">
-        <Hero />
-        <IdeaSection />
-        <InterfaceSection />
-        <AreasSection />
-        <StatusSection />
-        <FaqSection />
-        <ClosingSection />
+        <Hero theme={theme} />
+        <ExperienceSection />
+        <CustomizationSection />
+        <FoundationSection />
+        <ReleaseCta />
       </main>
 
       <Footer />
