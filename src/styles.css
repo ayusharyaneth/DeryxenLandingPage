@@ -1138,6 +1138,55 @@ svg {
   padding-bottom: var(--band-pad-y-bottom);
 }
 
+.ff-exp-part + .ff-exp-part {
+  margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+  padding-top: clamp(1.75rem, 3.2vw, 2.5rem);
+  border-top: 1px solid var(--border);
+}
+
+.ff-exp-part-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ff-exp-part-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  margin-top: 2px;
+  border-radius: 7px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  flex: none;
+}
+
+.ff-exp-part-copy {
+  min-width: 0;
+}
+
+.ff-exp-part-title {
+  font-size: 1.05rem;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.ff-exp-part-sub {
+  margin-top: 3px;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
 .ff-exp-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1909,12 +1958,8 @@ svg {
 }
 
 /* ==========================================================================
-   Redesigned Customization Workbench (#customize)
+   Integrated Customization Workbench (#experience Part 02)
    ========================================================================== */
-
-.ff-studio-pad {
-  padding-bottom: var(--band-pad-y-bottom);
-}
 
 .ff-studio-workbench {
   border: 1px solid var(--border-strong);
