@@ -2097,107 +2097,152 @@ svg {
 }
 
 /* ==========================================================================
-   Compact Minimal Architectural Footer (freefall midnight panel finish, restrained size)
+   Compact Minimal Footer (freefall.run midnight panel, understated & compact)
    ========================================================================== */
 
 .ff-footer {
-  padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
 }
 
-.ff-footer-panel {
-  border-radius: 18px;
+.ff-footer-card {
+  border-radius: 20px;
   border: 1px solid var(--footer-border);
   background: var(--footer-bg);
   color: var(--footer-text);
-  padding: clamp(1.1rem, 2.2vw, 1.4rem) clamp(1.15rem, 2.8vw, 1.75rem);
+  padding: 15px clamp(16px, 2.4vw, 24px) 13px;
 }
 
-.ff-footer-panel .brand {
+.ff-footer-card .brand {
   color: var(--footer-text);
 }
 
-.ff-footer-top {
+.ff-footer-card .brand-wordmark {
+  font-size: 0.98rem;
+}
+
+.ff-footer-main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 10px 20px;
 }
 
-.ff-footer-brand {
+.ff-footer-identity {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
-.ff-footer-sep {
+.ff-footer-divider {
   width: 1px;
-  height: 14px;
+  height: 13px;
   background: var(--footer-border);
 }
 
 .ff-footer-tagline {
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   color: var(--footer-muted);
+  letter-spacing: -0.01em;
 }
 
-.ff-footer-nav {
+.ff-footer-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 16px;
+  gap: 10px 16px;
 }
 
-.ff-footer-nav a {
+.ff-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.ff-footer-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 36px;
+  min-height: 32px;
   color: var(--footer-muted);
-  font-size: 0.82rem;
+  font-size: 0.79rem;
   font-weight: 500;
   text-decoration: none;
   transition: color var(--dur-fast) ease;
 }
 
-.ff-footer-nav a:hover {
+.ff-footer-link:hover {
   color: var(--footer-text);
 }
 
-.ff-footer-bottom {
+.ff-footer-tiles {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ff-foot-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 32px;
+  height: 32px;
+  padding-inline: 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--footer-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.ff-foot-tile:hover {
+  color: var(--footer-text);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.ff-footer-colophon {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 18px;
-  margin-top: 12px;
-  padding-top: 11px;
+  gap: 6px 16px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid var(--footer-border);
   color: var(--footer-muted);
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.66rem;
 }
 
-.ff-footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-
-.ff-footer-top-link {
+.ff-footer-os {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  color: var(--footer-text);
-  font-weight: 500;
-  text-decoration: none;
-  transition: opacity var(--dur-fast) ease;
+  gap: 6px;
 }
 
-.ff-footer-top-link:hover {
-  opacity: 0.8;
+.ff-footer-legal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ff-footer-legal a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+
+.ff-footer-legal a:hover {
+  color: var(--footer-text);
 }
 
 /* ==========================================================================
@@ -2490,24 +2535,47 @@ svg {
     flex: none;
   }
 
-  .ff-footer-sep {
+  .ff-footer-card {
+    border-radius: 16px;
+    padding: 13px 14px 12px;
+  }
+
+  .ff-footer-divider {
     display: none;
   }
 
-  .ff-footer-brand {
+  .ff-footer-identity {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .ff-footer-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ff-footer-links {
+    gap: 0 12px;
+  }
+
+  .ff-footer-link {
+    min-height: 36px;
+  }
+
+  .ff-foot-tile {
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .ff-footer-colophon {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-  }
-
-  .ff-footer-nav {
-    gap: 2px 14px;
-  }
-
-  .ff-footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+    margin-top: 9px;
+    padding-top: 9px;
   }
 }
 
