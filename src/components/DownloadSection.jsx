@@ -14,11 +14,6 @@ export default function DownloadSection() {
 
           <div className="ff-download-inner">
             <div className="ff-download-head">
-              <span className="ff-status-pill is-static">
-                <span className="ff-status-pulse" aria-hidden="true" />
-                <span>Windows 11 (x86-64 &amp; ARM64) · Official Release · MIT License</span>
-              </span>
-
               <h2 id="download-heading" className="ff-download-title">
                 Download Deryxen for Windows
               </h2>

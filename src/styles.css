@@ -484,47 +484,8 @@ svg {
   margin-inline: auto;
 }
 
-.ff-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 13px;
-  border-radius: 999px;
-  border: 1px solid rgba(7, 26, 49, 0.14);
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  color: #071a31;
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: transform var(--dur-fast) var(--ease-auth), border-color var(--dur-fast) ease;
-}
-
-.theme-dark .ff-status-pill {
-  background: rgba(17, 25, 42, 0.76);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #e8ecf4;
-}
-
-.ff-status-pill:hover {
-  transform: translateY(-1px);
-  border-color: var(--accent-border);
-}
-
-.ff-status-pill.is-static:hover {
-  transform: none;
-}
-
-.ff-status-pulse {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 .ff-hero-title {
-  margin-top: clamp(16px, 2.2vw, 22px);
+  margin-top: 0;
   color: var(--ink);
   font-size: clamp(2.35rem, 5.4vw, 4.4rem);
   font-weight: 560;
@@ -1896,7 +1857,7 @@ svg {
 }
 
 .ff-download-title {
-  margin-top: 15px;
+  margin-top: 0;
   color: var(--ink);
   font-size: clamp(1.85rem, 3.8vw, 2.9rem);
   font-weight: 560;

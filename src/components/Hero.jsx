@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Monitor } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { DOC_LINKS } from '../data/deryxen';
 import GitHubMark from './GitHubMark';
 import { AUTH_EASE, MaskedLine } from './MotionPrimitives';
@@ -30,18 +30,6 @@ export default function Hero() {
           <div className="ff-sky-grid" aria-hidden="true" />
 
           <div className="ff-hero-copy">
-            <motion.a
-              href="#capabilities"
-              className="ff-status-pill"
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.44, ease: AUTH_EASE }}
-            >
-              <span className="ff-status-pulse" aria-hidden="true" />
-              <Monitor size={13} aria-hidden="true" />
-              <span>Windows 11 · Rust + Tauri 2 · Early development</span>
-            </motion.a>
-
             <h1 className="ff-hero-title">
               <MaskedLine delay={0}>Shape your desktop.</MaskedLine>
               <MaskedLine delay={0.06} className="ff-title-accent">
