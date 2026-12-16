@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 
 export const REPO_URL = 'https://github.com/ayusharyaneth/Deryxen';
+export const SITE_URL = 'https://deryxen.ayusharyan.in/';
 
 // Verified pre-built Windows release metadata; set when an official release asset is published.
 export const OFFICIAL_RELEASE = null;
