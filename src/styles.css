@@ -1504,6 +1504,14 @@ svg {
     background-color var(--dur-fast) ease;
 }
 
+.ff-exp-mob-share-btn:focus-visible,
+.ff-exp-mob-copy-btn:focus-visible,
+.ff-exp-mob-fallback-link:focus-visible,
+.ff-exp-mob-url-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .ff-exp-mob-copy-btn:hover {
   border-color: var(--accent-border);
 }
@@ -2621,12 +2629,6 @@ svg {
   }
 }
 
-@media (max-width: 390px) {
-  .ff-exp-mob-actions {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 540px) {
   .ff-hero-frame {
     padding: 1.4rem 0.95rem;
@@ -2713,6 +2715,12 @@ svg {
   .ff-foot-tile {
     height: 36px;
     padding-inline: 11px;
+  }
+}
+
+@media (max-width: 410px) {
+  .ff-exp-mob-actions {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
