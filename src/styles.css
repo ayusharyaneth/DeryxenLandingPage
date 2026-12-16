@@ -1628,12 +1628,25 @@ svg {
 .ff-mini-dock-pill {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   gap: 6px;
   padding: 6px 9px;
   border-radius: 11px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(15, 19, 27, 0.78);
   color: #eef3fc;
+}
+
+@media (max-width: 374px) {
+  .ff-mini-dock-pill {
+    gap: 4px;
+    padding: 5px 7px;
+  }
+
+  .ff-mini-dock-tile {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 .ff-mini-dock-tile {
