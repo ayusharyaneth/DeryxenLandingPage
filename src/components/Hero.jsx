@@ -7,13 +7,13 @@ import WorkspaceStudy from './WorkspaceStudy';
 export default function Hero() {
   const reduceMotion = useReducedMotion();
 
-  const enterProps = (delay = 0, y = 14) =>
+  const enterProps = (delay = 0, y = 10) =>
     reduceMotion
       ? {}
       : {
           initial: { opacity: 0, y },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.52, ease: EASE_OUT, delay },
+          transition: { duration: 0.38, ease: EASE_OUT, delay },
         };
 
   return (
@@ -21,23 +21,23 @@ export default function Hero() {
       <div className="container">
         <div className="hero-header">
           <div className="hero-headline-col">
-            <motion.a className="hero-pill" href="#architecture" {...enterProps(0, 8)}>
+            <motion.a className="hero-pill" href="#architecture" {...enterProps(0, 6)}>
               <span className="hero-pill-badge">v0.1.0</span>
               <span>Rust + Tauri 2 for Windows 10/11</span>
               <ArrowRight size={13} aria-hidden="true" />
             </motion.a>
 
             <h1 className="hero-title" id="hero-title">
-              <motion.span className="hero-title-line" {...enterProps(0.05, 18)}>
+              <motion.span className="hero-title-line" {...enterProps(0.03, 12)}>
                 Shape your desktop.
               </motion.span>
-              <motion.span className="hero-title-line hero-title-accent" {...enterProps(0.12, 18)}>
+              <motion.span className="hero-title-line hero-title-accent" {...enterProps(0.07, 12)}>
                 Your way.
               </motion.span>
             </h1>
           </div>
 
-          <motion.div className="hero-copy-col" {...enterProps(0.18, 14)}>
+          <motion.div className="hero-copy-col" {...enterProps(0.09, 10)}>
             <p className="hero-lead">
               Deryxen brings application launching, running task tracking, lazy system modules, and
               9-tab live personalization into one focused Windows dock — built on a pure Rust core.
@@ -69,7 +69,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <motion.div className="hero-showcase-wrap" {...enterProps(0.24, 18)}>
+        <motion.div className="hero-showcase-wrap" {...enterProps(0.12, 12)}>
           <WorkspaceStudy />
         </motion.div>
       </div>
