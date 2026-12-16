@@ -161,8 +161,22 @@ export const PRODUCT_AREAS = [
     icon: Dock,
   },
   {
-    id: 'widgets',
+    id: 'personalization',
     index: '02',
+    title: 'Personalization',
+    status: 'Available',
+    summary:
+      'Nine-tab live-apply settings workspace for accent color tokens, backdrop blur, surface transparency, and reflections.',
+    items: [
+      { label: '9-tab Settings UI + Ctrl+K search', state: 'Available' },
+      { label: 'Live --accent, opacity & glass blur', state: 'Available' },
+      { label: 'External community theme packs', state: 'Planned' },
+    ],
+    icon: Palette,
+  },
+  {
+    id: 'widgets',
+    index: '03',
     title: 'Desktop Widgets',
     status: 'In Development',
     summary:
@@ -176,7 +190,7 @@ export const PRODUCT_AREAS = [
   },
   {
     id: 'insights',
-    index: '03',
+    index: '04',
     title: 'System Insights',
     status: 'In Development',
     summary:
@@ -187,20 +201,6 @@ export const PRODUCT_AREAS = [
       { label: 'Rich hover popout breakdowns', state: 'Planned' },
     ],
     icon: Activity,
-  },
-  {
-    id: 'personalization',
-    index: '04',
-    title: 'Personalization',
-    status: 'Available',
-    summary:
-      'Nine-tab live-apply settings workspace for accent color tokens, backdrop blur, surface transparency, and reflections.',
-    items: [
-      { label: '9-tab Settings UI + Ctrl+K search', state: 'Available' },
-      { label: 'Live --accent, opacity & glass blur', state: 'Available' },
-      { label: 'External community theme packs', state: 'Planned' },
-    ],
-    icon: Palette,
   },
   {
     id: 'shortcuts',
