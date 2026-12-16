@@ -4159,8 +4159,8 @@ svg {
 .doc-sidebar-ext {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 7px;
+  justify-content: flex-start;
+  gap: 8px;
   min-height: 32px;
   padding: 0 6px;
   border-radius: 7px;
