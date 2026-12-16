@@ -1,15 +1,22 @@
 import {
   Activity,
   Code2,
+  Cpu,
   Dock,
   Folder,
   Globe,
+  HardDrive,
   Keyboard,
+  Layers,
+  Monitor,
   Music2,
   Palette,
   PanelsTopLeft,
   Settings2,
+  ShieldCheck,
+  SlidersHorizontal,
   SquareTerminal,
+  Terminal,
 } from 'lucide-react';
 
 export const REPO_URL = 'https://github.com/ayusharyaneth/Deryxen';
@@ -52,18 +59,70 @@ export const DOCK_EDGES = [
 ];
 
 export const DOCK_EFFECTS = [
-  { id: 'magnify', label: 'Magnify', detail: 'Scale lift on hover' },
-  { id: 'bounce', label: 'Bounce', detail: 'Vertical launch pulse' },
-  { id: 'squish', label: 'Squish', detail: 'Tactile press compression' },
-  { id: 'glow', label: 'Glow', detail: 'Focused accent halo' },
-  { id: 'spin', label: 'Spin', detail: 'Subtle icon rotation' },
+  { id: 'magnify', label: 'Magnify', detail: 'Smooth upward scale lift on pointer hover' },
+  { id: 'bounce', label: 'Bounce', detail: 'Spring launch pulse on icon click' },
+  { id: 'squish', label: 'Squish', detail: 'Tactile press compression feedback' },
+  { id: 'glow', label: 'Glow', detail: 'Focused --accent perimeter halo' },
+  { id: 'spin', label: 'Spin', detail: 'Subtle rotational flourish on hover' },
+  { id: 'fade', label: 'Fade', detail: 'Soft opacity focus across sibling tiles' },
 ];
 
 export const ACCENT_PRESETS = [
   { id: 'cobalt', label: 'Deryxen Blue', hex: '#4f8cff' },
-  { id: 'indigo', label: 'Deep Indigo', hex: '#2563eb' },
-  { id: 'emerald', label: 'Mint Slate', hex: '#10b981' },
+  { id: 'indigo', label: 'Royal Cobalt', hex: '#155dfc' },
+  { id: 'emerald', label: 'Signal Mint', hex: '#10b981' },
   { id: 'amber', label: 'Warm Amber', hex: '#d97706' },
+];
+
+export const STORY_STEPS = [
+  {
+    id: 'launch',
+    num: '01',
+    title: 'Pin once. Track what runs.',
+    summary:
+      'Keep pinned apps, Windows shell folders, and active tasks in one frameless dock surface. Deryxen enumerates open windows through deryxen-platform and renders crisp running dots and count badges per entry.',
+    meta: 'Application Dock · Task Enumeration',
+    edge: 'bottom',
+    effect: 'magnify',
+    showModules: false,
+    showSettingsOverlay: false,
+  },
+  {
+    id: 'telemetry',
+    num: '02',
+    title: 'Dock-resident widgets that wake only when pinned.',
+    summary:
+      'Add analog or digital Clock, CPU, RAM, and Net bandwidth meters straight to the bar. Modules activate lazily—when removed from your dock, their polling stays completely off.',
+    meta: 'Lazy Modules · Zero Idle Polling',
+    edge: 'bottom',
+    effect: 'glow',
+    showModules: true,
+    showSettingsOverlay: false,
+  },
+  {
+    id: 'edges',
+    num: '03',
+    title: 'Anchor to any monitor edge without covering work.',
+    summary:
+      'Snap cleanly to Bottom, Left, Right, or Top monitor edges with per-monitor DPI scaling and reserved Windows appbar space so maximized windows respect your dock geometry.',
+    meta: '4-Edge Placement · AppBar Space',
+    edge: 'left',
+    effect: 'bounce',
+    showModules: true,
+    showSettingsOverlay: false,
+  },
+  {
+    id: 'settings',
+    num: '04',
+    title: 'Tune tokens live across nine settings tabs.',
+    summary:
+      'Press Ctrl+K inside the Settings window to jump straight to Content, Modules, Position, Behavior, Appearance, Effects, Tasks, General, or About. Accent, blur, and opacity write directly to versioned JSON.',
+    meta: '9-Tab Live Settings · JSON Config',
+    edge: 'bottom',
+    effect: 'squish',
+    showModules: true,
+    showSettingsOverlay: true,
+  },
 ];
 
 export const PRODUCT_AREAS = [
@@ -73,8 +132,10 @@ export const PRODUCT_AREAS = [
     title: 'Application Dock',
     status: 'Implemented',
     summary:
-      'A customizable, always-on-top launcher with running task tracking, grouping badges, reserved Windows appbar space, and transform icon effects.',
-    repoDetail: 'Core launcher, task badges, edge placement, and 6 transform effects build from source.',
+      'Frameless always-on-top dock with pinned executables, shell folders, running application tracking, count badges, reflections, and six hover/launch transform effects.',
+    repoDetail:
+      'Core launcher, task enumeration, 4-edge placement, and Magnify/Bounce/Squish/Fade/Spin/Glow build from source.',
+    chips: ['44px icon tiles', 'Task badges', '4 monitor edges', '6 transform effects'],
     icon: Dock,
   },
   {
@@ -83,8 +144,10 @@ export const PRODUCT_AREAS = [
     title: 'Desktop Widgets',
     status: 'Partial',
     summary:
-      'Compact dock-resident surfaces for everyday information and controls that activate lazily only when placed on the dock.',
-    repoDetail: 'Analog/digital Clock implemented; Recycler, Email checker, and Weather are planned.',
+      'Compact modular surfaces positioned inline alongside your launchers, engineered so unpinned modules consume zero background cycles.',
+    repoDetail:
+      'Analog & digital Clock module active today; Recycler, Email checker, and Weather modules remain planned.',
+    chips: ['Analog / Digital Clock', 'Lazy activation', 'Recycler (planned)', 'Weather (planned)'],
     icon: PanelsTopLeft,
   },
   {
@@ -93,8 +156,10 @@ export const PRODUCT_AREAS = [
     title: 'System Insights',
     status: 'Partial',
     summary:
-      'At-a-glance monitoring of processor, memory, and per-adapter network bandwidth directly inside the dock.',
-    repoDetail: 'Live CPU, RAM, and Net meters (gauge & histogram) active; hover details planned.',
+      'Real-time CPU load, memory occupancy, and per-adapter network throughput rendered cleanly inline inside the dock pill.',
+    repoDetail:
+      'Live CPU, RAM, and Net meters (gauge & histogram) active today; rich hover popout details are planned.',
+    chips: ['Live CPU gauge', 'Memory usage', 'Network histogram', 'Popout details (planned)'],
     icon: Activity,
   },
   {
@@ -103,8 +168,10 @@ export const PRODUCT_AREAS = [
     title: 'Personalization',
     status: 'Implemented',
     summary:
-      'A 9-tab settings window with live-apply appearance tokens, surface transparency, blur toggles, and instant search across settings.',
-    repoDetail: 'Accent color, transparency, blur, and versioned JSON persistence active; theme packs planned.',
+      'Nine-tab desktop customization studio with live accent tokens, frosted backdrop blur, surface transparency, and atomic JSON configuration persistence.',
+    repoDetail:
+      'Accent tokens (--accent), opacity, blur, and schema-versioned config implemented; external theme packs planned.',
+    chips: ['Live --accent token', 'Backdrop blur', '9 settings tabs', 'Theme packs (planned)'],
     icon: Palette,
   },
   {
@@ -113,22 +180,69 @@ export const PRODUCT_AREAS = [
     title: 'Shortcuts & Controls',
     status: 'Partial',
     summary:
-      'Convenient access to everyday desktop actions through global hotkeys, per-button click mapping, and a Windows tray menu.',
-    repoDetail: 'Global activation hotkey, tray menu, and left/right click actions active; edge bump planned.',
+      'Direct keyboard and pointer workflows: global activation shortcut, configurable left/right click bindings, Ctrl+K settings search, and Windows system tray controls.',
+    repoDetail:
+      'Global hotkey, click actions, Ctrl+K search, and tray menu work today; screen edge bump & fullscreen auto-hide detection are planned.',
+    chips: ['Global hotkey', 'Tray menu', 'Ctrl+K settings search', 'Edge bump (planned)'],
     icon: Keyboard,
   },
 ];
 
 export const SETTINGS_CATEGORIES = [
-  { id: 'content', label: 'Content', note: 'Pinned apps, folders, and separators stored in versioned config.' },
-  { id: 'modules', label: 'Modules', note: 'Lazy Clock, CPU, RAM, and Net meters — zero cost when absent.' },
-  { id: 'position', label: 'Position', note: 'Bottom, Left, Right, or Top monitor edge with per-monitor DPI sizing.' },
-  { id: 'behavior', label: 'Behavior', note: 'Global activation hotkey, reserved screen gap, and task grouping.' },
-  { id: 'appearance', label: 'Appearance', note: 'Live accent token (--accent), backdrop blur, and surface opacity.' },
-  { id: 'effects', label: 'Effects', note: 'Transform-family hover & launch effects: Magnify, Bounce, Squish, Fade, Spin, Glow.' },
-  { id: 'tasks', label: 'Tasks', note: 'Running Windows applications enumerated cleanly via deryxen-platform.' },
-  { id: 'general', label: 'General', note: 'Windows tray integration and auto-persisted JSON config.' },
-  { id: 'about', label: 'About', note: 'Cargo workspace v0.1.0 · MIT License · Parity documentation.' },
+  {
+    id: 'content',
+    label: 'Content',
+    badge: 'Implemented',
+    note: 'Add or reorder pinned apps, Windows shell folders, and separators stored cleanly in versioned config.',
+  },
+  {
+    id: 'modules',
+    label: 'Modules',
+    badge: 'Partial',
+    note: 'Enable Clock, CPU, RAM, and Net meters inline. Modules only poll while explicitly attached to your dock.',
+  },
+  {
+    id: 'position',
+    label: 'Position',
+    badge: 'Implemented',
+    note: 'Select Bottom, Left, Right, or Top screen edge with per-monitor DPI scaling and offset controls.',
+  },
+  {
+    id: 'behavior',
+    label: 'Behavior',
+    badge: 'Partial',
+    note: 'Configure global activation hotkey, appbar space reservation, and window task grouping behavior.',
+  },
+  {
+    id: 'appearance',
+    label: 'Appearance',
+    badge: 'Implemented',
+    note: 'Adjust live --accent color hex, surface opacity (--dock-bg), glass blur, and optional dock reflections.',
+  },
+  {
+    id: 'effects',
+    label: 'Effects',
+    badge: 'Implemented',
+    note: 'Switch between six CSS transform effects: Magnify, Bounce, Squish, Fade, Spin, and Glow.',
+  },
+  {
+    id: 'tasks',
+    label: 'Tasks',
+    badge: 'Implemented',
+    note: 'Inspect live Windows process & window enumeration supplied by the deryxen-platform crate.',
+  },
+  {
+    id: 'general',
+    label: 'General',
+    badge: 'Implemented',
+    note: 'Manage Windows tray integration, startup persistence, and direct JSON configuration portability.',
+  },
+  {
+    id: 'about',
+    label: 'About',
+    badge: 'v0.1.0',
+    note: 'Cargo workspace v0.1.0 · MIT License · Architecture & capability parity documentation.',
+  },
 ];
 
 export const STACK_LAYERS = [
@@ -136,32 +250,64 @@ export const STACK_LAYERS = [
     layer: '01',
     crate: 'deryxen-core',
     kind: 'Pure Rust',
+    icon: Cpu,
     detail:
-      'Owns the versioned configuration model, JSON persistence, search index, and core logic with zero OS dependencies.',
+      'Owns versioned configuration schemas, JSON persistence, settings search metadata, and dock domain rules with zero OS API dependencies.',
   },
   {
     layer: '02',
     crate: 'deryxen-platform',
-    kind: 'Windows API',
+    kind: 'Windows Crate',
+    icon: Layers,
     detail:
-      'Isolates Windows integration via the windows crate: program launching, window enumeration, shell folders, and appbar space.',
+      'Isolates native Win32 integration via the windows crate: launching apps, enumerating windows, resolving shell folders, and reserving appbar space.',
   },
   {
     layer: '03',
     crate: 'app/src-tauri',
     kind: 'Tauri 2 + TS/CSS',
+    icon: Terminal,
     detail:
-      'Renders the frameless transparent dock window, 9-tab settings experience, and system tray over typed IPC commands.',
+      'Runs the frameless transparent dock surface, 9-tab settings UI, WebView2 shell, and system tray over typed Rust IPC commands.',
   },
 ];
 
-export const REPO_STATUS = [
-  ['Project stage', 'Early development (v0.1.0)'],
-  ['Target OS', 'Windows 10 / Windows 11 (x64)'],
-  ['ARM64 Windows', 'Not built or tested'],
-  ['Core & shell', 'Rust Cargo workspace + Tauri 2'],
-  ['Frontend stack', 'TypeScript + CSS'],
-  ['Implemented today', 'Working dock, task tracking, 9-tab settings, Clock/CPU/RAM/Net'],
-  ['Distribution', 'Source build only — no public installer or signed release yet'],
-  ['License', 'MIT'],
+export const PARITY_LEDGER = [
+  {
+    dimension: 'Project stage',
+    icon: ShieldCheck,
+    now: 'Early development (v0.1.0 Cargo workspace)',
+    scope: 'Honest pre-1.0 source repository',
+  },
+  {
+    dimension: 'Target OS',
+    icon: Monitor,
+    now: 'Windows 10 & Windows 11 (x64 · WebView2)',
+    scope: 'ARM64 Windows not built or tested',
+  },
+  {
+    dimension: 'Implemented today',
+    icon: Dock,
+    now: 'Dock, task badges, 9-tab settings, Clock/CPU/RAM/Net',
+    scope: 'Global hotkey, tray menu, live CSS tokens',
+  },
+  {
+    dimension: 'Planned next',
+    icon: SlidersHorizontal,
+    now: 'Edge bump, fullscreen detection, theme packs',
+    scope: 'Recycler, Email, Weather dock widgets',
+  },
+  {
+    dimension: 'Distribution',
+    icon: HardDrive,
+    now: 'Build from source (cargo + pnpm tauri build)',
+    scope: 'No public installer or signed release yet',
+  },
+];
+
+export const BUILD_COMMANDS = [
+  'git clone https://github.com/ayusharyaneth/Deryxen.git',
+  'cd Deryxen',
+  'pnpm install',
+  'pnpm tauri dev',
 ];
