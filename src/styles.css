@@ -7,7 +7,9 @@
 :root {
   --maxw: 1136px;
   --gutter: clamp(18px, 4vw, 32px);
-  --section-gap: clamp(64px, 7.5vw, 108px);
+  --band-pad-y: clamp(1.75rem, 3.6vw, 3.1rem);
+  --band-pad-y-bottom: clamp(1.65rem, 3.2vw, 2.75rem);
+  --band-pad-x: clamp(1.15rem, 4vw, 3.1rem);
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: "Geist Mono", "Cascadia Code", Consolas, monospace;
   --ease-auth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -437,8 +439,8 @@ svg {
    ========================================================================== */
 
 .ff-hero-section {
-  padding-top: calc(74px + clamp(0.6rem, 1.8vw, 1.15rem));
-  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: calc(74px + clamp(0.45rem, 1.3vw, 0.85rem));
+  padding-bottom: clamp(1.1rem, 2vw, 1.75rem);
 }
 
 .ff-hero-frame {
@@ -585,7 +587,7 @@ svg {
 }
 
 .ff-section-pad {
-  padding: clamp(2.5rem, 5.5vw, 4.75rem) clamp(1.25rem, 4vw, 3.25rem);
+  padding: var(--band-pad-y) var(--band-pad-x);
 }
 
 .ff-hairline-divider {
@@ -636,7 +638,7 @@ svg {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: end;
   gap: clamp(1.25rem, 3.5vw, 3rem);
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 /* ==========================================================================
@@ -1133,7 +1135,7 @@ svg {
    ========================================================================== */
 
 .ff-exp-pad {
-  padding-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+  padding-bottom: var(--band-pad-y-bottom);
 }
 
 .ff-exp-tabs {
@@ -1589,8 +1591,8 @@ svg {
    ========================================================================== */
 
 .ff-cap-pad {
-  padding-top: clamp(2.1rem, 4.2vw, 3.25rem);
-  padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  padding-top: clamp(1.6rem, 3.2vw, 2.65rem);
+  padding-bottom: clamp(1.35rem, 2.6vw, 2.15rem);
 }
 
 .ff-cap-head-band {
@@ -1598,7 +1600,7 @@ svg {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: end;
   gap: clamp(1.25rem, 3.5vw, 3rem);
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: clamp(1.15rem, 2.2vw, 1.75rem);
 }
 
 .ff-cap-legend {
@@ -1816,7 +1818,7 @@ svg {
    ========================================================================== */
 
 .ff-studio-pad {
-  padding-bottom: clamp(2.1rem, 4.2vw, 3.35rem);
+  padding-bottom: var(--band-pad-y-bottom);
 }
 
 .ff-studio-workbench {
@@ -2250,8 +2252,8 @@ svg {
 }
 
 .ff-download-section {
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
-  padding-bottom: clamp(1rem, 2.2vw, 1.6rem);
+  padding-top: clamp(1.1rem, 2.2vw, 1.7rem);
+  padding-bottom: clamp(0.8rem, 1.6vw, 1.2rem);
 }
 
 .ff-download-frame {
@@ -2259,7 +2261,7 @@ svg {
   overflow: hidden;
   border-radius: clamp(20px, 2.4vw, 26px);
   border: 1px solid var(--border-strong);
-  padding: clamp(2.1rem, 4.5vw, 3.6rem) clamp(1.15rem, 3.5vw, 2.75rem);
+  padding: clamp(1.65rem, 3.4vw, 2.8rem) clamp(1.15rem, 3.5vw, 2.75rem);
 }
 
 .ff-download-inner {
@@ -2470,7 +2472,7 @@ svg {
    ========================================================================== */
 
 .ff-footer {
-  padding-bottom: clamp(1rem, 2vw, 1.5rem);
+  padding-bottom: clamp(0.85rem, 1.6vw, 1.2rem);
 }
 
 .ff-footer-card {
@@ -2840,6 +2842,12 @@ svg {
 }
 
 @media (max-width: 540px) {
+  :root {
+    --band-pad-y: 1.25rem;
+    --band-pad-y-bottom: 1.25rem;
+    --band-pad-x: 0.95rem;
+  }
+
   .ff-hero-frame {
     padding: 1.4rem 0.95rem;
   }
@@ -2860,8 +2868,14 @@ svg {
     width: 100%;
   }
 
-  .ff-section-pad {
-    padding: 1.75rem 0.95rem;
+  .ff-cap-pad {
+    padding-top: 1.25rem;
+    padding-bottom: 1.15rem;
+  }
+
+  .ff-split-header,
+  .ff-cap-head-band {
+    margin-bottom: 1rem;
   }
 
   .desktop-canvas {
