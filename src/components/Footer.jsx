@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Monitor } from 'lucide-react';
+import { BookOpen, Monitor } from 'lucide-react';
 import { DOC_LINKS } from '../data/deryxen';
 import Brand from './Brand';
 import GitHubMark from './GitHubMark';
@@ -51,15 +51,6 @@ export default function Footer() {
                   title="GitHub repository"
                 >
                   <GitHubMark size={14} />
-                </a>
-                <a
-                  href={DOC_LINKS.parity}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="ff-foot-tile is-labeled"
-                >
-                  <span>Parity</span>
-                  <ArrowUpRight size={12} aria-hidden="true" />
                 </a>
               </div>
             </div>

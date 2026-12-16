@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Download, Package } from 'lucide-react';
+import { ArrowUpRight, Download, Package } from 'lucide-react';
 import { DOC_LINKS, OFFICIAL_RELEASE } from '../data/deryxen';
 import { SectionReveal } from './MotionPrimitives';
 
@@ -99,16 +99,6 @@ export default function DownloadSection() {
                 >
                   <span>{hasRelease ? 'Release notes' : 'View GitHub Releases'}</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-
-                <a
-                  className="ff-dl-text-link"
-                  href={DOC_LINKS.parity}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <BookOpen size={14} aria-hidden="true" />
-                  <span>Feature parity matrix</span>
                 </a>
               </div>
 

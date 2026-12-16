@@ -23,7 +23,6 @@ export const DOC_LINKS = {
   releases: `${REPO_URL}/releases`,
   readme: `${REPO_URL}/blob/main/README.md`,
   architecture: `${REPO_URL}/blob/main/docs/architecture.md`,
-  parity: `${REPO_URL}/blob/main/docs/parity-matrix.md`,
   build: `${REPO_URL}/blob/main/docs/build.md`,
   testing: `${REPO_URL}/blob/main/docs/testing.md`,
   changelog: `${REPO_URL}/blob/main/CHANGELOG.md`,
@@ -285,6 +284,6 @@ export const SETTINGS_CATEGORIES = [
     id: 'about',
     label: 'About',
     badge: 'v0.1.0',
-    note: 'Cargo workspace v0.1.0 · MIT License · Architecture & capability parity documentation.',
+    note: 'Cargo workspace v0.1.0 · MIT License · Architecture & capability documentation.',
   },
 ];

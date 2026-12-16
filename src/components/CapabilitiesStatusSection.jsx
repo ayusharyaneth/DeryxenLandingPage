@@ -81,7 +81,7 @@ export default function CapabilitiesStatusSection() {
               </div>
 
               {/* Zone 2: Active Modules & Platform Directory */}
-              <div className="ff-cap-ledger" role="region" aria-label="Modules and release parity">
+              <div className="ff-cap-ledger" role="region" aria-label="Modules and release status">
                 {roadmapDomains.map((area) => {
                   const Icon = area.icon;
                   return (
