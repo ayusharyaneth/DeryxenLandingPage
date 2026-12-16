@@ -33,9 +33,11 @@ export const DOC_LINKS = {
 };
 
 export const NAV_ITEMS = [
-  { href: '#experience', label: 'Experience' },
-  { href: '#customize', label: 'Customize' },
-  { href: '#capabilities', label: 'Capabilities' },
+  { href: '#experience', label: 'Experience', kind: 'anchor' },
+  { href: '#customize', label: 'Customize', kind: 'anchor' },
+  { href: '#capabilities', label: 'Capabilities', kind: 'anchor' },
+  { href: '/about', label: 'About', kind: 'route' },
+  { href: '/docs', label: 'Docs', kind: 'route' },
 ];
 
 export const DOCK_LAUNCHERS = [
