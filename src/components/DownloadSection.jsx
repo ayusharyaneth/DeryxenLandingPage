@@ -21,7 +21,7 @@ export default function DownloadSection() {
               <p className="ff-download-subtitle">
                 {hasRelease
                   ? 'Download the official pre-built Windows package below.'
-                  : 'Deryxen will be distributed via official pre-built Windows packages—no public release installer is available yet.'}
+                  : 'Deryxen will be distributed via official pre-built Windows Packages.'}
               </p>
             </div>
 
