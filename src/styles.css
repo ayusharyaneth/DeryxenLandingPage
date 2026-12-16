@@ -2907,13 +2907,6 @@ svg {
 }
 
 @media (max-width: 767px) {
-  .about-scope-title-row {
-    flex-wrap: wrap;
-  }
-
-  .about-scope-list li {
-    align-items: flex-start;
-  }
   .ff-studio-rows {
     grid-template-columns: minmax(0, 1fr);
   }
