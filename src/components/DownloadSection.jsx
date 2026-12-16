@@ -24,7 +24,6 @@ export default function DownloadSection() {
               </h2>
 
               <p className="ff-download-subtitle">
-                <strong className="ff-download-tagline">Shape your desktop. Your way.</strong>{' '}
                 {hasRelease
                   ? 'Download the official pre-built Windows package below.'
                   : 'Deryxen will be distributed via official pre-built Windows packages—no public release installer is available yet.'}
