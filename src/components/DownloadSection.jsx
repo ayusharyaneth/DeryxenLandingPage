@@ -16,7 +16,7 @@ export default function DownloadSection() {
             <div className="ff-download-head">
               <span className="ff-status-pill is-static">
                 <span className="ff-status-pulse" aria-hidden="true" />
-                <span>Windows 10/11 (x64) · Official Release · MIT License</span>
+                <span>Windows 11 (x64) · Official Release · MIT License</span>
               </span>
 
               <h2 id="download-heading" className="ff-download-title">
@@ -53,7 +53,7 @@ export default function DownloadSection() {
 
               {hasRelease ? (
                 <p className="ff-dl-card-desc">
-                  Verified pre-built installer for Windows 10 and Windows 11 (x64 · WebView2).
+                  Verified pre-built installer for Windows 11 (x64 · WebView2).
                 </p>
               ) : (
                 <div className="ff-dl-empty-state" role="status">
@@ -113,8 +113,7 @@ export default function DownloadSection() {
               </div>
 
               <p className="ff-dl-card-note">
-                Target OS: Windows 10 &amp; Windows 11 (x64 · WebView2). ARM64 Windows is not built
-                or tested.
+                Target OS: Windows 11 (x64 · WebView2). ARM64 Windows is not built or tested.
               </p>
             </article>
           </div>

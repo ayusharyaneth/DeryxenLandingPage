@@ -70,7 +70,7 @@ export default function CapabilitiesStatusSection() {
 
             <div className="ff-cap-foot">
               <span className="ff-cap-foot-note">
-                MIT License · Windows 10/11 x64 · ARM64 Windows is not built or tested
+                MIT License · Windows 11 x64 · ARM64 Windows is not built or tested
               </span>
               <a
                 className="inline-link"
