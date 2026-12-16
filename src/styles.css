@@ -4697,9 +4697,14 @@ svg {
     align-items: flex-start;
     gap: 4px;
   }
+
+  .about-bp-tab {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 359px) {
   .about-bp-node-row {
     grid-template-columns: minmax(0, 1fr);
   }
