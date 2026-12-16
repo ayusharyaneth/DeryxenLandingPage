@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Activity, Clock, Cpu, Search, Wifi } from 'lucide-react';
 import {
-  DOCK_EDGES,
   DOCK_LAUNCHERS,
   SETTINGS_CATEGORIES,
 } from '../data/deryxen';
@@ -17,7 +16,6 @@ const DEFAULT_EDGE_CLASS = {
 
 export default function DockStage({
   edge = 'bottom',
-  onSelectEdge,
   effect = 'magnify',
   accent = '#4f8cff',
   reflection = true,
@@ -25,7 +23,6 @@ export default function DockStage({
   showModules = true,
   showSettingsOverlay = false,
   activeSettingTab = 'Appearance',
-  interactiveControls = false,
   caption = 'Windows 11 · Deryxen Dock v0.1.0',
 }) {
   const [hoveredId, setHoveredId] = useState(null);
@@ -65,25 +62,9 @@ export default function DockStage({
         </div>
 
         <div className="stage-controls">
-          {interactiveControls && onSelectEdge ? (
-            <div className="edge-switcher" role="group" aria-label="Preview monitor edge">
-              {DOCK_EDGES.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  className="edge-chip"
-                  aria-pressed={edge === opt.id}
-                  onClick={() => onSelectEdge(opt.id)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <span className="stage-pill-tag">
-              Edge: {edge.charAt(0).toUpperCase() + edge.slice(1)} · {effect}
-            </span>
-          )}
+          <span className="stage-pill-tag">
+            Edge: {edge.charAt(0).toUpperCase() + edge.slice(1)} · {effect}
+          </span>
         </div>
       </div>
 

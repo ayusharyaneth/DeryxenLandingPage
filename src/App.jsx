@@ -83,7 +83,7 @@ export default function App() {
       <Header theme={theme} onToggleTheme={toggleTheme} />
 
       <main id="main">
-        <Hero theme={theme} />
+        <Hero />
         <ExperienceSection />
         <CustomizationSection />
         <CapabilitiesStatusSection />
