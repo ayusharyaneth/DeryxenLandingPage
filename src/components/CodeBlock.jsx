@@ -97,6 +97,7 @@ export default function CodeBlock({ code, language = 'text', label }) {
           className={`doc-code-copy ${copied ? 'is-copied' : ''}`}
           onClick={handleCopy}
           aria-label={`Copy ${label || language} snippet`}
+          aria-live="polite"
         >
           {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
           <span>{copied ? 'Copied' : 'Copy'}</span>

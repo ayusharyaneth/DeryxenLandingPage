@@ -3,6 +3,8 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
   BookOpen,
   ChevronDown,
   ChevronRight,
@@ -22,6 +24,8 @@ import {
   findDocArticle,
 } from '../data/docsData';
 import { highlightMatches, searchDocs } from '../utils/docsSearch';
+
+const SCROLL_OFFSET = 98;
 
 function statusBadgeClass(status) {
   if (status === 'Available') return 'is-ready';
@@ -84,14 +88,14 @@ export default function DocsPage({ slug, onNavigate }) {
     }
   }, [article?.id]);
 
-  // Ensure direct section hash links scroll neatly below the fixed navbar
+  // Ensure direct section hash links scroll cleanly below the fixed header
   useEffect(() => {
     if (!article || typeof window === 'undefined') return;
     const hash = window.location.hash.replace(/^#/, '');
     if (!hash) return;
     const target = document.getElementById(hash);
     if (target) {
-      const y = target.getBoundingClientRect().top + window.scrollY - 126;
+      const y = target.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
       window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
       setActiveHeadingId(hash);
     }
@@ -104,7 +108,7 @@ export default function DocsPage({ slug, onNavigate }) {
     let rafId = 0;
     const computeActive = () => {
       rafId = 0;
-      const offset = 156;
+      const offset = 136;
       let currentId = article.sections[0].id;
       for (const sec of article.sections) {
         const el = document.getElementById(sec.id);
@@ -190,6 +194,12 @@ export default function DocsPage({ slug, onNavigate }) {
     setActiveResultIdx(0);
   }, [searchQuery]);
 
+  const scrollBehavior = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
+
   const navigateArticle = (articleId, sectionId = null) => {
     const to = `/docs/${articleId}${sectionId ? `#${sectionId}` : ''}`;
     setDrawerOpen(false);
@@ -199,8 +209,8 @@ export default function DocsPage({ slug, onNavigate }) {
       window.setTimeout(() => {
         const el = document.getElementById(sectionId);
         if (el) {
-          const y = el.getBoundingClientRect().top + window.scrollY - 126;
-          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          const y = el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+          window.scrollTo({ top: Math.max(0, y), behavior: scrollBehavior() });
           setActiveHeadingId(sectionId);
         }
       }, 40);
@@ -212,8 +222,8 @@ export default function DocsPage({ slug, onNavigate }) {
     setTocMobileOpen(false);
     const el = document.getElementById(sectionId);
     if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 126;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      const y = el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+      window.scrollTo({ top: Math.max(0, y), behavior: scrollBehavior() });
       setActiveHeadingId(sectionId);
       if (window.history?.replaceState && article) {
         window.history.replaceState(null, '', `/docs/${article.id}#${sectionId}`);
@@ -261,11 +271,14 @@ export default function DocsPage({ slug, onNavigate }) {
               onClick={() => toggleCategory(category.id)}
             >
               <span>{category.label}</span>
-              {isExpanded ? (
-                <ChevronDown size={14} aria-hidden="true" />
-              ) : (
-                <ChevronRight size={14} aria-hidden="true" />
-              )}
+              <span className="doc-cat-right">
+                <span className="doc-cat-count">{items.length}</span>
+                {isExpanded ? (
+                  <ChevronDown size={14} aria-hidden="true" />
+                ) : (
+                  <ChevronRight size={14} aria-hidden="true" />
+                )}
+              </span>
             </button>
 
             {isExpanded && (
@@ -304,7 +317,7 @@ export default function DocsPage({ slug, onNavigate }) {
           }}
         >
           <ArrowLeft size={13} aria-hidden="true" />
-          <span>Main Deryxen Site</span>
+          <span>Main Site</span>
         </a>
         <a
           href="/about"
@@ -317,6 +330,15 @@ export default function DocsPage({ slug, onNavigate }) {
           <BookOpen size={13} aria-hidden="true" />
           <span>About Deryxen</span>
         </a>
+        <a
+          href={DOCS_EXTERNAL_LINKS.releases}
+          className="doc-sidebar-ext"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>GitHub Releases</span>
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
       </div>
     </nav>
   );
@@ -327,11 +349,11 @@ export default function DocsPage({ slug, onNavigate }) {
 
   return (
     <div className="doc-shell-page">
-      {/* Documentation Header & Functional Search */}
+      {/* Compact Editorial Documentation Sub-Header */}
       <section className="doc-header-band" aria-label="Documentation header">
         <div className="container">
-          <div className="doc-header-card">
-            <div className="doc-header-top">
+          <div className="doc-header-bar">
+            <div className="doc-header-utility">
               <div className="doc-breadcrumbs-row">
                 <button
                   ref={drawerBtnRef}
@@ -342,8 +364,8 @@ export default function DocsPage({ slug, onNavigate }) {
                   aria-label="Open documentation navigation"
                   onClick={() => setDrawerOpen((v) => !v)}
                 >
-                  <Menu size={16} aria-hidden="true" />
-                  <span>Menu</span>
+                  <Menu size={15} aria-hidden="true" />
+                  <span>Topics</span>
                 </button>
 
                 <nav className="doc-breadcrumbs" aria-label="Breadcrumb">
@@ -376,110 +398,133 @@ export default function DocsPage({ slug, onNavigate }) {
                 </nav>
               </div>
 
-              <div className="doc-header-title-row">
-                <div>
-                  <span className="ff-eyebrow">Knowledge Base · Workspace v0.1.0</span>
-                  <h1 className="doc-hub-title">Deryxen Documentation</h1>
-                  <p className="doc-hub-desc">
-                    User guides, system requirements, Config v2 schema, and troubleshooting
-                    sourced from the Deryxen Windows 11 repository.
-                  </p>
-                </div>
+              <div className="doc-header-links">
+                <a
+                  href="/about"
+                  className="doc-top-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/about');
+                  }}
+                >
+                  About
+                </a>
+                <a
+                  href={DOCS_EXTERNAL_LINKS.repository}
+                  className="doc-top-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
 
-                {/* Live Search Control */}
-                <div className="doc-search-wrap" ref={searchBoxRef}>
-                  <label className="doc-search-input-box">
-                    <Search size={15} aria-hidden="true" />
-                    <input
-                      ref={searchInputRef}
-                      type="search"
-                      value={searchQuery}
-                      placeholder="Search docs... ( / or Ctrl+K )"
-                      aria-label="Search documentation"
-                      aria-expanded={searchOpen && searchQuery.trim().length > 0}
-                      aria-controls="doc-search-results"
-                      onFocus={() => setSearchOpen(true)}
-                      onChange={(e) => {
-                        setSearchQuery(e.target.value);
-                        setSearchOpen(true);
+            <div className="doc-header-title-row">
+              <div className="doc-brand-block">
+                <span className="doc-hub-brand">Deryxen Documentation</span>
+                <p className="doc-hub-desc">
+                  Guides, Windows 11 requirements, Config v2 schema, and troubleshooting.
+                </p>
+              </div>
+
+              {/* Live Search Control */}
+              <div className="doc-search-wrap" ref={searchBoxRef}>
+                <label className="doc-search-input-box">
+                  <Search size={15} aria-hidden="true" />
+                  <input
+                    ref={searchInputRef}
+                    type="search"
+                    value={searchQuery}
+                    placeholder="Search documentation... (/ or Ctrl+K)"
+                    aria-label="Search documentation"
+                    aria-expanded={searchOpen && searchQuery.trim().length > 0}
+                    aria-controls="doc-search-results"
+                    onFocus={() => setSearchOpen(true)}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      setSearchOpen(true);
+                    }}
+                    onKeyDown={handleSearchKeyDown}
+                  />
+                  {searchQuery ? (
+                    <button
+                      type="button"
+                      className="doc-search-clear"
+                      aria-label="Clear documentation search"
+                      onClick={() => {
+                        setSearchQuery('');
+                        searchInputRef.current?.focus();
                       }}
-                      onKeyDown={handleSearchKeyDown}
-                    />
-                    {searchQuery ? (
-                      <button
-                        type="button"
-                        className="doc-search-clear"
-                        aria-label="Clear documentation search"
-                        onClick={() => {
-                          setSearchQuery('');
-                          searchInputRef.current?.focus();
-                        }}
-                      >
-                        <X size={13} aria-hidden="true" />
-                      </button>
-                    ) : (
-                      <kbd className="doc-kbd" aria-hidden="true">
-                        Ctrl K
-                      </kbd>
-                    )}
-                  </label>
-
-                  {searchOpen && searchQuery.trim().length > 0 && (
-                    <div
-                      id="doc-search-results"
-                      className="doc-search-dropdown"
-                      role="listbox"
-                      aria-label="Search results"
                     >
-                      {searchResults.length > 0 ? (
-                        searchResults.map((res, idx) => (
-                          <button
-                            key={res.id}
-                            type="button"
-                            role="option"
-                            aria-selected={idx === activeResultIdx}
-                            className={`doc-search-item ${
-                              idx === activeResultIdx ? 'is-selected' : ''
-                            }`}
-                            onMouseEnter={() => setActiveResultIdx(idx)}
-                            onClick={() => navigateArticle(res.articleId, res.sectionId)}
-                          >
-                            <div className="doc-search-item-head">
-                              <strong>
-                                <Highlighted text={res.title} query={searchQuery} />
-                              </strong>
-                              <span className="doc-search-item-cat">{res.subtitle}</span>
-                            </div>
-                            <p className="doc-search-item-snippet">
-                              <Highlighted text={res.snippet} query={searchQuery} />
-                            </p>
-                          </button>
-                        ))
-                      ) : (
-                        <div className="doc-search-empty">
-                          <strong>No matching articles for “{searchQuery}”</strong>
-                          <p>Try searching for dock, modules, telemetry, config, shortcuts, or Windows 11.</p>
-                        </div>
-                      )}
-                    </div>
+                      <X size={13} aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <kbd className="doc-kbd" aria-hidden="true">
+                      Ctrl K
+                    </kbd>
                   )}
-                </div>
+                </label>
+
+                {searchOpen && searchQuery.trim().length > 0 && (
+                  <div
+                    id="doc-search-results"
+                    className="doc-search-dropdown"
+                    role="listbox"
+                    aria-label="Search results"
+                  >
+                    {searchResults.length > 0 ? (
+                      searchResults.map((res, idx) => (
+                        <button
+                          key={res.id}
+                          type="button"
+                          role="option"
+                          aria-selected={idx === activeResultIdx}
+                          className={`doc-search-item ${
+                            idx === activeResultIdx ? 'is-selected' : ''
+                          }`}
+                          onMouseEnter={() => setActiveResultIdx(idx)}
+                          onClick={() => navigateArticle(res.articleId, res.sectionId)}
+                        >
+                          <div className="doc-search-item-head">
+                            <strong>
+                              <Highlighted text={res.title} query={searchQuery} />
+                            </strong>
+                            <span className="doc-search-item-cat">{res.subtitle}</span>
+                          </div>
+                          <p className="doc-search-item-snippet">
+                            <Highlighted text={res.snippet} query={searchQuery} />
+                          </p>
+                        </button>
+                      ))
+                    ) : (
+                      <div className="doc-search-empty">
+                        <strong>No matching articles for “{searchQuery}”</strong>
+                        <p>
+                          Try searching for dock, modules, telemetry, config, shortcuts, or Windows
+                          11.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Main 3-Column Documentation Layout */}
+      {/* Main 3-Column Structural Reading Workspace */}
       <section className="doc-main-band">
         <div className="container">
           <div className="doc-layout">
-            {/* Desktop Left Sidebar */}
+            {/* Desktop Left Navigation Rail */}
             <aside className="doc-sidebar-col" aria-label="Documentation sidebar">
               <div className="doc-sidebar-sticky">{renderSidebarTree('desktop')}</div>
             </aside>
 
-            {/* Mobile Sidebar Drawer */}
+            {/* Mobile & Tablet Navigation Drawer */}
             {drawerOpen && (
               <>
                 <div
@@ -495,7 +540,7 @@ export default function DocsPage({ slug, onNavigate }) {
                   aria-label="Documentation navigation menu"
                 >
                   <div className="doc-mobile-drawer-head">
-                    <strong>Documentation</strong>
+                    <strong>Documentation Topics</strong>
                     <button
                       type="button"
                       className="doc-drawer-close"
@@ -510,27 +555,29 @@ export default function DocsPage({ slug, onNavigate }) {
               </>
             )}
 
-            {/* Center Article Content */}
+            {/* Center Editorial Reading Column */}
             <article className="doc-article-col">
               {!article ? (
-                <div className="doc-article-surface">
+                <div className="doc-article-reader">
                   <span className="ff-eyebrow">404 · Article Not Found</span>
-                  <h2 className="doc-article-title">Documentation topic not found</h2>
+                  <h1 className="doc-article-title">Documentation topic not found</h1>
                   <p className="doc-lead">
                     The documentation route <code>/docs/{slug}</code> does not match an existing
-                    article. Select a guide from the sidebar or start with the introduction.
+                    article. Select a topic from the sidebar or return to the introduction.
                   </p>
-                  <button
-                    type="button"
-                    className="cta-pill cta-lg"
-                    onClick={() => navigateArticle('introduction')}
-                  >
-                    <span>Go to Introduction</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </button>
+                  <div className="doc-notfound-actions">
+                    <button
+                      type="button"
+                      className="cta-pill cta-lg"
+                      onClick={() => navigateArticle('introduction')}
+                    >
+                      <span>Go to Introduction</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <div className="doc-article-surface">
+                <div className="doc-article-reader">
                   <header className="doc-article-header">
                     <div className="doc-article-meta-row">
                       <span className="doc-article-cat">{article.categoryLabel}</span>
@@ -538,7 +585,7 @@ export default function DocsPage({ slug, onNavigate }) {
                         {article.status}
                       </span>
                     </div>
-                    <h2 className="doc-article-title">{article.title}</h2>
+                    <h1 className="doc-article-title">{article.title}</h1>
                     <p className="doc-lead">{article.description}</p>
                   </header>
 
@@ -577,7 +624,7 @@ export default function DocsPage({ slug, onNavigate }) {
                     </div>
                   )}
 
-                  {/* Article Body Sections */}
+                  {/* Article Sections */}
                   <div className="doc-article-body">
                     {article.sections.map((section) => (
                       <section
@@ -585,15 +632,18 @@ export default function DocsPage({ slug, onNavigate }) {
                         aria-labelledby={section.id}
                         className="doc-section"
                       >
-                        <h3 id={section.id} className="doc-section-heading">
+                        <h2 id={section.id} className="doc-section-heading">
                           <a
                             href={`#${section.id}`}
                             className="doc-heading-anchor"
                             onClick={(e) => handleAnchorClick(e, section.id)}
                           >
-                            {section.heading}
+                            <span>{section.heading}</span>
+                            <span className="doc-anchor-hash" aria-hidden="true">
+                              #
+                            </span>
                           </a>
-                        </h3>
+                        </h2>
 
                         {section.paragraphs?.map((para, pIdx) => (
                           <p key={pIdx} className="doc-paragraph">
@@ -674,7 +724,7 @@ export default function DocsPage({ slug, onNavigate }) {
                   {/* Related Articles */}
                   {relatedArticles.length > 0 && (
                     <div className="doc-related">
-                      <span className="doc-related-label">Related documentation</span>
+                      <span className="doc-related-label">Related guides</span>
                       <div className="doc-related-links">
                         {relatedArticles.map((rel) => (
                           <a
@@ -694,15 +744,16 @@ export default function DocsPage({ slug, onNavigate }) {
                           href={DOCS_EXTERNAL_LINKS.repository}
                           className="doc-related-pill is-external"
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                         >
                           <span>View Source on GitHub</span>
+                          <ArrowUpRight size={13} aria-hidden="true" />
                         </a>
                       </div>
                     </div>
                   )}
 
-                  {/* Previous / Next Article Footer */}
+                  {/* Previous / Next Pagination */}
                   <nav className="doc-pager" aria-label="Article pagination">
                     {prevArticle ? (
                       <a
@@ -768,6 +819,17 @@ export default function DocsPage({ slug, onNavigate }) {
                       );
                     })}
                   </ul>
+
+                  <button
+                    type="button"
+                    className="doc-toc-top"
+                    onClick={() =>
+                      window.scrollTo({ top: 0, behavior: scrollBehavior() })
+                    }
+                  >
+                    <ArrowUp size={12} aria-hidden="true" />
+                    <span>Back to top</span>
+                  </button>
                 </div>
               )}
             </aside>
