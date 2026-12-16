@@ -14,15 +14,15 @@ export default function AreasSection() {
     : AREAS.filter((area) => area.state === filter);
 
   return (
-    <section className="section areas" id="areas" aria-labelledby="areas-title">
+    <section className="section areas" id="capabilities" aria-labelledby="capabilities-title">
       <div className="container">
         <div className="areas-head">
           <SectionHead
             index="03"
             label="Capabilities & parity"
-            id="areas-title"
-            title={<>Five areas.<br />{' '}Tracked honestly.</>}
-            lead="Deryxen organizes the Windows desktop experience into five connected areas. Items marked Working run from source today; Partial items are actively expanding."
+            id="capabilities-title"
+            title={<>Five connected areas.<br />{' '}Tracked honestly.</>}
+            lead="Deryxen organizes the Windows desktop around five core areas. Items marked Working run from source today; Partial items are actively expanding."
           />
 
           <div className="areas-controls">

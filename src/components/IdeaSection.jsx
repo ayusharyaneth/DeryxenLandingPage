@@ -4,25 +4,25 @@ import SectionHead from './SectionHead';
 
 export default function IdeaSection() {
   return (
-    <section className="section idea" id="idea" aria-labelledby="idea-title">
+    <section className="section idea" id="philosophy" aria-labelledby="philosophy-title">
       <div className="container idea-layout">
         <div className="idea-left">
           <SectionHead
             index="01"
             label="Philosophy"
-            id="idea-title"
-            title={<>A desktop that <span className="accent-text">adapts to you.</span></>}
+            id="philosophy-title"
+            title={<>A Windows dock that <span className="accent-text">stays out of the way.</span></>}
           />
 
           <p className="idea-lead">
-            Your desktop is where applications, information, and everyday actions meet. Deryxen’s
-            goal is to bring those elements into one cohesive experience — easy to reach,
-            straightforward to shape, and focused by default.
+            Your desktop is where applications, running tasks, and system signals meet. Deryxen
+            unifies those surfaces into one coherent workspace — responsive when you reach for it,
+            calm when you focus.
           </p>
 
           <p className="idea-support">
-            The project is being developed around clarity and practical customization, rather than
-            adding visual noise. Five connected areas define the current direction.
+            Built around clear separation of concerns: pure Rust core logic, isolated Windows APIs,
+            and a crisp Tauri 2 presentation layer.
           </p>
         </div>
 

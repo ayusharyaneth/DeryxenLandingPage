@@ -2,43 +2,84 @@ import { ArrowUpRight } from 'lucide-react';
 import { LINKS } from '../content';
 import Brand from './Brand';
 
-const FOOTER_LINKS = [
-  { label: 'Repository', href: LINKS.repository },
-  { label: 'Architecture', href: LINKS.architecture },
-  { label: 'Parity matrix', href: LINKS.parity },
-  { label: 'Build guide', href: LINKS.build },
-  { label: 'Changelog', href: LINKS.changelog },
-  { label: 'Contributing', href: LINKS.contributing },
-  { label: 'MIT license', href: LINKS.license },
-  { label: 'Security', href: LINKS.security },
+const COLUMNS = [
+  {
+    heading: 'Navigation',
+    links: [
+      { label: 'Philosophy', href: '#philosophy' },
+      { label: 'Interface', href: '#interface' },
+      { label: 'Capabilities', href: '#capabilities' },
+      { label: 'Architecture', href: '#architecture' },
+      { label: 'FAQ', href: '#faq' },
+    ],
+  },
+  {
+    heading: 'Documentation',
+    links: [
+      { label: 'Architecture', href: LINKS.architecture, external: true },
+      { label: 'Parity matrix', href: LINKS.parity, external: true },
+      { label: 'Build guide', href: LINKS.build, external: true },
+      { label: 'Testing', href: LINKS.testing, external: true },
+    ],
+  },
+  {
+    heading: 'Repository',
+    links: [
+      { label: 'GitHub', href: LINKS.repository, external: true },
+      { label: 'Changelog', href: LINKS.changelog, external: true },
+      { label: 'Contributing', href: LINKS.contributing, external: true },
+      { label: 'MIT license', href: LINKS.license, external: true },
+      { label: 'Security', href: LINKS.security, external: true },
+    ],
+  },
 ];
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-top">
+        <div className="footer-grid">
           <div className="footer-brand">
             <Brand />
             <p className="footer-tagline">
-              Shape your desktop. Your way.
-              <br />
-              Windows 10/11 · Rust + Tauri 2 · MIT
+              A Windows 10/11 desktop dock built with Rust and Tauri 2. Focused by default,
+              documented honestly.
             </p>
+            <div className="footer-meta">
+              <span>v0.1.0</span>
+              <span aria-hidden="true">·</span>
+              <span>Windows x64</span>
+              <span aria-hidden="true">·</span>
+              <span>MIT License</span>
+            </div>
           </div>
 
-          <nav className="footer-links" aria-label="Project links">
-            {FOOTER_LINKS.map(({ label, href }) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer">
-                {label} <ArrowUpRight size={12} aria-hidden="true" />
-              </a>
+          <div className="footer-columns">
+            {COLUMNS.map((col) => (
+              <div className="footer-col" key={col.heading}>
+                <p className="footer-col-title">{col.heading}</p>
+                <ul>
+                  {col.links.map(({ label, href, external }) => (
+                    <li key={label}>
+                      {external ? (
+                        <a href={href} target="_blank" rel="noreferrer">
+                          <span>{label}</span>
+                          <ArrowUpRight size={12} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <a href={href}>{label}</a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </nav>
+          </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Deryxen</span>
-          <span>Windows 10/11 x64 · Rust + Tauri 2 · Source build</span>
+          <span>© {new Date().getFullYear()} Deryxen · MIT License</span>
+          <span>Source build only — no public installer yet</span>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>
