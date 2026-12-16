@@ -290,7 +290,7 @@ svg {
 .site-header {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 50;
+  z-index: 60;
   display: flex;
   justify-content: center;
   padding: calc(12px + env(safe-area-inset-top)) var(--gutter) 0;
@@ -299,6 +299,7 @@ svg {
 
 .nav-shell {
   position: relative;
+  z-index: 62;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -677,9 +678,10 @@ svg {
 
 .panel-top-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
@@ -693,7 +695,9 @@ svg {
 }
 
 .panel-state-pill {
-  padding: 2px 8px;
+  flex: none;
+  white-space: nowrap;
+  padding: 3px 9px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
@@ -1486,35 +1490,65 @@ svg {
 }
 
 .site-footer {
-  padding-block: clamp(2.75rem, 5vw, 4rem) calc(28px + env(safe-area-inset-bottom));
+  padding-block: clamp(2.5rem, 4.5vw, 3.5rem) calc(28px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
-  background: var(--surface-alt);
+  background: var(--bg);
 }
 
-.footer-main {
+.footer-top {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.footer-brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .footer-tagline {
-  margin-top: 12px;
+  margin-top: 14px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
+  letter-spacing: -0.015em;
 }
 
 .footer-summary {
   margin-top: 6px;
-  max-width: 34ch;
+  max-width: 38ch;
   color: var(--text-2);
   font-size: 0.86rem;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
-.footer-nav-groups {
+.footer-nav-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 16px;
+}
+
+.footer-nav-anchors a {
+  color: var(--text-3);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+
+.footer-nav-anchors a:hover {
+  color: var(--accent);
+}
+
+.footer-groups {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  justify-self: end;
+  width: 100%;
+  max-width: 380px;
 }
 
 .footer-group-title {
@@ -1530,15 +1564,16 @@ svg {
 .footer-group ul {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 4px;
 }
 
 .footer-group a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-height: 32px;
   color: var(--text-2);
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   text-decoration: none;
   transition: color var(--dur-fast) ease;
 }
@@ -1547,30 +1582,43 @@ svg {
   color: var(--accent);
 }
 
-.footer-bar {
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px 24px;
-  margin-top: 36px;
-  padding-top: 20px;
+  gap: 12px 24px;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 18px;
   border-top: 1px solid var(--border);
   color: var(--text-3);
   font-family: var(--font-mono);
   font-size: 0.68rem;
 }
 
-.footer-bar a {
-  color: var(--text-2);
-  text-decoration: none;
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
 }
 
-.footer-bar a:hover {
+.footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--text-2);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+
+.footer-top-link:hover {
   color: var(--accent);
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (Tablet, 480, 430, 414, 390, 375, 360, 320)
+   Responsive Breakpoints (1920, 1440, 1280, 1024, 768, 480..320 + Landscape)
    ========================================================================== */
 
 @media (max-width: 1024px) {
@@ -1579,9 +1627,14 @@ svg {
   .customize-header,
   .foundation-head,
   .status-split,
-  .footer-main {
+  .footer-top {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
+  }
+
+  .footer-groups {
+    justify-self: start;
+    max-width: 440px;
   }
 
   .stack-grid {
@@ -1595,18 +1648,29 @@ svg {
   .studio-nav {
     border-right: 0;
     border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
   }
 
   .studio-tabs {
     flex-direction: row;
-    flex-wrap: wrap;
-    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .studio-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .studio-tab {
+    flex: none;
     border: 1px solid var(--border);
-    padding: 5px 10px;
-    font-size: 0.76rem;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 }
 
@@ -1622,10 +1686,11 @@ svg {
 
   .mobile-menu-toggle {
     position: relative;
+    z-index: 64;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     border: 1px solid var(--border);
     border-radius: 11px;
@@ -1661,8 +1726,11 @@ svg {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 40;
-    background: rgba(11, 14, 20, 0.3);
+    z-index: 61;
+    background: rgba(11, 14, 20, 0.34);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    pointer-events: auto;
   }
 
   .mobile-drawer {
@@ -1670,10 +1738,13 @@ svg {
     top: calc(100% + 10px);
     left: 0;
     right: 0;
-    z-index: 50;
+    z-index: 63;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 12px;
     border: 1px solid var(--border-strong);
     border-radius: 18px;
@@ -1691,7 +1762,7 @@ svg {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 44px;
+    min-height: 44px;
     padding-inline: 12px;
     border-radius: 10px;
     color: var(--text-2);
@@ -1728,7 +1799,7 @@ svg {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 42px;
+    min-height: 44px;
     padding-inline: 12px;
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -1769,6 +1840,16 @@ svg {
 }
 
 @media (max-width: 720px) {
+  .desktop-canvas {
+    min-height: 0;
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .desktop-window-panel {
+    padding: 14px 16px;
+  }
+
   .focus-metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1781,11 +1862,25 @@ svg {
   .ledger-row dd {
     text-align: left;
   }
+
+  .footer-groups {
+    max-width: 100%;
+    gap: 16px 24px;
+  }
+
+  .footer-group a {
+    min-height: 38px;
+  }
 }
 
 @media (max-width: 560px) {
+  .hero {
+    padding-top: calc(74px + 1.25rem);
+    padding-bottom: 2.5rem;
+  }
+
   .hero-title {
-    font-size: clamp(2.15rem, 10.2vw, 3rem);
+    font-size: clamp(2.15rem, 10vw, 2.85rem);
   }
 
   .hero-actions .cta-pill,
@@ -1795,9 +1890,15 @@ svg {
     width: 100%;
   }
 
+  .stage-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .real-dock-pill {
     flex-wrap: wrap;
     justify-content: center;
+    padding: 7px 8px;
   }
 
   .real-dock-icon {
@@ -1805,8 +1906,31 @@ svg {
     height: 40px;
   }
 
-  .footer-nav-groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .effect-pills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .effect-pills button {
+    min-height: 36px;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .footer-sep {
+    display: none;
+  }
+
+  .footer-legal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }
 
@@ -1815,14 +1939,22 @@ svg {
     font-size: 0.7rem;
   }
 
+  .focus-title-row {
+    flex-wrap: wrap;
+  }
+
+  .focus-tasks {
+    margin-left: 0;
+  }
+
   .real-dock-icon,
   .studio-dock-tile {
     width: 38px;
     height: 38px;
   }
 
-  .footer-nav-groups {
-    grid-template-columns: minmax(0, 1fr);
+  .effect-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
