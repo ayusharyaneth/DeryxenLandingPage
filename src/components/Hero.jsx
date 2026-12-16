@@ -39,17 +39,17 @@ export default function Hero({ theme = 'light' }) {
             </motion.a>
 
             <h1 className="ff-hero-title">
-              <MaskedLine delay={0.04}>Shape your desktop.</MaskedLine>
-              <MaskedLine delay={0.12} className="ff-title-accent">
+              <MaskedLine delay={0}>Shape your desktop.</MaskedLine>
+              <MaskedLine delay={0.06} className="ff-title-accent">
                 Your way.
               </MaskedLine>
             </h1>
 
             <motion.p
               className="ff-hero-subtitle"
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2, ease: AUTH_EASE }}
+              transition={{ duration: 0.42, delay: 0.1, ease: AUTH_EASE }}
             >
               A lightweight, native-integrated Windows dock, modular insight bar, and live
               token settings workspace built from the ground up in Rust and Tauri 2.
@@ -57,9 +57,9 @@ export default function Hero({ theme = 'light' }) {
 
             <motion.div
               className="ff-hero-actions"
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.26, ease: AUTH_EASE }}
+              transition={{ duration: 0.42, delay: 0.14, ease: AUTH_EASE }}
             >
               <a
                 className="cta-pill cta-lg"
@@ -82,7 +82,7 @@ export default function Hero({ theme = 'light' }) {
               className="ff-hero-meta"
               initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.34, ease: AUTH_EASE }}
+              transition={{ duration: 0.4, delay: 0.18, ease: AUTH_EASE }}
             >
               v0.1.0 Cargo workspace · Source build today · MIT License
             </motion.p>
@@ -91,9 +91,9 @@ export default function Hero({ theme = 'light' }) {
           <motion.div
             className="ff-hero-stage-anchor"
             style={reduceMotion ? undefined : { y: stageY }}
-            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+            initial={reduceMotion ? false : { opacity: 0.01, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.62, delay: 0.3, ease: AUTH_EASE }}
+            transition={{ duration: 0.48, delay: 0.12, ease: AUTH_EASE }}
           >
             <DockStage
               edge={edge}

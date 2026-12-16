@@ -1005,6 +1005,31 @@ svg {
   padding: 10px 8px;
 }
 
+.ff-story-sticky .real-dock-pill,
+.ff-studio-preview-col .real-dock-pill {
+  gap: 5px;
+  padding: 7px 9px;
+}
+
+.ff-story-sticky .dock-tile,
+.ff-studio-preview-col .dock-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.ff-story-sticky .dock-module-badge,
+.ff-story-sticky .dock-module-meter,
+.ff-studio-preview-col .dock-module-badge,
+.ff-studio-preview-col .dock-module-meter {
+  padding: 5px 6px;
+  font-size: 0.63rem;
+}
+
+.ff-nowrap {
+  white-space: nowrap;
+}
+
 .dock-tile {
   position: relative;
   display: grid;

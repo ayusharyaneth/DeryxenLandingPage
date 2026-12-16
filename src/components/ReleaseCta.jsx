@@ -57,7 +57,9 @@ export default function ReleaseCta() {
               <span>Open Source · MIT License · Windows 10/11 x64</span>
             </span>
 
-            <h2 className="ff-closing-title">Shape your desktop. Your way.</h2>
+            <h2 className="ff-closing-title">
+              Shape your desktop. <span className="ff-nowrap">Your way.</span>
+            </h2>
             <p className="ff-closing-copy">
               Inspect the Rust workspace, read the feature parity matrix, or build the Windows dock
               directly from source.
