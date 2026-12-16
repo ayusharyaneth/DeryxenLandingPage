@@ -76,10 +76,16 @@ export const STORY_STEPS = [
   {
     id: 'launch',
     num: '01',
+    tabLabel: 'Launch & Track',
     title: 'Pin once. Track what runs.',
     summary:
-      'Keep pinned apps, Windows shell folders, and active tasks in one frameless dock surface. Deryxen enumerates open windows through deryxen-platform and renders crisp running dots and count badges per entry.',
+      'Keep pinned applications, Windows shell folders, and active tasks in one frameless dock surface. Deryxen enumerates open windows via deryxen-platform and renders running indicators and count badges cleanly.',
     meta: 'Application Dock · Task Enumeration',
+    specs: [
+      ['Tile geometry', '44px launchers with task badges'],
+      ['Enumeration', 'Native Win32 via deryxen-platform'],
+      ['Effects', 'Magnify hover lift (6 transforms available)'],
+    ],
     edge: 'bottom',
     effect: 'magnify',
     showModules: false,
@@ -88,10 +94,16 @@ export const STORY_STEPS = [
   {
     id: 'telemetry',
     num: '02',
-    title: 'Dock-resident widgets that wake only when pinned.',
+    tabLabel: 'Lazy Insights',
+    title: 'Widgets that wake only when pinned.',
     summary:
-      'Add analog or digital Clock, CPU, RAM, and Net bandwidth meters straight to the bar. Modules activate lazily—when removed from your dock, their polling stays completely off.',
-    meta: 'Lazy Modules · Zero Idle Polling',
+      'Place analog or digital Clock, CPU, RAM, and per-adapter Net meters directly inside the dock pill. Unpinned modules stay completely dormant with zero background polling overhead.',
+    meta: 'Inline Modules · Lazy Polling',
+    specs: [
+      ['Active modules', 'Clock, CPU load, RAM & Net meter'],
+      ['Idle cost', 'Zero polling cycles when removed'],
+      ['Layout', 'Compact monospace badges inline'],
+    ],
     edge: 'bottom',
     effect: 'glow',
     showModules: true,
@@ -100,10 +112,16 @@ export const STORY_STEPS = [
   {
     id: 'edges',
     num: '03',
-    title: 'Anchor to any monitor edge without covering work.',
+    tabLabel: 'Edge & AppBar',
+    title: 'Anchor to any monitor edge cleanly.',
     summary:
-      'Snap cleanly to Bottom, Left, Right, or Top monitor edges with per-monitor DPI scaling and reserved Windows appbar space so maximized windows respect your dock geometry.',
+      'Snap to Bottom, Left, Right, or Top monitor edges with per-monitor DPI scaling and reserved Windows appbar space so maximized windows never collide with your dock.',
     meta: '4-Edge Placement · AppBar Space',
+    specs: [
+      ['Edges', 'Bottom, Left, Right & Top supported'],
+      ['Workspace safety', 'Reserves Windows desktop appbar region'],
+      ['Per-display', 'DPI-aware sizing per monitor'],
+    ],
     edge: 'left',
     effect: 'bounce',
     showModules: true,
@@ -112,10 +130,16 @@ export const STORY_STEPS = [
   {
     id: 'settings',
     num: '04',
-    title: 'Tune tokens live across nine settings tabs.',
+    tabLabel: '9-Tab Settings',
+    title: 'Adjust tokens live across nine settings tabs.',
     summary:
-      'Press Ctrl+K inside the Settings window to jump straight to Content, Modules, Position, Behavior, Appearance, Effects, Tasks, General, or About. Accent, blur, and opacity write directly to versioned JSON.',
-    meta: '9-Tab Live Settings · JSON Config',
+      'Press Ctrl+K inside the Settings window to jump to Content, Modules, Position, Behavior, Appearance, Effects, Tasks, General, or About. Changes write straight to versioned JSON config.',
+    meta: 'Live Tokens · Versioned JSON',
+    specs: [
+      ['Quick jump', 'Ctrl+K filter across all 9 tabs'],
+      ['Live styling', '--accent hex, surface opacity & blur'],
+      ['Storage', 'Schema-versioned JSON via deryxen-core'],
+    ],
     edge: 'bottom',
     effect: 'squish',
     showModules: true,
@@ -130,14 +154,11 @@ export const PRODUCT_AREAS = [
     title: 'Application Dock',
     status: 'Available',
     summary:
-      'Frameless always-on-top dock with pinned executables, shell folders, running application tracking, count badges, reflections, and six transform effects.',
-    repoDetail:
-      'Core launcher, task enumeration, 4-edge placement, and Magnify/Bounce/Squish/Fade/Spin/Glow build from source.',
+      'Frameless always-on-top Windows dock with pinned apps, shell folders, running window badges, and icon transform effects.',
     items: [
-      { label: 'Pinned apps, shell folders & 44px tiles', state: 'Available' },
-      { label: 'Running task tracking & grouping badges', state: 'Available' },
-      { label: 'Bottom, Left, Right & Top edge placement', state: 'Available' },
-      { label: 'Six CSS hover/launch transform effects', state: 'Available' },
+      { label: 'Pinned apps & 44px icon tiles', state: 'Available' },
+      { label: 'Task tracking & grouping badges', state: 'Available' },
+      { label: '4 monitor edges & 6 transform effects', state: 'Available' },
     ],
     icon: Dock,
   },
@@ -147,14 +168,11 @@ export const PRODUCT_AREAS = [
     title: 'Desktop Widgets',
     status: 'In Development',
     summary:
-      'Compact modular surfaces positioned inline alongside your launchers, engineered so unpinned modules consume zero background cycles.',
-    repoDetail:
-      'Analog & digital Clock module works today; Recycler, Email checker, and Weather modules remain planned.',
+      'Modular inline dock widgets built so unpinned surfaces stay inactive without consuming background resources.',
     items: [
-      { label: 'Analog & digital Clock dock module', state: 'Available' },
-      { label: 'Lazy activation (zero idle polling)', state: 'Available' },
-      { label: 'Recycler bin module', state: 'Planned' },
-      { label: 'Email checker & Weather modules', state: 'Planned' },
+      { label: 'Analog & digital Clock module', state: 'Available' },
+      { label: 'Lazy activation (zero idle cost)', state: 'Available' },
+      { label: 'Recycler, Email & Weather widgets', state: 'Planned' },
     ],
     icon: PanelsTopLeft,
   },
@@ -164,12 +182,10 @@ export const PRODUCT_AREAS = [
     title: 'System Insights',
     status: 'In Development',
     summary:
-      'Real-time CPU load, memory occupancy, and per-adapter network throughput rendered cleanly inline inside the dock pill.',
-    repoDetail:
-      'Live CPU, RAM, and Net meters (gauge & histogram) work today; rich hover popout details are planned.',
+      'At-a-glance CPU, memory, and per-adapter network bandwidth readouts rendered inline inside the dock pill.',
     items: [
       { label: 'Live CPU & RAM dock meters', state: 'Available' },
-      { label: 'Network bandwidth gauge & histogram', state: 'Available' },
+      { label: 'Network gauge & histogram', state: 'Available' },
       { label: 'Rich hover popout breakdowns', state: 'Planned' },
     ],
     icon: Activity,
@@ -180,14 +196,11 @@ export const PRODUCT_AREAS = [
     title: 'Personalization',
     status: 'Available',
     summary:
-      'Nine-tab desktop customization UI with live accent tokens, frosted backdrop blur, surface transparency, and atomic JSON configuration persistence.',
-    repoDetail:
-      'Accent tokens (--accent), opacity, blur, and schema-versioned config implemented; external theme packs planned.',
+      'Nine-tab live-apply settings workspace for accent color tokens, backdrop blur, surface transparency, and reflections.',
     items: [
-      { label: '9-tab live-apply Settings UI + Ctrl+K search', state: 'Available' },
-      { label: 'Live --accent color, opacity & glass blur', state: 'Available' },
-      { label: 'Versioned JSON config persistence', state: 'Available' },
-      { label: 'Shareable external theme packs', state: 'Planned' },
+      { label: '9-tab Settings UI + Ctrl+K search', state: 'Available' },
+      { label: 'Live --accent, opacity & glass blur', state: 'Available' },
+      { label: 'External community theme packs', state: 'Planned' },
     ],
     icon: Palette,
   },
@@ -197,16 +210,27 @@ export const PRODUCT_AREAS = [
     title: 'Shortcuts & Controls',
     status: 'In Development',
     summary:
-      'Direct keyboard and pointer workflows: global activation shortcut, configurable left/right click bindings, Ctrl+K search, and Windows system tray controls.',
-    repoDetail:
-      'Global hotkey, click actions, Ctrl+K search, and tray menu work today; screen edge bump & fullscreen auto-hide remain planned.',
+      'Keyboard and pointer workflows including global activation hotkey, click bindings, and a Windows system tray menu.',
     items: [
-      { label: 'Global activation hotkey & tray menu', state: 'Available' },
-      { label: 'Per-button left/right click bindings', state: 'Available' },
-      { label: 'Screen edge bump trigger', state: 'Planned' },
-      { label: 'Fullscreen auto-hide detection', state: 'Planned' },
+      { label: 'Global activation hotkey & tray', state: 'Available' },
+      { label: 'Left / right click bindings', state: 'Available' },
+      { label: 'Edge bump & fullscreen detection', state: 'Planned' },
     ],
     icon: Keyboard,
+  },
+  {
+    id: 'platform',
+    index: '06',
+    title: 'Platform & Release',
+    status: 'Early Dev',
+    summary:
+      'Pre-1.0 Rust and Tauri 2 desktop foundation targeting Windows 10 and 11 (x64), with official installers upcoming.',
+    items: [
+      { label: 'Rust + Tauri 2 workspace (v0.1.0)', state: 'Available' },
+      { label: 'Windows 10 & 11 x64 (WebView2)', state: 'Available' },
+      { label: 'Packaged GitHub Releases', state: 'Planned' },
+    ],
+    icon: ShieldCheck,
   },
 ];
 
