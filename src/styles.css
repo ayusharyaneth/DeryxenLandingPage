@@ -4770,7 +4770,8 @@ svg {
 
 @media (max-width: 1199px) {
   .doc-layout {
-    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
   }
 
   .doc-toc-col {
@@ -4885,6 +4886,16 @@ svg {
   .doc-pager-link.is-next {
     align-items: flex-start;
     text-align: left;
+  }
+
+  .doc-kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .doc-header-links {
+    display: none;
   }
 }
 
