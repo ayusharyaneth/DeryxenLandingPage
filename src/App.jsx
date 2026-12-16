@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import BackToTop from './components/BackToTop';
 import CapabilitiesStatusSection from './components/CapabilitiesStatusSection';
-import CustomizationSection from './components/CustomizationSection';
 import DownloadSection from './components/DownloadSection';
 import ExperienceSection from './components/ExperienceSection';
 import Footer from './components/Footer';
@@ -188,7 +187,6 @@ export default function App() {
           <>
             <Hero />
             <ExperienceSection />
-            <CustomizationSection />
             <CapabilitiesStatusSection />
             <DownloadSection />
           </>

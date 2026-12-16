@@ -132,26 +132,27 @@ export default function MobileExperienceView() {
         <span className="ff-exp-mob-badge" aria-hidden="true">
           <Monitor size={18} strokeWidth={1.8} />
         </span>
-        <span className="ff-eyebrow">Desktop Experience</span>
+        <span className="ff-eyebrow">Experience &amp; Customize</span>
         <h2 id="experience-heading" className="ff-exp-mob-title">
-          Best experienced on desktop.
+          The full experience is better on desktop.
         </h2>
         <p className="ff-exp-mob-lead">
-          The Deryxen experience is designed for a larger screen. Switch your browser to
-          Desktop Site mode or visit this page on your laptop or PC to explore it as intended.
+          Deryxen&apos;s Experience and Customize interfaces are designed for larger screens. Switch
+          your mobile browser to Desktop Site mode or open this page on your laptop or PC to explore
+          them as intended.
         </p>
       </div>
 
-      <ol className="ff-exp-mob-options" aria-label="How to view the desktop experience">
+      <ol className="ff-exp-mob-options" aria-label="How to view the full desktop experience">
         <li className="ff-exp-mob-option">
           <span className="ff-exp-mob-step" aria-hidden="true">
             01
           </span>
           <div className="ff-exp-mob-option-body">
-            <strong>Switch browser to Desktop Site</strong>
+            <strong>Use Desktop Site</strong>
             <span>
               Enable <b>Desktop Site</b> or <b>Request Desktop Website</b> in your mobile browser
-              menu.
+              settings.
             </span>
           </div>
         </li>
@@ -161,10 +162,10 @@ export default function MobileExperienceView() {
             02
           </span>
           <div className="ff-exp-mob-option-body">
-            <strong>Open on a laptop or PC</strong>
+            <strong>Open on a computer</strong>
             <span>
-              Visit <code>deryxen.ayusharyan.in</code> on Windows or another desktop display to
-              interact with the dock workflows.
+              Visit <code>deryxen.ayusharyan.in</code> on your laptop or desktop PC for the
+              complete experience.
             </span>
           </div>
         </li>
