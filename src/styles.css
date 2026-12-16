@@ -2226,11 +2226,18 @@ svg {
 
 .ff-dl-cmd-pre {
   margin: 0;
-  overflow-x: auto;
+  min-width: 0;
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   line-height: 1.6;
   color: #eaf0fb;
+}
+
+.ff-dl-card-actions .cta-pill svg {
+  flex: none;
 }
 
 .ff-dl-copy-btn {
