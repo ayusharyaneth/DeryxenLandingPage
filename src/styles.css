@@ -3161,26 +3161,6 @@ svg {
   min-width: 0;
 }
 
-.sub-back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 14px;
-  color: #203247;
-  font-size: 0.8rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color var(--dur-fast) ease;
-}
-
-.theme-dark .sub-back-link {
-  color: #b7c3da;
-}
-
-.sub-back-link:hover {
-  color: var(--accent);
-}
-
 .sub-eyebrow {
   margin-bottom: 0;
 }

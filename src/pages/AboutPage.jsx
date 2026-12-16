@@ -87,15 +87,6 @@ export default function AboutPage({ onNavigate }) {
 
             <div className="sub-hero-inner">
               <div className="sub-hero-copy">
-                <a
-                  href="/"
-                  className="sub-back-link"
-                  onClick={(e) => handleInternal(e, '/')}
-                >
-                  <ArrowLeft size={14} aria-hidden="true" />
-                  <span>Back to Deryxen Home</span>
-                </a>
-
                 <span className="ff-eyebrow sub-eyebrow">About Deryxen</span>
                 <h1 id="about-heading" className="sub-hero-title">
                   Shape your desktop. <span className="ff-title-accent">Your way.</span>
