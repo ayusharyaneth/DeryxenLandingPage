@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   Sliders,
 } from 'lucide-react';
-import DockStage from '../components/DockStage';
+import AboutArchitectureStage from '../components/AboutArchitectureStage';
 import GitHubMark from '../components/GitHubMark';
 import { SectionReveal } from '../components/MotionPrimitives';
 import { DOC_LINKS, PRODUCT_AREAS, SITE_URL } from '../data/deryxen';
@@ -119,15 +119,8 @@ export default function AboutPage({ onNavigate }) {
                 </div>
               </div>
 
-              <div className="about-hero-stage" aria-label="Deryxen dock and settings preview">
-                <DockStage
-                  edge="bottom"
-                  effect="magnify"
-                  showModules
-                  showSettingsOverlay
-                  activeSettingTab="Appearance"
-                  caption="Deryxen · Windows 11 Preview"
-                />
+              <div className="about-hero-stage">
+                <AboutArchitectureStage />
               </div>
             </div>
           </div>
