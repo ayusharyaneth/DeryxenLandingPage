@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import BackToTop from './components/BackToTop';
 import CapabilitiesStatusSection from './components/CapabilitiesStatusSection';
@@ -8,6 +8,10 @@ import ExperienceSection from './components/ExperienceSection';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import { findDocArticle } from './data/docsData';
+import AboutPage from './pages/AboutPage';
+import DocsPage from './pages/DocsPage';
+import { applyRouteMetadata, normalizePathname, parseRoute } from './router';
 
 const THEME_KEY = 'deryxen-theme';
 
@@ -21,6 +25,10 @@ function readStoredTheme() {
 
 export default function App() {
   const [theme, setTheme] = useState(readStoredTheme);
+  const [route, setRoute] = useState(() =>
+    parseRoute(typeof window !== 'undefined' ? window.location.pathname : '/'),
+  );
+  const [pendingHash, setPendingHash] = useState(null);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -39,6 +47,90 @@ export default function App() {
       /* Continue cleanly when storage is unavailable. */
     }
   }, [theme]);
+
+  // Listen to browser back/forward history changes
+  useEffect(() => {
+    const onPopState = () => {
+      setRoute(parseRoute(window.location.pathname));
+      setPendingHash(window.location.hash || null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Synchronize document title, descriptions, Open Graph, and canonical URL per route
+  useEffect(() => {
+    if (route.view === 'about') {
+      applyRouteMetadata({
+        title: 'About Deryxen — Shape your desktop. Your way.',
+        description:
+          'Learn how Deryxen unifies a Rust + Tauri 2 application dock, inline widgets, system insights, and live appearance customization for Windows 11.',
+        canonicalPath: '/about',
+      });
+      return;
+    }
+
+    if (route.view === 'docs') {
+      const article = findDocArticle(route.slug);
+      applyRouteMetadata({
+        title: article
+          ? `${article.title} — Deryxen Docs`
+          : 'Deryxen Documentation — Shape your desktop. Your way.',
+        description:
+          article?.description ||
+          'Guides, Windows 11 system requirements, Config v2 schema, and troubleshooting for Deryxen.',
+        canonicalPath: route.path,
+      });
+      return;
+    }
+
+    applyRouteMetadata({
+      title: 'Deryxen — Shape your desktop. Your way.',
+      description:
+        'Deryxen — Shape your desktop. Your way. A Windows 11 desktop customization project built with Rust and Tauri 2.',
+      canonicalPath: '/',
+    });
+  }, [route]);
+
+  // Scroll to target section cleanly after returning to '/' with a hash
+  useEffect(() => {
+    if (!pendingHash || route.view !== 'home') return;
+    const targetId = pendingHash;
+    setPendingHash(null);
+    const id = window.requestAnimationFrame(() => {
+      const el = document.querySelector(targetId);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [pendingHash, route.view]);
+
+  const navigate = useCallback((to, options = {}) => {
+    if (!to) return;
+    const hashIndex = to.indexOf('#');
+    const rawPath = hashIndex >= 0 ? to.slice(0, hashIndex) || '/' : to;
+    const hash = hashIndex >= 0 ? to.slice(hashIndex) : '';
+    const nextPath = normalizePathname(rawPath);
+    const nextRoute = parseRoute(nextPath);
+    const fullUrl = `${nextPath}${hash}`;
+
+    if (window.location.pathname !== nextPath || window.location.hash !== hash) {
+      window.history.pushState(null, '', fullUrl);
+    }
+
+    setRoute(nextRoute);
+
+    if (nextRoute.view === 'home' && hash) {
+      setPendingHash(hash);
+      return;
+    }
+
+    if (!options.preserveScrollOnHash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
 
   const toggleTheme = (origin) => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -78,19 +170,32 @@ export default function App() {
 
   return (
     <div className="site">
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
 
-      <Header theme={theme} onToggleTheme={toggleTheme} />
+      <Header
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        route={route}
+        onNavigate={navigate}
+      />
 
       <main id="main">
-        <Hero />
-        <ExperienceSection />
-        <CustomizationSection />
-        <CapabilitiesStatusSection />
-        <DownloadSection />
+        {route.view === 'about' && <AboutPage onNavigate={navigate} />}
+        {route.view === 'docs' && <DocsPage slug={route.slug} onNavigate={navigate} />}
+        {route.view === 'home' && (
+          <>
+            <Hero />
+            <ExperienceSection />
+            <CustomizationSection />
+            <CapabilitiesStatusSection />
+            <DownloadSection />
+          </>
+        )}
       </main>
 
-      <Footer />
+      <Footer onNavigate={navigate} />
       <BackToTop />
     </div>
   );

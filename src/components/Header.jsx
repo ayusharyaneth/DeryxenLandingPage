@@ -29,7 +29,7 @@ function useDesktopFlag() {
   return isDesktop;
 }
 
-export default function Header({ theme, onToggleTheme }) {
+export default function Header({ theme, onToggleTheme, route, onNavigate }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -44,10 +44,29 @@ export default function Header({ theme, onToggleTheme }) {
   const navPadX = useTransform(smoothScroll, [0, 140], [0, 16]);
   const pillOpacity = useTransform(smoothScroll, [16, 110], [0, 1]);
 
-  // Deterministic scroll-spy that handles nested sections (#experience/#capabilities, #foundation/#status)
-  // and bottom-of-page scroll states reliably.
+  const currentView = route?.view || 'home';
+
+  // Deterministic scroll-spy that handles nested sections (#experience/#capabilities)
+  // on the home route and highlights About / Docs routes accurately.
   useEffect(() => {
+    if (currentView === 'about') {
+      setActive('/about');
+      setIsScrolled(window.scrollY > 36);
+      const onScrollSub = () => setIsScrolled(window.scrollY > 36);
+      window.addEventListener('scroll', onScrollSub, { passive: true });
+      return () => window.removeEventListener('scroll', onScrollSub);
+    }
+
+    if (currentView === 'docs') {
+      setActive('/docs');
+      setIsScrolled(window.scrollY > 36);
+      const onScrollSub = () => setIsScrolled(window.scrollY > 36);
+      window.addEventListener('scroll', onScrollSub, { passive: true });
+      return () => window.removeEventListener('scroll', onScrollSub);
+    }
+
     let rafId = 0;
+    const anchorItems = NAV_ITEMS.filter((i) => !i.href.startsWith('/'));
 
     const updateFromScroll = () => {
       rafId = 0;
@@ -61,14 +80,14 @@ export default function Header({ theme, onToggleTheme }) {
 
       const atBottom =
         window.innerHeight + y >= document.documentElement.scrollHeight - 24;
-      if (atBottom) {
-        setActive(NAV_ITEMS[NAV_ITEMS.length - 1].href);
+      if (atBottom && anchorItems.length > 0) {
+        setActive(anchorItems[anchorItems.length - 1].href);
         return;
       }
 
       const threshold = 136;
       let current = null;
-      for (const item of NAV_ITEMS) {
+      for (const item of anchorItems) {
         const el = document.querySelector(item.href);
         if (!el) continue;
         const top = el.getBoundingClientRect().top;
@@ -93,7 +112,7 @@ export default function Header({ theme, onToggleTheme }) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [currentView]);
 
   // Lock background scroll while mobile menu is open and restore focus when closed.
   useEffect(() => {
@@ -132,12 +151,26 @@ export default function Header({ theme, onToggleTheme }) {
   const handleNavClick = (e, href) => {
     setActive(href);
     setOpen(false);
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+
+    if (href.startsWith('/')) {
+      if (onNavigate) {
+        e.preventDefault();
+        onNavigate(href);
+      }
+      return;
+    }
+
+    if (currentView !== 'home' && onNavigate) {
+      e.preventDefault();
+      onNavigate(`/${href}`);
+      return;
+    }
+
     const target = document.querySelector(href);
     if (target) {
       e.preventDefault();
-      // Unlock scroll immediately if closing mobile drawer before scrolling
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
       const headerOffset = 84;
       const targetY = target.getBoundingClientRect().top + window.scrollY - headerOffset;
       window.scrollTo({
@@ -193,7 +226,7 @@ export default function Header({ theme, onToggleTheme }) {
         />
 
         <div className="nav-left">
-          <Brand />
+          <Brand onNavigate={onNavigate} />
         </div>
 
         <div className="nav-links">

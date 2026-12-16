@@ -1,6 +1,17 @@
-export default function Brand() {
+export default function Brand({ onNavigate }) {
+  const handleClick = (e) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate('/');
+  };
+
   return (
-    <a className="brand" href="#top" aria-label="Deryxen — back to top">
+    <a
+      className="brand"
+      href="/"
+      aria-label="Deryxen — return to home"
+      onClick={handleClick}
+    >
       <span className="brand-emblem" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false">
           <path
