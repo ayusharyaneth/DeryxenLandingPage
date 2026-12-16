@@ -5,7 +5,6 @@ import CustomizationSection from './components/CustomizationSection';
 import DownloadSection from './components/DownloadSection';
 import ExperienceSection from './components/ExperienceSection';
 import Footer from './components/Footer';
-import FoundationSection from './components/FoundationSection';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import ReleaseCta from './components/ReleaseCta';
@@ -87,7 +86,6 @@ export default function App() {
         <Hero theme={theme} />
         <ExperienceSection />
         <CustomizationSection />
-        <FoundationSection />
         <ReleaseCta />
         <DownloadSection />
       </main>

@@ -1,13 +1,11 @@
 import {
   Activity,
   Code2,
-  Cpu,
   Dock,
   Folder,
   Globe,
   HardDrive,
   Keyboard,
-  Layers,
   Monitor,
   Music2,
   Palette,
@@ -16,7 +14,6 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   SquareTerminal,
-  Terminal,
 } from 'lucide-react';
 
 export const REPO_URL = 'https://github.com/ayusharyaneth/Deryxen';
@@ -39,7 +36,6 @@ export const NAV_ITEMS = [
   { href: '#experience', label: 'Experience' },
   { href: '#capabilities', label: 'Capabilities' },
   { href: '#customize', label: 'Customize' },
-  { href: '#foundation', label: 'Foundation' },
   { href: '#status', label: 'Status' },
 ];
 
@@ -246,33 +242,6 @@ export const SETTINGS_CATEGORIES = [
   },
 ];
 
-export const STACK_LAYERS = [
-  {
-    layer: '01',
-    crate: 'deryxen-core',
-    kind: 'Pure Rust',
-    icon: Cpu,
-    detail:
-      'Owns versioned configuration schemas, JSON persistence, settings search metadata, and dock domain rules with zero OS API dependencies.',
-  },
-  {
-    layer: '02',
-    crate: 'deryxen-platform',
-    kind: 'Windows Crate',
-    icon: Layers,
-    detail:
-      'Isolates native Win32 integration via the windows crate: launching apps, enumerating windows, resolving shell folders, and reserving appbar space.',
-  },
-  {
-    layer: '03',
-    crate: 'app/src-tauri',
-    kind: 'Tauri 2 + TS/CSS',
-    icon: Terminal,
-    detail:
-      'Runs the frameless transparent dock surface, 9-tab settings UI, WebView2 shell, and system tray over typed Rust IPC commands.',
-  },
-];
-
 export const PARITY_LEDGER = [
   {
     dimension: 'Project stage',
@@ -304,11 +273,4 @@ export const PARITY_LEDGER = [
     now: 'Build from source (cargo + pnpm tauri build)',
     scope: 'No public installer or signed release yet',
   },
-];
-
-export const BUILD_COMMANDS = [
-  'git clone https://github.com/ayusharyaneth/Deryxen.git',
-  'cd Deryxen',
-  'pnpm install',
-  'pnpm tauri dev',
 ];

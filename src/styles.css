@@ -35,10 +35,16 @@
   --shadow-card: 0 1px 2px rgba(25, 24, 23, 0.04), 0 12px 30px -16px rgba(25, 24, 23, 0.1);
   --sky-grad: linear-gradient(172deg, #c6daf5 0%, #d4e1f5 36%, #e5dcd7 72%, #f1d9c9 100%);
   --sky-grid: rgba(7, 26, 49, 0.055);
-  --footer-bg: #071a31;
-  --footer-border: rgba(255, 255, 255, 0.12);
-  --footer-text: #f1f5fb;
-  --footer-muted: rgba(232, 238, 248, 0.72);
+  --footer-bg: #ffffff;
+  --footer-border: rgba(25, 24, 23, 0.14);
+  --footer-divider: rgba(25, 24, 23, 0.085);
+  --footer-text: #071a31;
+  --footer-muted: #57534d;
+  --footer-tile-bg: #fafaf9;
+  --footer-tile-bg-hover: rgba(21, 93, 252, 0.09);
+  --footer-tile-border: rgba(25, 24, 23, 0.12);
+  --footer-tile-border-hover: rgba(21, 93, 252, 0.34);
+  --footer-shadow: var(--shadow-card);
   --ready-bg: rgba(16, 185, 129, 0.12);
   --ready-ink: #065f46;
   --partial-bg: rgba(217, 119, 6, 0.12);
@@ -67,8 +73,14 @@
   --sky-grid: rgba(232, 236, 244, 0.05);
   --footer-bg: #111622;
   --footer-border: rgba(255, 255, 255, 0.1);
+  --footer-divider: rgba(255, 255, 255, 0.1);
   --footer-text: #eef2fa;
   --footer-muted: rgba(232, 236, 244, 0.68);
+  --footer-tile-bg: rgba(255, 255, 255, 0.04);
+  --footer-tile-bg-hover: rgba(255, 255, 255, 0.09);
+  --footer-tile-border: rgba(255, 255, 255, 0.14);
+  --footer-tile-border-hover: rgba(255, 255, 255, 0.28);
+  --footer-shadow: none;
   --ready-bg: rgba(16, 185, 129, 0.16);
   --ready-ink: #6ee7b7;
   --partial-bg: rgba(245, 158, 11, 0.16);
@@ -1812,162 +1824,6 @@ svg {
 }
 
 /* ==========================================================================
-   Foundation Architecture (#foundation)
-   ========================================================================== */
-
-.ff-stack-triad {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.ff-stack-card {
-  display: flex;
-  flex-direction: column;
-  padding: 18px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.ff-stack-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.ff-stack-num {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--accent);
-}
-
-.ff-stack-kind {
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  color: var(--text-3);
-}
-
-.ff-stack-name-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.ff-stack-icon {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  flex: none;
-}
-
-.ff-stack-crate {
-  font-family: var(--font-mono);
-  font-size: 0.94rem;
-  font-weight: 600;
-}
-
-.ff-stack-detail {
-  margin-top: 10px;
-  color: var(--text-2);
-  font-size: 0.88rem;
-  line-height: 1.58;
-}
-
-.ff-build-bar {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  align-items: center;
-  margin-top: 18px;
-  padding: clamp(18px, 3vw, 26px);
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.ff-build-meta h3 {
-  margin-top: 6px;
-  font-size: 1.2rem;
-  font-weight: 560;
-  letter-spacing: -0.025em;
-}
-
-.ff-build-meta p {
-  margin-top: 8px;
-  color: var(--text-2);
-  font-size: 0.9rem;
-  line-height: 1.58;
-}
-
-.ff-build-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 14px;
-}
-
-.ff-terminal-card {
-  overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0d1320;
-  color: #e6edf8;
-}
-
-.ff-terminal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 13px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.ff-terminal-label {
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  color: #93a3c0;
-}
-
-.ff-copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
-  border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #eef4ff;
-  font-size: 0.7rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.ff-terminal-code {
-  margin: 0;
-  padding: 13px 15px;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.65;
-}
-
-.ff-cmd-prompt {
-  color: #4f8cff;
-  user-select: none;
-}
-
-/* ==========================================================================
    Parity Ledger (#status) & Download Section (#download)
    ========================================================================== */
 
@@ -2297,7 +2153,9 @@ svg {
   border: 1px solid var(--footer-border);
   background: var(--footer-bg);
   color: var(--footer-text);
+  box-shadow: var(--footer-shadow);
   padding: 15px clamp(16px, 2.4vw, 24px) 13px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .ff-footer-card .brand {
@@ -2326,7 +2184,7 @@ svg {
 .ff-footer-divider {
   width: 1px;
   height: 13px;
-  background: var(--footer-border);
+  background: var(--footer-divider);
 }
 
 .ff-footer-tagline {
@@ -2379,8 +2237,8 @@ svg {
   height: 32px;
   padding-inline: 8px;
   border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--footer-tile-border);
+  background: var(--footer-tile-bg);
   color: var(--footer-muted);
   font-size: 0.75rem;
   font-weight: 500;
@@ -2393,8 +2251,8 @@ svg {
 
 .ff-foot-tile:hover {
   color: var(--footer-text);
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--footer-tile-border-hover);
+  background: var(--footer-tile-bg-hover);
 }
 
 .ff-footer-colophon {
@@ -2405,7 +2263,7 @@ svg {
   gap: 6px 16px;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid var(--footer-border);
+  border-top: 1px solid var(--footer-divider);
   color: var(--footer-muted);
   font-family: var(--font-mono);
   font-size: 0.66rem;
@@ -2444,7 +2302,6 @@ svg {
   .ff-story-grid,
   .ff-capabilities-bench,
   .ff-studio-layout,
-  .ff-build-bar,
   .ff-split-header {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
@@ -2452,10 +2309,6 @@ svg {
 
   .ff-story-sticky {
     position: static;
-  }
-
-  .ff-stack-triad {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
