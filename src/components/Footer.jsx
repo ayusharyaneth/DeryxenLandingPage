@@ -6,8 +6,7 @@ const FOOTER_LINKS = [
   { label: 'Experience', href: '#experience' },
   { label: 'Customize', href: '#customize' },
   { label: 'Architecture', href: DOC_LINKS.architecture, external: true },
-  { label: 'Parity matrix', href: DOC_LINKS.parity, external: true },
-  { label: 'Build guide', href: DOC_LINKS.build, external: true },
+  { label: 'Parity', href: DOC_LINKS.parity, external: true },
   { label: 'GitHub', href: DOC_LINKS.repository, external: true },
 ];
 
@@ -24,7 +23,7 @@ export default function Footer() {
         <div className="footer-row">
           <div className="footer-identity">
             <Brand />
-            <span className="footer-dot" aria-hidden="true">·</span>
+            <span className="footer-divider" aria-hidden="true" />
             <p className="footer-tagline">Shape your desktop. Your way.</p>
           </div>
 
@@ -45,12 +44,13 @@ export default function Footer() {
         </div>
 
         <div className="footer-colophon">
-          <span>
-            © {new Date().getFullYear()} Deryxen · MIT License · Windows 10/11 x64 (Source build)
-          </span>
-          <a className="footer-top-link" href="#top" onClick={scrollToTop}>
-            Back to top ↑
-          </a>
+          <span>© {new Date().getFullYear()} Deryxen · MIT · Windows 10/11 x64</span>
+          <div className="footer-colophon-right">
+            <span>Early development · Source build</span>
+            <a className="footer-top-link" href="#top" onClick={scrollToTop}>
+              Top ↑
+            </a>
+          </div>
         </div>
       </div>
     </footer>
