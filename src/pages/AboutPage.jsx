@@ -7,7 +7,6 @@ import {
   Clock3,
 } from 'lucide-react';
 import AboutScopeSection from '../components/AboutScopeSection';
-import GitHubMark from '../components/GitHubMark';
 import { SectionReveal } from '../components/MotionPrimitives';
 import { DOC_LINKS } from '../data/deryxen';
 
@@ -103,7 +102,7 @@ export default function AboutPage({ onNavigate }) {
 
             <div className="about-hero-split">
               <h1 id="about-heading" className="about-hero-title">
-                A modular desktop workspace for Windows 11.
+                A modular desktop workspace for <span className="ff-nowrap">Windows 11.</span>
               </h1>
 
               <div className="about-hero-aside">

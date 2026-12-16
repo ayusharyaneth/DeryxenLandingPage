@@ -3171,7 +3171,7 @@ svg {
 
 .about-hero-title {
   margin: 0;
-  max-width: 19ch;
+  max-width: 20ch;
   color: var(--ink);
   font-size: clamp(2.05rem, 4.1vw, 3.15rem);
   font-weight: 560;
