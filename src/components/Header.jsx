@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -31,58 +31,124 @@ function useDesktopFlag() {
 
 export default function Header({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('#experience');
+  const [active, setActive] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
   const isDesktop = useDesktopFlag();
+  const toggleBtnRef = useRef(null);
+  const wasOpenRef = useRef(false);
 
   const { scrollY } = useScroll();
   const smoothScroll = useSpring(scrollY, { stiffness: 260, damping: 32, mass: 0.7 });
-  const navMaxWidth = useTransform(smoothScroll, [0, 140], [1136, 800]);
+  const navMaxWidth = useTransform(smoothScroll, [0, 140], [1136, 820]);
   const navPadX = useTransform(smoothScroll, [0, 140], [0, 16]);
   const pillOpacity = useTransform(smoothScroll, [16, 110], [0, 1]);
 
+  // Deterministic scroll-spy that handles nested sections (#experience/#capabilities, #foundation/#status)
+  // and bottom-of-page scroll states reliably.
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 40);
-    onScroll();
+    let rafId = 0;
+
+    const updateFromScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setIsScrolled(y > 36);
+
+      if (y < 140) {
+        setActive(null);
+        return;
+      }
+
+      const atBottom =
+        window.innerHeight + y >= document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        setActive(NAV_ITEMS[NAV_ITEMS.length - 1].href);
+        return;
+      }
+
+      const threshold = 136;
+      let current = null;
+      for (const item of NAV_ITEMS) {
+        const el = document.querySelector(item.href);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= threshold) {
+          current = item.href;
+        }
+      }
+      setActive(current);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateFromScroll);
+      }
+    };
+
+    updateFromScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!('IntersectionObserver' in window)) return undefined;
-    const targets = NAV_ITEMS.map((item) => document.querySelector(item.href)).filter(Boolean);
-    if (!targets.length) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const topEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (topEntry) setActive(`#${topEntry.target.id}`);
-      },
-      { rootMargin: '-38% 0px -52% 0px', threshold: [0, 0.2, 0.5] },
-    );
-
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    const onResize = () => {
-      if (window.innerWidth >= 900) setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('resize', onResize);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
+  }, []);
+
+  // Lock background scroll while mobile menu is open and restore focus when closed.
+  useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true;
+      const prevHtmlOverflow = document.documentElement.style.overflow;
+      const prevBodyOverflow = document.body.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+
+      const onKey = (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      };
+      const onResize = () => {
+        if (window.innerWidth >= 900) setOpen(false);
+      };
+
+      window.addEventListener('keydown', onKey);
+      window.addEventListener('resize', onResize);
+
+      return () => {
+        document.documentElement.style.overflow = prevHtmlOverflow;
+        document.body.style.overflow = prevBodyOverflow;
+        window.removeEventListener('keydown', onKey);
+        window.removeEventListener('resize', onResize);
+      };
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      toggleBtnRef.current?.focus();
+    }
+    return undefined;
   }, [open]);
+
+  const handleNavClick = (e, href) => {
+    setActive(href);
+    setOpen(false);
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      // Unlock scroll immediately if closing mobile drawer before scrolling
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      const headerOffset = 84;
+      const targetY = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      });
+      if (window.history?.replaceState) {
+        window.history.replaceState(null, '', href);
+      }
+    }
+  };
 
   const isDark = theme === 'dark';
 
@@ -93,6 +159,20 @@ export default function Header({ theme, onToggleTheme }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: AUTH_EASE }}
     >
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="mobile-scrim"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
       <motion.nav
         className="nav-shell"
         aria-label="Primary navigation"
@@ -125,6 +205,7 @@ export default function Header({ theme, onToggleTheme }) {
                 href={item.href}
                 className="nav-link"
                 aria-current={isCurrent ? 'true' : undefined}
+                onClick={(e) => handleNavClick(e, item.href)}
               >
                 <span>{item.label}</span>
                 {isCurrent && (
@@ -166,6 +247,7 @@ export default function Header({ theme, onToggleTheme }) {
           </a>
 
           <button
+            ref={toggleBtnRef}
             className="mobile-menu-toggle"
             type="button"
             aria-expanded={open}
@@ -182,63 +264,54 @@ export default function Header({ theme, onToggleTheme }) {
 
         <AnimatePresence>
           {open && (
-            <>
-              <motion.div
-                className="mobile-scrim"
-                aria-hidden="true"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18 }}
-                onClick={() => setOpen(false)}
-              />
-              <motion.div
-                id="mobile-drawer"
-                className="mobile-drawer"
-                initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
-                transition={{ duration: 0.22, ease: AUTH_EASE }}
-              >
-                <div className="mobile-drawer-links">
-                  {NAV_ITEMS.map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      className="mobile-drawer-link"
-                      aria-current={active === item.href ? 'true' : undefined}
-                      onClick={() => setOpen(false)}
-                    >
-                      <span>{item.label}</span>
-                      <span className="mobile-drawer-indicator" aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-                <div className="mobile-drawer-actions">
+            <motion.div
+              id="mobile-drawer"
+              className="mobile-drawer"
+              role="dialog"
+              aria-label="Mobile navigation"
+              initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: AUTH_EASE }}
+            >
+              <div className="mobile-drawer-links">
+                {NAV_ITEMS.map((item) => (
                   <a
-                    className="mobile-drawer-doc"
-                    href={DOC_LINKS.build}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => setOpen(false)}
+                    key={item.href}
+                    href={item.href}
+                    className="mobile-drawer-link"
+                    aria-current={active === item.href ? 'true' : undefined}
+                    onClick={(e) => handleNavClick(e, item.href)}
                   >
-                    <span>Build documentation</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
+                    <span>{item.label}</span>
+                    <span className="mobile-drawer-indicator" aria-hidden="true" />
                   </a>
-                  <a
-                    className="cta-pill mobile-drawer-cta"
-                    href={DOC_LINKS.repository}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => setOpen(false)}
-                  >
-                    <GitHubMark size={14} />
-                    <span>View Deryxen on GitHub</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </div>
-              </motion.div>
-            </>
+                ))}
+              </div>
+              <div className="mobile-drawer-actions">
+                <a
+                  className="mobile-drawer-doc"
+                  href={DOC_LINKS.build}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpen(false)}
+                >
+                  <span>Build documentation</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <a
+                  className="cta-pill mobile-drawer-cta"
+                  href={DOC_LINKS.repository}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpen(false)}
+                >
+                  <GitHubMark size={14} />
+                  <span>View Deryxen on GitHub</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </motion.div>
           )}
         </AnimatePresence>
       </motion.nav>
