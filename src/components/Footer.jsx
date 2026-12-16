@@ -1,22 +1,14 @@
 import { ArrowUpRight } from 'lucide-react';
 import { DOC_LINKS } from '../data/deryxen';
 import Brand from './Brand';
-import { SectionReveal } from './MotionPrimitives';
 
-const DOCUMENTATION_LINKS = [
-  { label: 'README', href: DOC_LINKS.readme },
-  { label: 'Architecture', href: DOC_LINKS.architecture },
-  { label: 'Parity matrix', href: DOC_LINKS.parity },
-  { label: 'Build guide', href: DOC_LINKS.build },
-  { label: 'Testing', href: DOC_LINKS.testing },
-];
-
-const PROJECT_LINKS = [
-  { label: 'GitHub', href: DOC_LINKS.repository },
-  { label: 'Changelog', href: DOC_LINKS.changelog },
-  { label: 'Contributing', href: DOC_LINKS.contributing },
-  { label: 'MIT license', href: DOC_LINKS.license },
-  { label: 'Security', href: DOC_LINKS.security },
+const FOOTER_LINKS = [
+  { label: 'Experience', href: '#experience' },
+  { label: 'Customize', href: '#customize' },
+  { label: 'Architecture', href: DOC_LINKS.architecture, external: true },
+  { label: 'Parity matrix', href: DOC_LINKS.parity, external: true },
+  { label: 'Build guide', href: DOC_LINKS.build, external: true },
+  { label: 'GitHub', href: DOC_LINKS.repository, external: true },
 ];
 
 export default function Footer() {
@@ -29,58 +21,33 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <SectionReveal className="footer-top" y={12}>
-          <div className="footer-brand-block">
+        <div className="footer-row">
+          <div className="footer-identity">
             <Brand />
+            <span className="footer-dot" aria-hidden="true">·</span>
             <p className="footer-tagline">Shape your desktop. Your way.</p>
-            <p className="footer-summary">
-              Windows 10/11 x64 desktop customization project built with Rust and Tauri 2.
-            </p>
-            <div className="footer-nav-anchors" aria-label="Quick section jump">
-              <a href="#experience">Experience</a>
-              <a href="#capabilities">Capabilities</a>
-              <a href="#customize">Customize</a>
-              <a href="#status">Status</a>
-            </div>
           </div>
 
-          <div className="footer-groups">
-            <div className="footer-group">
-              <p className="footer-group-title">Documentation</p>
-              <ul>
-                {DOCUMENTATION_LINKS.map(({ label, href }) => (
-                  <li key={label}>
-                    <a href={href} target="_blank" rel="noreferrer">
-                      <span>{label}</span>
-                      <ArrowUpRight size={12} aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <nav className="footer-links" aria-label="Footer navigation">
+            {FOOTER_LINKS.map(({ label, href, external }) =>
+              external ? (
+                <a key={label} href={href} target="_blank" rel="noreferrer">
+                  <span>{label}</span>
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              ) : (
+                <a key={label} href={href}>
+                  {label}
+                </a>
+              ),
+            )}
+          </nav>
+        </div>
 
-            <div className="footer-group">
-              <p className="footer-group-title">Project</p>
-              <ul>
-                {PROJECT_LINKS.map(({ label, href }) => (
-                  <li key={label}>
-                    <a href={href} target="_blank" rel="noreferrer">
-                      <span>{label}</span>
-                      <ArrowUpRight size={12} aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </SectionReveal>
-
-        <div className="footer-bottom">
-          <div className="footer-legal">
-            <span>© {new Date().getFullYear()} Deryxen · MIT License</span>
-            <span className="footer-sep" aria-hidden="true">·</span>
-            <span>Early development · Source build only (no public installer yet)</span>
-          </div>
+        <div className="footer-colophon">
+          <span>
+            © {new Date().getFullYear()} Deryxen · MIT License · Windows 10/11 x64 (Source build)
+          </span>
           <a className="footer-top-link" href="#top" onClick={scrollToTop}>
             Back to top ↑
           </a>
