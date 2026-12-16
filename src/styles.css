@@ -2585,6 +2585,10 @@ svg {
 }
 
 @media (max-width: 768px) {
+  .ff-footer {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
   .go-top-btn {
     right: max(16px, env(safe-area-inset-right));
     bottom: calc(18px + env(safe-area-inset-bottom));
