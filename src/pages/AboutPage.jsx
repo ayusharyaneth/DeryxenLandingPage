@@ -2,65 +2,89 @@ import {
   ArrowLeft,
   ArrowUpRight,
   BookOpen,
-  Cpu,
-  Layers,
-  ShieldCheck,
-  Sliders,
+  CheckCircle2,
+  Clock3,
 } from 'lucide-react';
 import AboutArchitectureStage from '../components/AboutArchitectureStage';
 import AboutScopeSection from '../components/AboutScopeSection';
 import GitHubMark from '../components/GitHubMark';
 import { SectionReveal } from '../components/MotionPrimitives';
-import { DOC_LINKS, SITE_URL } from '../data/deryxen';
+import { DOC_LINKS } from '../data/deryxen';
 
-const PHILOSOPHY_PRINCIPLES = [
+const VISION_PRINCIPLES = [
   {
     num: '01',
     title: 'Personal by design',
-    body: 'Adapt screen edge, alignment, hover transforms, accent hex tokens, surface transparency, and active modules cleanly to your workflow.',
+    body: 'Edge placement across all four monitor sides, spacing geometry, hover transforms, accent hex tokens, and attached dock modules adapt cleanly to your desktop setup.',
   },
   {
     num: '02',
-    title: 'Lazy resource activation',
-    body: 'Inline Clock, CPU, RAM, and Net modules stay dormant unless pinned to your dock—preventing unnecessary background polling timers.',
+    title: 'Useful at a glance',
+    body: 'Pinned launchers, running application matching, local time, and CPU, memory, and network bandwidth readouts coexist inside one frameless desktop strip.',
   },
   {
     num: '03',
-    title: 'Single source of state',
-    body: 'All preferences persist through deryxen-core in versioned local JSON (%APPDATA%\\Deryxen\\config.json) with live UI updates and bounds validation.',
+    title: 'Lazy resource activation',
+    body: 'Inline widgets and system samplers remain completely dormant until attached to your dock—preventing background polling timers when unused.',
   },
   {
     num: '04',
-    title: 'Focused without clutter',
-    body: 'Keep application launching, window tracking, glanceable system metrics, and nine-tab configuration cohesive on Windows 11.',
+    title: 'Single coherent source',
+    body: 'Preferences validate and persist through one versioned local JSON store (%APPDATA%\\Deryxen\\config.json) with live UI updates instead of per-widget configs.',
   },
 ];
 
-const ARCHITECTURE_LAYERS = [
+const WORKSPACE_LAYERS = [
   {
-    layer: 'deryxen-core',
-    role: 'Pure Rust core',
-    detail:
-      'Owns Config v2 schema serialization, migration, field clamping (sanitize), typed dock item models, and the Settings search registry with zero OS dependencies.',
+    path: 'crates/deryxen-core',
+    role: 'Pure Rust Core',
+    summary:
+      'Zero OS dependencies; owns Config v2 serialization, migration, Config::sanitize() bounds clamping, typed DockItem models, and the Settings search registry. Unit tests run on any host.',
   },
   {
-    layer: 'deryxen-platform',
-    role: 'Windows 11 integration',
-    detail:
-      'Isolates native Win32 process launching, open window enumeration, shell folders, and CPU/RAM/Net sampling via the windows crate.',
+    path: 'crates/deryxen-platform',
+    role: 'Windows 11 Layer',
+    summary:
+      'Isolates #[cfg(target_os = "windows")] Win32 calls via the official windows crate: process launching, open-window enumeration (list_tasks), shell folders, and lazy stats sampling (stats.rs).',
   },
   {
-    layer: 'app/src-tauri',
-    role: 'Tauri 2 desktop shell',
-    detail:
-      'Hosts dual webviews (frameless Dock window and top-level Settings window), tray integration, global hotkeys, and typed IPC command handlers.',
+    path: 'app/src-tauri',
+    role: 'Tauri 2 Shell',
+    summary:
+      'Thin command and event wrapper hosting the frameless always-on-top Dock window, the 9-tab Settings window, Windows tray integration, and global activation shortcuts.',
   },
   {
-    layer: 'app/src',
+    path: 'app/src',
     role: 'TypeScript + CSS UI',
-    detail:
-      'Renders dock transforms, reflections, inline module gauges, and the live-apply 9-tab Settings experience inside Windows WebView2.',
+    summary:
+      'Framework-free Vite frontend inside Windows Edge WebView2 rendering six dock transform effects, optional reflections, inline telemetry gauges, and instant-apply preferences.',
   },
+];
+
+const IMPLEMENTED_ITEMS = [
+  'Cargo workspace v0.1.0 with isolated core, platform, and Tauri 2 shell crates',
+  'Frameless edge dock across Bottom, Left, Right, and Top monitor edges',
+  'Typed dock entries for applications, shell folders, URLs, and separators',
+  'Running-window task matching, dot indicators, and combine-with-pins grouping',
+  'Six CSS icon transforms (Magnify, Bounce, Squish, Fade, Spin, and Glow)',
+  'Lazy Clock (analog/digital), CPU, RAM, and per-adapter Net inline gauges',
+  '9-tab instant-apply Settings shell with Ctrl+K filter and Config v2 persistence',
+  'Windows system tray menu and global activation hotkey',
+];
+
+const UPCOMING_ITEMS = [
+  'Official pre-built Windows 11 installer packages (x86-64 and ARM64) — not yet published',
+  'Window Dodge auto-hide, fullscreen app detection, and edge bump/swipe activation',
+  'Native Windows DWM live task thumbnails and minimize-to-dock animations',
+  'Floating dock mode, Explorer drag-and-drop pinning, and middle-click slot overrides',
+  'Recycler status, POP3/IMAP Email checker, Weather modules, and external theme packs',
+];
+
+const PROFILE_SPECS = [
+  ['Target OS', 'Windows 11'],
+  ['Architectures', 'x86-64 & ARM64'],
+  ['Release State', 'Early Dev · No public installer'],
+  ['License', 'MIT Open Source'],
 ];
 
 export default function AboutPage({ onNavigate }) {
@@ -71,7 +95,7 @@ export default function AboutPage({ onNavigate }) {
 
   return (
     <div className="subpage-stack">
-      {/* A. About Hero */}
+      {/* A. Introduction & Runtime Topology */}
       <section className="ff-hero-section sub-hero-section" aria-labelledby="about-heading">
         <div className="container">
           <div className="ff-hero-frame sub-hero-frame">
@@ -86,9 +110,24 @@ export default function AboutPage({ onNavigate }) {
                 </h1>
                 <p className="sub-hero-lead">
                   Deryxen is an open-source Windows 11 desktop customization workspace built in Rust
-                  and Tauri 2—uniting an application dock, lazy inline widgets, system insights,
-                  and live visual configuration under one coherent architecture.
+                  and Tauri 2. Instead of assembling disconnected launchers, system monitors, and
+                  taskbar tweaks, it brings them into one local-first workspace.
                 </p>
+
+                <dl className="sub-hero-meta" aria-label="Project summary">
+                  <div>
+                    <dt>Workspace</dt>
+                    <dd>Cargo v0.1.0</dd>
+                  </div>
+                  <div>
+                    <dt>Platform</dt>
+                    <dd>Windows 11 · x86-64 &amp; ARM64</dd>
+                  </div>
+                  <div>
+                    <dt>License</dt>
+                    <dd>MIT</dd>
+                  </div>
+                </dl>
 
                 <div className="sub-hero-actions">
                   <a
@@ -120,55 +159,87 @@ export default function AboutPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* B. What is Deryxen? & C. Product Philosophy */}
-      <section className="ff-framed-band" aria-labelledby="about-purpose-heading">
+      {/* B. Product Vision & Principles (Open Editorial Band) */}
+      <section className="about-open-band" aria-labelledby="about-vision-heading">
         <div className="container">
-          <div className="ff-frame-shell">
-            <span className="ff-corner-tick is-tl" aria-hidden="true" />
-            <span className="ff-corner-tick is-tr" aria-hidden="true" />
+          <div className="about-vision-grid">
+            <SectionReveal className="about-vision-lead">
+              <span className="ff-eyebrow">Product Vision</span>
+              <h2 id="about-vision-heading" className="ff-section-title">
+                Built to adapt around daily work—without competing for attention.
+              </h2>
+              <p className="about-vision-summary">
+                A desktop should feel deliberate rather than crowded. Deryxen aims to replace
+                scattered desktop utilities with one quiet edge dock whose appearance, geometry,
+                and system gauges respond live through Edge WebView2 while keeping heavy Windows
+                integration cleanly isolated in Rust.
+              </p>
+            </SectionReveal>
 
-            <div className="ff-section-pad">
-              <SectionReveal className="about-purpose-grid">
-                <div>
-                  <span className="ff-eyebrow">Purpose &amp; Audience</span>
-                  <h2 id="about-purpose-heading" className="ff-section-title">
-                    What is Deryxen?
-                  </h2>
-                </div>
-                <div className="about-prose">
-                  <p>
-                    Deryxen is a desktop customization workspace built specifically for Windows 11.
-                    Rather than forcing users to assemble mismatched utilities for application
-                    launching, system monitors, and appearance personalization, Deryxen models them
-                    inside one schema-backed Rust workspace.
-                  </p>
-                  <p>
-                    Designed for users who want direct control over monitor placement, visual
-                    tokens, and resource footprint, the dock isolates Win32 system integration inside
-                    Rust while rendering its chrome cleanly through Windows Edge WebView2.
-                  </p>
-                </div>
-              </SectionReveal>
-
-              <div className="about-principles-grid" aria-label="Product engineering principles">
-                {PHILOSOPHY_PRINCIPLES.map((item) => (
-                  <article key={item.num} className="about-principle-cell">
-                    <span className="about-cell-num">{item.num}</span>
+            <div className="about-vision-ledger" aria-label="Design principles">
+              {VISION_PRINCIPLES.map((item) => (
+                <article key={item.num} className="about-vision-row">
+                  <span className="about-vision-num">{item.num}</span>
+                  <div>
                     <h3>{item.title}</h3>
                     <p>{item.body}</p>
-                  </article>
-                ))}
-              </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* D. Product Scope */}
+      {/* C. Product Scope (Core Surfaces vs Supporting Controls) */}
       <AboutScopeSection />
 
-      {/* E. Technology & Architecture + F. Development Status */}
-      <section className="ff-framed-band" aria-labelledby="about-arch-heading">
+      {/* D. Architecture & Technology (Open Structured Band) */}
+      <section className="about-open-band" aria-labelledby="about-arch-heading">
+        <div className="container">
+          <SectionReveal className="ff-split-header">
+            <div>
+              <span className="ff-eyebrow">Architecture &amp; Technology</span>
+              <h2 id="about-arch-heading" className="ff-section-title">
+                Pure Rust core, isolated Win32 layer, and Tauri 2 shell.
+              </h2>
+            </div>
+            <p className="ff-section-lead">
+              Deryxen separates platform-agnostic configuration logic from Windows 11 APIs so the
+              frontend stays purely presentational and core state validates cleanly across every
+              edit.
+            </p>
+          </SectionReveal>
+
+          <div className="about-dep-strip" aria-label="Cargo workspace dependency rule">
+            <span className="about-dep-badge">Dependency Flow</span>
+            <div className="about-dep-chain">
+              <code>app/src (WebView2 UI)</code>
+              <span className="about-dep-arrow" aria-hidden="true">⇄ IPC</span>
+              <code>app/src-tauri (Shell)</code>
+              <span className="about-dep-arrow" aria-hidden="true">→</span>
+              <code>deryxen-core</code>
+              <span className="about-dep-arrow" aria-hidden="true">+</span>
+              <code>deryxen-platform (Win32)</code>
+            </div>
+          </div>
+
+          <div className="about-layer-table" role="region" aria-label="Workspace crate breakdown">
+            {WORKSPACE_LAYERS.map((entry) => (
+              <div key={entry.path} className="about-layer-row">
+                <div className="about-layer-id">
+                  <code>{entry.path}</code>
+                </div>
+                <div className="about-layer-role">{entry.role}</div>
+                <p className="about-layer-summary">{entry.summary}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* E. Development Status (Framed Honest Milestone Band) */}
+      <section className="ff-framed-band" aria-labelledby="about-status-heading">
         <div className="container">
           <div className="ff-frame-shell ff-status-shell">
             <span className="ff-corner-tick is-tl" aria-hidden="true" />
@@ -177,112 +248,112 @@ export default function AboutPage({ onNavigate }) {
             <div className="ff-section-pad">
               <SectionReveal className="ff-split-header">
                 <div>
-                  <span className="ff-eyebrow">Engineering Stack</span>
-                  <h2 id="about-arch-heading" className="ff-section-title">
-                    Architecture &amp; development status
+                  <span className="ff-eyebrow">Development Status</span>
+                  <h2 id="about-status-heading" className="ff-section-title">
+                    Early development milestone (Cargo v0.1.0).
                   </h2>
                 </div>
                 <p className="ff-section-lead">
-                  Strict separation keeps core config logic platform-agnostic while isolating
-                  Windows 11 Win32 calls inside <code>deryxen-platform</code>.
+                  Deryxen is in active early development without a public installer yet. Dock core
+                  behavior, transform effects, lazy gauges, and Settings persistence are working in
+                  the repository while packaged releases and advanced OS integrations remain underway.
                 </p>
               </SectionReveal>
 
-              <div className="about-arch-grid">
-                {ARCHITECTURE_LAYERS.map((entry) => (
-                  <article key={entry.layer} className="about-arch-card">
-                    <div className="about-arch-top">
-                      <code>{entry.layer}</code>
-                      <span>{entry.role}</span>
-                    </div>
-                    <p>{entry.detail}</p>
-                  </article>
+              <div className="about-stage-split">
+                <div className="about-stage-col">
+                  <div className="about-stage-col-head">
+                    <CheckCircle2 size={15} className="is-ready-icon" aria-hidden="true" />
+                    <h3>Implemented in Repository</h3>
+                    <span className="ff-status-tag is-ready">Working</span>
+                  </div>
+                  <ul className="about-stage-list">
+                    {IMPLEMENTED_ITEMS.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="about-stage-col">
+                  <div className="about-stage-col-head">
+                    <Clock3 size={15} className="is-partial-icon" aria-hidden="true" />
+                    <h3>In Progress &amp; Planned</h3>
+                    <span className="ff-status-tag is-partial">Upcoming</span>
+                  </div>
+                  <ul className="about-stage-list">
+                    {UPCOMING_ITEMS.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <dl className="about-profile-bar" aria-label="Target runtime profile">
+                {PROFILE_SPECS.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
                 ))}
-              </div>
-
-              <div className="about-status-box">
-                <div className="about-status-main">
-                  <div className="about-status-title-row">
-                    <ShieldCheck size={17} aria-hidden="true" />
-                    <h3>Early development milestone (Cargo v0.1.0)</h3>
-                  </div>
-                  <p>
-                    Implemented functionality includes launcher dock chrome, typed items,
-                    running-app grouping indicators, 6 transform effects, lazy Clock/CPU/RAM/Net
-                    meters, the 9-tab Settings shell with search, and Config v2 persistence.
-                    Upcoming work focuses on Windows 11 packaged pre-built installers (x86-64 and
-                    ARM64), DWM task thumbnails, Window Dodge auto-hide, and additional widgets.
-                  </p>
-                </div>
-                <div className="about-status-specs">
-                  <div>
-                    <Cpu size={14} aria-hidden="true" />
-                    <span>Windows 11 · x86-64 &amp; ARM64 target</span>
-                  </div>
-                  <div>
-                    <Layers size={14} aria-hidden="true" />
-                    <span>Rust 1.85+ · Tauri 2 · WebView2</span>
-                  </div>
-                  <div>
-                    <Sliders size={14} aria-hidden="true" />
-                    <span>MIT License · No public installer yet</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* G. Useful Destinations */}
-              <div className="about-destinations" aria-label="Useful Deryxen destinations">
-                <a
-                  href="/docs"
-                  className="about-dest-link"
-                  onClick={(e) => handleInternal(e, '/docs')}
-                >
-                  <div>
-                    <strong>Documentation Hub</strong>
-                    <span>Read setup guides, config v2 reference, and troubleshooting</span>
-                  </div>
-                  <BookOpen size={16} aria-hidden="true" />
-                </a>
-
-                <a
-                  href={SITE_URL}
-                  className="about-dest-link"
-                  onClick={(e) => handleInternal(e, '/')}
-                >
-                  <div>
-                    <strong>Landing Page &amp; Interactive Studio</strong>
-                    <span>Test live dock edges, accent tokens, and transform effects</span>
-                  </div>
-                  <ArrowLeft size={16} aria-hidden="true" />
-                </a>
-
-                <a
-                  href={DOC_LINKS.repository}
-                  className="about-dest-link"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <div>
-                    <strong>GitHub Repository</strong>
-                    <span>Inspect Rust crates, source code, and MIT License</span>
-                  </div>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-
-                <a
-                  href={DOC_LINKS.releases}
-                  className="about-dest-link"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <div>
-                    <strong>GitHub Releases</strong>
-                    <span>Pre-built Windows 11 release packages (no public release yet)</span>
-                  </div>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </div>
+              </dl>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* F. Closing Section */}
+      <section className="about-closing-band" aria-labelledby="about-closing-heading">
+        <div className="container">
+          <div className="about-closing-grid">
+            <div className="about-closing-copy">
+              <span className="ff-eyebrow">Where Next</span>
+              <h2 id="about-closing-heading" className="about-closing-title">
+                Transparent foundations before packaged releases ship.
+              </h2>
+              <p>
+                Explore the interactive dock preview on the main landing page, browse schema and
+                usage guides in Documentation, or inspect the Cargo workspace directly on GitHub.
+              </p>
+            </div>
+
+            <nav className="about-closing-links" aria-label="Related Deryxen destinations">
+              <a
+                href="/"
+                className="about-closing-link"
+                onClick={(e) => handleInternal(e, '/')}
+              >
+                <div>
+                  <strong>Interactive Overview &amp; Studio</strong>
+                  <span>Try edge placement, effects, and live tokens</span>
+                </div>
+                <ArrowLeft size={16} aria-hidden="true" />
+              </a>
+
+              <a
+                href="/docs"
+                className="about-closing-link"
+                onClick={(e) => handleInternal(e, '/docs')}
+              >
+                <div>
+                  <strong>Documentation Hub</strong>
+                  <span>Setup notes, Config v2 schema, and troubleshooting</span>
+                </div>
+                <BookOpen size={16} aria-hidden="true" />
+              </a>
+
+              <a
+                href={DOC_LINKS.repository}
+                className="about-closing-link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <div>
+                  <strong>GitHub Repository &amp; Releases</strong>
+                  <span>Source crates, CHANGELOG context, and MIT License</span>
+                </div>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </nav>
           </div>
         </div>
       </section>
