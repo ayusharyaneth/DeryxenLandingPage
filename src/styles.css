@@ -923,13 +923,13 @@ svg {
 }
 
 .ff-exp-stage-pane .real-dock-pill,
-.ff-studio-preview-col .real-dock-pill {
+.ff-studio-stage-pane .real-dock-pill {
   gap: 5px;
   padding: 7px 9px;
 }
 
 .ff-exp-stage-pane .dock-tile,
-.ff-studio-preview-col .dock-tile {
+.ff-studio-stage-pane .dock-tile {
   width: 36px;
   height: 36px;
   border-radius: 10px;
@@ -937,8 +937,8 @@ svg {
 
 .ff-exp-stage-pane .dock-module-badge,
 .ff-exp-stage-pane .dock-module-meter,
-.ff-studio-preview-col .dock-module-badge,
-.ff-studio-preview-col .dock-module-meter {
+.ff-studio-stage-pane .dock-module-badge,
+.ff-studio-stage-pane .dock-module-meter {
   padding: 5px 6px;
   font-size: 0.63rem;
 }
@@ -1800,28 +1800,149 @@ svg {
   padding-bottom: 2px;
 }
 
+.ff-status-tag.is-version-pill {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text-2);
+}
+
 /* ==========================================================================
-   Customization Studio (#customize)
+   Redesigned Customization Workbench (#customize)
    ========================================================================== */
 
-.ff-studio-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(1.25rem, 3vw, 2.25rem);
-  align-items: start;
+.ff-studio-pad {
+  padding-bottom: clamp(2.1rem, 4.2vw, 3.35rem);
 }
 
-.ff-studio-controls {
+.ff-studio-workbench {
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.ff-studio-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+  align-items: stretch;
+}
+
+.ff-studio-stage-pane {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  min-width: 0;
 }
 
-.ff-control-block {
-  padding: 15px 16px;
-  border-radius: 15px;
-  border: 1px solid var(--border);
+.ff-studio-stage-pane .dock-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ff-studio-stage-pane .desktop-canvas {
+  flex: 1;
+  min-height: 340px;
+}
+
+.ff-studio-token-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.ff-token-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.ff-token-pair span {
+  color: var(--text-3);
+}
+
+.ff-token-pair code {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ff-studio-inspector {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
   background: var(--surface);
+  min-width: 0;
+}
+
+.ff-inspector-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.ff-inspector-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.ff-inspector-default {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+}
+
+.ff-inspector-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.ff-inspector-reset:hover,
+.ff-inspector-reset:focus-visible {
+  color: var(--text);
+  border-color: var(--accent-border);
+}
+
+.ff-studio-rows {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ff-studio-row {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ff-studio-row:last-child {
+  border-bottom: 0;
 }
 
 .ff-control-head {
@@ -1829,18 +1950,18 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
 .ff-control-label {
-  font-size: 0.82rem;
-  font-weight: 560;
+  font-size: 0.81rem;
+  font-weight: 580;
   color: var(--text);
 }
 
 .ff-control-val {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   color: var(--accent);
 }
 
@@ -1853,15 +1974,35 @@ svg {
 .ff-seg-btn,
 .ff-effect-btn {
   min-height: 36px;
-  padding: 6px 10px;
+  padding: 6px 8px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
   color: var(--text-2);
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 500;
   cursor: pointer;
   transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.ff-seg-btn:hover,
+.ff-effect-btn:hover,
+.ff-swatch-btn:hover,
+.ff-check-pill:hover,
+.ff-tab-pill:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.ff-seg-btn:focus-visible,
+.ff-effect-btn:focus-visible,
+.ff-swatch-btn:focus-visible,
+.ff-check-pill:focus-visible,
+.ff-tab-pill:focus-visible,
+.ff-range-input:focus-visible,
+.ff-inspector-reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .ff-seg-btn.is-active,
@@ -1878,15 +2019,16 @@ svg {
 }
 
 .ff-control-hint {
-  margin-top: 9px;
-  font-size: 0.76rem;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  line-height: 1.45;
   color: var(--text-3);
 }
 
 .ff-accent-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
+  gap: 6px;
 }
 
 .ff-swatch-btn {
@@ -1898,10 +2040,11 @@ svg {
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
-  font-size: 0.77rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--text-2);
   cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 .ff-swatch-btn.is-active {
@@ -1911,8 +2054,8 @@ svg {
 }
 
 .ff-swatch-dot {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   flex: none;
 }
@@ -1926,7 +2069,7 @@ svg {
 .ff-toggle-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 7px;
   margin-top: 10px;
 }
 
@@ -1936,14 +2079,16 @@ svg {
   justify-content: center;
   gap: 6px;
   min-height: 36px;
-  padding: 6px 10px;
+  padding: 6px 9px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
   color: var(--text-2);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 .ff-check-pill.is-on {
@@ -1952,16 +2097,9 @@ svg {
   color: var(--text);
 }
 
-.ff-studio-preview-col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.ff-settings-explorer {
-  padding: 16px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
+.ff-studio-tabs-band {
+  padding: 16px clamp(16px, 2.5vw, 22px) 18px;
+  border-top: 1px solid var(--border-strong);
   background: var(--surface);
 }
 
@@ -1970,7 +2108,7 @@ svg {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 10px 16px;
 }
 
 .ff-explorer-eyebrow {
@@ -1997,7 +2135,11 @@ svg {
   border: 1px solid var(--border);
   background: var(--surface-alt);
   color: var(--text-3);
-  min-width: 220px;
+  min-width: 225px;
+}
+
+.ff-search-box:focus-within {
+  border-color: var(--accent-border);
 }
 
 .ff-search-box input {
@@ -2013,11 +2155,14 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 13px;
+  margin-top: 14px;
 }
 
 .ff-tab-pill {
-  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
   padding: 4px 11px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -2026,12 +2171,23 @@ svg {
   font-size: 0.77rem;
   font-weight: 500;
   cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.ff-tab-idx {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-3);
 }
 
 .ff-tab-pill.is-active {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--text);
+}
+
+.ff-tab-pill.is-active .ff-tab-idx {
+  color: var(--accent);
 }
 
 .ff-no-results {
@@ -2041,7 +2197,7 @@ svg {
 
 .ff-tab-detail {
   margin-top: 12px;
-  padding: 13px 14px;
+  padding: 13px 15px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
@@ -2054,9 +2210,23 @@ svg {
   gap: 10px;
 }
 
+.ff-tab-detail-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .ff-tab-detail-head strong {
   font-size: 0.92rem;
-  font-weight: 560;
+  font-weight: 580;
+  color: var(--text);
+}
+
+.ff-tab-preview-note {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent);
 }
 
 .ff-tab-detail p {
@@ -2384,19 +2554,34 @@ svg {
 @media (max-width: 1024px) {
   .ff-exp-workbench,
   .ff-cap-head-band,
-  .ff-studio-layout,
+  .ff-studio-main,
   .ff-split-header {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.35rem;
   }
 
-  .ff-exp-workbench {
+  .ff-exp-workbench,
+  .ff-studio-main {
     gap: 0;
   }
 
-  .ff-exp-spec-pane {
+  .ff-exp-spec-pane,
+  .ff-studio-inspector {
     border-left: 0;
     border-top: 1px solid var(--border);
+  }
+
+  .ff-studio-rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ff-studio-row:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+
+  .ff-studio-row:nth-last-child(-n + 2) {
+    border-bottom: 0;
   }
 
   .ff-cap-ledger-row {
@@ -2587,6 +2772,26 @@ svg {
 }
 
 @media (max-width: 767px) {
+  .ff-studio-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ff-studio-row:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .ff-studio-row:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ff-studio-row:last-child {
+    border-bottom: 0;
+  }
+
+  .ff-studio-stage-pane .desktop-canvas {
+    min-height: 250px;
+  }
+
   .ff-cap-core-split {
     grid-template-columns: minmax(0, 1fr);
   }
