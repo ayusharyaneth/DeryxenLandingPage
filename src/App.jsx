@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
+import BackToTop from './components/BackToTop';
 import CustomizationSection from './components/CustomizationSection';
 import ExperienceSection from './components/ExperienceSection';
 import Footer from './components/Footer';
@@ -90,6 +91,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <BackToTop />
     </div>
   );
 }

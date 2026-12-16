@@ -1930,6 +1930,61 @@ svg {
   }
 }
 
+/* ==========================================================================
+   Sticky Go to Top Button
+   ========================================================================== */
+
+.go-top-btn {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--nav-glass);
+  color: var(--text-2);
+  box-shadow: var(--shadow-nav);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-auth);
+}
+
+.go-top-btn:hover {
+  color: var(--text);
+  border-color: var(--accent-border);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.go-top-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.go-top-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+  .go-top-btn {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
