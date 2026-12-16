@@ -1,11 +1,11 @@
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
   Clock3,
 } from 'lucide-react';
-import AboutArchitectureStage from '../components/AboutArchitectureStage';
 import AboutScopeSection from '../components/AboutScopeSection';
 import GitHubMark from '../components/GitHubMark';
 import { SectionReveal } from '../components/MotionPrimitives';
@@ -95,64 +95,43 @@ export default function AboutPage({ onNavigate }) {
 
   return (
     <div className="subpage-stack">
-      {/* A. Introduction & Runtime Topology */}
-      <section className="ff-hero-section sub-hero-section" aria-labelledby="about-heading">
+      {/* A. Minimal Editorial Hero */}
+      <section className="about-hero-band" aria-labelledby="about-heading">
         <div className="container">
-          <div className="ff-hero-frame sub-hero-frame">
-            <div className="ff-sky-backdrop" aria-hidden="true" />
-            <div className="ff-sky-grid" aria-hidden="true" />
+          <div className="about-hero-rule">
+            <span className="ff-eyebrow">About Deryxen</span>
 
-            <div className="sub-hero-inner">
-              <div className="sub-hero-copy">
-                <span className="ff-eyebrow sub-eyebrow">About Deryxen</span>
-                <h1 id="about-heading" className="sub-hero-title">
-                  Shape your desktop. <span className="ff-title-accent">Your way.</span>
-                </h1>
-                <p className="sub-hero-lead">
-                  Deryxen is an open-source Windows 11 desktop customization workspace built in Rust
-                  and Tauri 2. Instead of assembling disconnected launchers, system monitors, and
-                  taskbar tweaks, it brings them into one local-first workspace.
+            <div className="about-hero-split">
+              <h1 id="about-heading" className="about-hero-title">
+                A modular desktop workspace for Windows 11.
+              </h1>
+
+              <div className="about-hero-aside">
+                <p className="about-hero-lead">
+                  Built in Rust and Tauri 2, Deryxen brings application launching, open-window
+                  tracking, inline system meters, and live configuration into one coherent
+                  environment—shaped around your workflow without clutter.
                 </p>
 
-                <dl className="sub-hero-meta" aria-label="Project summary">
-                  <div>
-                    <dt>Workspace</dt>
-                    <dd>Cargo v0.1.0</dd>
-                  </div>
-                  <div>
-                    <dt>Platform</dt>
-                    <dd>Windows 11 · x86-64 &amp; ARM64</dd>
-                  </div>
-                  <div>
-                    <dt>License</dt>
-                    <dd>MIT</dd>
-                  </div>
-                </dl>
-
-                <div className="sub-hero-actions">
+                <div className="about-hero-links">
                   <a
                     href="/docs"
-                    className="cta-pill cta-lg"
+                    className="about-hero-link"
                     onClick={(e) => handleInternal(e, '/docs')}
                   >
-                    <BookOpen size={15} aria-hidden="true" />
-                    <span>Read Documentation</span>
+                    <span>Documentation</span>
+                    <ArrowRight size={14} aria-hidden="true" />
                   </a>
                   <a
                     href={DOC_LINKS.repository}
-                    className="ff-secondary-btn"
+                    className="about-hero-link"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
-                    <GitHubMark size={15} />
                     <span>GitHub Repository</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </div>
-              </div>
-
-              <div className="about-hero-stage">
-                <AboutArchitectureStage />
               </div>
             </div>
           </div>
