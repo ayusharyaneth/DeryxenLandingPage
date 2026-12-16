@@ -3128,11 +3128,13 @@ svg {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1220px) {
   .ff-footer {
     padding-bottom: calc(64px + env(safe-area-inset-bottom));
   }
+}
 
+@media (max-width: 768px) {
   .go-top-btn {
     right: max(16px, env(safe-area-inset-right));
     bottom: calc(18px + env(safe-area-inset-bottom));
