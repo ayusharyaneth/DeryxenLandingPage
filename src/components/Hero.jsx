@@ -85,26 +85,6 @@ export default function Hero() {
                 <ArrowDown size={14} aria-hidden="true" />
               </a>
             </motion.div>
-
-            <motion.dl
-              className="ff-hero-facts"
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.18, ease: AUTH_EASE }}
-            >
-              <div className="ff-hero-fact">
-                <dt>Architecture</dt>
-                <dd>Windows 11 · x86-64 &amp; ARM64</dd>
-              </div>
-              <div className="ff-hero-fact">
-                <dt>Foundation</dt>
-                <dd>Rust + Tauri 2 · MIT License</dd>
-              </div>
-              <div className="ff-hero-fact">
-                <dt>Distribution</dt>
-                <dd>Official pre-built releases upcoming</dd>
-              </div>
-            </motion.dl>
           </div>
         </div>
       </div>
