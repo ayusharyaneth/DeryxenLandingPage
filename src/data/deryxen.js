@@ -23,6 +23,7 @@ export const REPO_URL = 'https://github.com/ayusharyaneth/Deryxen';
 
 export const DOC_LINKS = {
   repository: REPO_URL,
+  releases: `${REPO_URL}/releases`,
   readme: `${REPO_URL}/blob/main/README.md`,
   architecture: `${REPO_URL}/blob/main/docs/architecture.md`,
   parity: `${REPO_URL}/blob/main/docs/parity-matrix.md`,

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import BackToTop from './components/BackToTop';
 import CustomizationSection from './components/CustomizationSection';
+import DownloadSection from './components/DownloadSection';
 import ExperienceSection from './components/ExperienceSection';
 import Footer from './components/Footer';
 import FoundationSection from './components/FoundationSection';
@@ -88,6 +89,7 @@ export default function App() {
         <CustomizationSection />
         <FoundationSection />
         <ReleaseCta />
+        <DownloadSection />
       </main>
 
       <Footer />

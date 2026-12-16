@@ -1,13 +1,10 @@
-import { ArrowUpRight, BookOpen } from 'lucide-react';
-import { DOC_LINKS, PARITY_LEDGER } from '../data/deryxen';
-import GitHubMark from './GitHubMark';
+import { PARITY_LEDGER } from '../data/deryxen';
 import { SectionReveal } from './MotionPrimitives';
 
 export default function ReleaseCta() {
   return (
-    <section id="status" className="ff-status-cta-section">
+    <section id="status" className="ff-framed-band">
       <div className="container">
-        {/* Highlighted Parity Ledger (freefall.run comparison highlight inspired) */}
         <div className="ff-frame-shell ff-status-shell">
           <span className="ff-corner-tick is-tl" aria-hidden="true" />
           <span className="ff-corner-tick is-tr" aria-hidden="true" />
@@ -45,50 +42,6 @@ export default function ReleaseCta() {
             </div>
           </div>
         </div>
-
-        {/* Atmospheric Closing CTA Canvas (freefall.run closing sky band inspired) */}
-        <SectionReveal className="ff-closing-cta-frame">
-          <div className="ff-sky-backdrop is-closing" aria-hidden="true" />
-          <div className="ff-sky-grid" aria-hidden="true" />
-
-          <div className="ff-closing-cta-inner">
-            <span className="ff-status-pill is-static">
-              <span className="ff-status-pulse" aria-hidden="true" />
-              <span>Open Source · MIT License · Windows 10/11 x64</span>
-            </span>
-
-            <h2 className="ff-closing-title">
-              Shape your desktop. <span className="ff-nowrap">Your way.</span>
-            </h2>
-            <p className="ff-closing-copy">
-              Inspect the Rust workspace, read the feature parity matrix, or build the Windows dock
-              directly from source.
-            </p>
-
-            <div className="ff-closing-actions">
-              <a
-                className="cta-pill cta-lg"
-                href={DOC_LINKS.repository}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <GitHubMark size={16} />
-                <span>Explore Repository</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-
-              <a
-                className="ff-secondary-btn"
-                href={DOC_LINKS.readme}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <BookOpen size={15} aria-hidden="true" />
-                <span>Read README.md</span>
-              </a>
-            </div>
-          </div>
-        </SectionReveal>
       </div>
     </section>
   );
