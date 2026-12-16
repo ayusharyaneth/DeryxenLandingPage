@@ -2,21 +2,21 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import AreasSection from './components/AreasSection';
 import ClosingSection from './components/ClosingSection';
+import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import IdeaSection from './components/IdeaSection';
 import InterfaceSection from './components/InterfaceSection';
-import SectionRail from './components/SectionRail';
 import StatusSection from './components/StatusSection';
 
 const THEME_KEY = 'deryxen-theme';
 
 function readStoredTheme() {
   try {
-    return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
@@ -30,7 +30,7 @@ export default function App() {
     root.style.colorScheme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#09090b' : '#fafafa');
+      ?.setAttribute('content', theme === 'dark' ? '#0c0d10' : '#f5f4f0');
   }, [theme]);
 
   useEffect(() => {
@@ -82,7 +82,6 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
 
       <Header theme={theme} onToggleTheme={toggleTheme} />
-      <SectionRail />
 
       <main id="main">
         <Hero />
@@ -90,6 +89,7 @@ export default function App() {
         <InterfaceSection />
         <AreasSection />
         <StatusSection />
+        <FaqSection />
         <ClosingSection />
       </main>
 
