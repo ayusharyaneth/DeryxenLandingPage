@@ -8,9 +8,10 @@ import {
   Sliders,
 } from 'lucide-react';
 import AboutArchitectureStage from '../components/AboutArchitectureStage';
+import AboutScopeSection from '../components/AboutScopeSection';
 import GitHubMark from '../components/GitHubMark';
 import { SectionReveal } from '../components/MotionPrimitives';
-import { DOC_LINKS, PRODUCT_AREAS, SITE_URL } from '../data/deryxen';
+import { DOC_LINKS, SITE_URL } from '../data/deryxen';
 
 const PHILOSOPHY_PRINCIPLES = [
   {
@@ -62,15 +63,7 @@ const ARCHITECTURE_LAYERS = [
   },
 ];
 
-function areaStatusClass(status) {
-  if (status === 'Available') return 'is-ready';
-  if (status === 'In Development' || status === 'Early Dev') return 'is-partial';
-  return 'is-planned-pill';
-}
-
 export default function AboutPage({ onNavigate }) {
-  const coreFiveAreas = PRODUCT_AREAS.slice(0, 5);
-
   const handleInternal = (e, to) => {
     e.preventDefault();
     onNavigate(to);
@@ -171,62 +164,8 @@ export default function AboutPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* D. Core Product Areas */}
-      <section className="ff-framed-band" aria-labelledby="about-areas-heading">
-        <div className="container">
-          <div className="ff-frame-shell">
-            <span className="ff-corner-tick is-tl" aria-hidden="true" />
-            <span className="ff-corner-tick is-tr" aria-hidden="true" />
-
-            <div className="ff-section-pad">
-              <SectionReveal className="ff-split-header">
-                <div>
-                  <span className="ff-eyebrow">Product Scope</span>
-                  <h2 id="about-areas-heading" className="ff-section-title">
-                    Five core functional areas
-                  </h2>
-                </div>
-                <p className="ff-section-lead">
-                  Each domain reflects its real verification status inside the Deryxen Cargo
-                  workspace—clearly separating active implementation from ongoing work.
-                </p>
-              </SectionReveal>
-
-              <div className="about-areas-list">
-                {coreFiveAreas.map((area) => {
-                  const Icon = area.icon;
-                  return (
-                    <article key={area.id} className="about-area-row">
-                      <div className="about-area-head">
-                        <span className="ff-cap-icon" aria-hidden="true">
-                          <Icon size={16} strokeWidth={1.75} />
-                        </span>
-                        <div>
-                          <h3>{area.title}</h3>
-                          <span className={`ff-status-tag ${areaStatusClass(area.status)}`}>
-                            {area.status}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="about-area-summary">{area.summary}</p>
-                      <ul className="about-area-items">
-                        {area.items.map((sub) => (
-                          <li key={sub.label}>
-                            <span>{sub.label}</span>
-                            <span className={`ff-status-tag ${areaStatusClass(sub.state)}`}>
-                              {sub.state}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* D. Product Scope */}
+      <AboutScopeSection />
 
       {/* E. Technology & Architecture + F. Development Status */}
       <section className="ff-framed-band" aria-labelledby="about-arch-heading">
