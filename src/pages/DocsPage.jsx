@@ -824,7 +824,15 @@ export default function DocsPage({ slug, onNavigate }) {
                   </div>
 
                   {/* Previous / Next Pagination */}
-                  <nav className="doc-pager" aria-label="Article pagination">
+                  <nav
+                    className={`doc-pager ${
+                      article?.id === 'introduction' ||
+                      article?.id === 'development-status-and-faq'
+                        ? 'is-single'
+                        : ''
+                    }`}
+                    aria-label="Article pagination"
+                  >
                     {prevArticle ? (
                       <a
                         href={`/docs/${prevArticle.id}`}
@@ -840,9 +848,7 @@ export default function DocsPage({ slug, onNavigate }) {
                         </span>
                         <strong>{prevArticle.shortTitle}</strong>
                       </a>
-                    ) : (
-                      <span />
-                    )}
+                    ) : null}
 
                     {nextArticle ? (
                       <a
@@ -859,9 +865,7 @@ export default function DocsPage({ slug, onNavigate }) {
                         </span>
                         <strong>{nextArticle.shortTitle}</strong>
                       </a>
-                    ) : (
-                      <span />
-                    )}
+                    ) : null}
                   </nav>
                 </div>
               )}

@@ -4724,6 +4724,10 @@ svg {
   border-top: 1px solid var(--border);
 }
 
+.doc-pager.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .doc-pager-link {
   display: flex;
   flex-direction: column;
