@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, WrapText } from 'lucide-react';
+import { copyPlainText } from '../utils/clipboard';
 
 function renderHighlightedLine(line, language) {
   if (language === 'json') {
@@ -49,31 +50,7 @@ export default function CodeBlock({ code, language = 'text', label }) {
   }, []);
 
   const handleCopy = async () => {
-    let ok = false;
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(code);
-        ok = true;
-      } catch {
-        ok = false;
-      }
-    }
-    if (!ok && typeof document !== 'undefined') {
-      const ta = document.createElement('textarea');
-      ta.value = code;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        ok = document.execCommand('copy');
-      } catch {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-    }
-
+    const ok = await copyPlainText(code);
     if (ok) {
       setCopied(true);
       if (timerRef.current) window.clearTimeout(timerRef.current);

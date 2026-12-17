@@ -1,17 +1,27 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
   BookOpen,
+  Check,
   ChevronDown,
+  Compass,
+  Copy,
+  Dock,
+  Download,
   Home,
   Info,
+  Layers,
   List,
   Menu,
+  PanelsTopLeft,
+  Rocket,
   Search,
+  Terminal,
   X,
 } from 'lucide-react';
 import CodeBlock from '../components/CodeBlock';
@@ -22,14 +32,97 @@ import {
   DOCS_EXTERNAL_LINKS,
   findDocArticle,
 } from '../data/docsData';
+import { copyPlainText } from '../utils/clipboard';
 import { highlightMatches, searchDocs } from '../utils/docsSearch';
 
 const SCROLL_OFFSET = 94;
+
+const CATEGORY_ICONS = {
+  'getting-started': Rocket,
+  'core-features': Layers,
+  'configuration-reference': BookOpen,
+};
+
+const LANDING_ENTRY_CARDS = [
+  {
+    id: 'getting-started',
+    title: 'Getting Started',
+    summary:
+      'Windows 11 x86-64 & ARM64 requirements, initial defaults, and navigating the dual-window shell.',
+    icon: Compass,
+  },
+  {
+    id: 'installation-and-updates',
+    title: 'Installation & Updates',
+    summary:
+      'Pre-built GitHub Releases distribution policy, upcoming setup steps, and clean removal.',
+    icon: Download,
+  },
+  {
+    id: 'application-dock',
+    title: 'Application Dock',
+    summary:
+      'Pinned apps, folders, edge anchoring, Windows AppBar spacing, and open-window tracking.',
+    icon: Dock,
+  },
+  {
+    id: 'desktop-widgets',
+    title: 'Desktop Widgets',
+    summary:
+      'Lazy-activated Clock modules (analog & digital) and planned Recycler, Email, and Weather surfaces.',
+    icon: PanelsTopLeft,
+  },
+  {
+    id: 'system-insights',
+    title: 'System Insights',
+    summary:
+      'Real-time CPU, memory, and per-adapter network meters supplied by deryxen-platform.',
+    icon: Activity,
+  },
+  {
+    id: 'technical-reference',
+    title: 'Technical Reference',
+    summary:
+      'Cargo crate layout, Config v2 local JSON defaults, validation rules, and Tauri IPC boundaries.',
+    icon: Terminal,
+  },
+];
 
 function statusBadgeClass(status) {
   if (status === 'Available') return 'is-ready';
   if (status === 'In Development' || status === 'Early Dev') return 'is-partial';
   return 'is-planned-pill';
+}
+
+function formatArticleMarkdown(article) {
+  if (!article) return '';
+  const lines = [`# ${article.title}`, '', article.description, ''];
+  for (const sec of article.sections) {
+    lines.push(`## ${sec.heading}`, '');
+    if (sec.paragraphs) {
+      lines.push(...sec.paragraphs.map((p) => `${p}\n`));
+    }
+    if (sec.callout) {
+      lines.push(`> **${sec.callout.title}**: ${sec.callout.body}`, '');
+    }
+    if (sec.list) {
+      lines.push(...sec.list.map((item) => `- ${item}`), '');
+    }
+    if (sec.table) {
+      lines.push(`| ${sec.table.headers.join(' | ')} |`);
+      lines.push(`| ${sec.table.headers.map(() => '---').join(' | ')} |`);
+      for (const row of sec.table.rows) {
+        lines.push(`| ${row.join(' | ')} |`);
+      }
+      lines.push('');
+    }
+    if (sec.codeBlock) {
+      lines.push(`\`\`\`${sec.codeBlock.language || ''}`);
+      lines.push(sec.codeBlock.code);
+      lines.push('```', '');
+    }
+  }
+  return lines.join('\n').trim();
 }
 
 function Highlighted({ text, query }) {
@@ -58,12 +151,16 @@ export default function DocsPage({ slug, onNavigate }) {
       ? DOCS_ARTICLES[articleIndex + 1]
       : null;
 
+  const isLandingOverview = article?.id === 'introduction';
+  const showRightToc = Boolean(article && article.sections.length >= 2);
+
   const [expandedCats, setExpandedCats] = useState(() =>
     Object.fromEntries(DOCS_CATEGORIES.map((c) => [c.id, true])),
   );
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [tocMobileOpen, setTocMobileOpen] = useState(false);
   const [activeHeadingId, setActiveHeadingId] = useState(article?.sections[0]?.id || null);
+  const [pageCopied, setPageCopied] = useState(false);
 
   // Search state
   const [searchQuery, setSearchQuery] = useState('');
@@ -73,21 +170,29 @@ export default function DocsPage({ slug, onNavigate }) {
   const searchBoxRef = useRef(null);
   const drawerBtnRef = useRef(null);
   const wasDrawerOpenRef = useRef(false);
+  const pageCopyTimerRef = useRef(null);
 
   const searchResults = useMemo(() => searchDocs(searchQuery, 8), [searchQuery]);
 
-  // Keep active heading, drawer, and expanded category synced cleanly with active route
+  // Synchronize active heading, drawer, and expanded group with active route
   useEffect(() => {
     setActiveHeadingId(article?.sections[0]?.id || null);
     setTocMobileOpen(false);
     setSearchOpen(false);
     setDrawerOpen(false);
+    setPageCopied(false);
     if (article) {
       setExpandedCats((prev) => ({ ...prev, [article.categoryId]: true }));
     }
   }, [article?.id]);
 
-  // Support direct section hash links cleanly below the fixed navbar
+  useEffect(() => {
+    return () => {
+      if (pageCopyTimerRef.current) window.clearTimeout(pageCopyTimerRef.current);
+    };
+  }, []);
+
+  // Scroll cleanly to URL hash targets beneath sticky navbar
   useEffect(() => {
     if (!article || typeof window === 'undefined') return;
     const hash = window.location.hash.replace(/^#/, '');
@@ -131,7 +236,7 @@ export default function DocsPage({ slug, onNavigate }) {
     };
   }, [article]);
 
-  // Keyboard shortcuts ('/' or Ctrl+K) + outside-click search dismissal
+  // Global keyboard shortcuts ('/' or Ctrl+K) + outside click close
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -230,6 +335,18 @@ export default function DocsPage({ slug, onNavigate }) {
     }
   };
 
+  const handleCopyPage = async () => {
+    const ok = await copyPlainText(formatArticleMarkdown(article));
+    if (ok) {
+      setPageCopied(true);
+      if (pageCopyTimerRef.current) window.clearTimeout(pageCopyTimerRef.current);
+      pageCopyTimerRef.current = window.setTimeout(() => {
+        setPageCopied(false);
+        pageCopyTimerRef.current = null;
+      }, 2000);
+    }
+  };
+
   const handleSearchKeyDown = (e) => {
     if (!searchOpen) setSearchOpen(true);
     if (e.key === 'ArrowDown') {
@@ -259,6 +376,7 @@ export default function DocsPage({ slug, onNavigate }) {
         const isExpanded = Boolean(expandedCats[category.id]);
         const groupPanelId = `${idPrefix}-${category.id}`;
         const items = category.articleIds.map((id) => findDocArticle(id)).filter(Boolean);
+        const CatIcon = CATEGORY_ICONS[category.id] || BookOpen;
 
         return (
           <div key={category.id} className="doc-cat-group">
@@ -269,7 +387,10 @@ export default function DocsPage({ slug, onNavigate }) {
               aria-controls={groupPanelId}
               onClick={() => toggleCategory(category.id)}
             >
-              <span>{category.label}</span>
+              <span className="doc-cat-left">
+                <CatIcon size={14} strokeWidth={1.85} className="doc-cat-icon" aria-hidden="true" />
+                <span>{category.label}</span>
+              </span>
               <span className="doc-cat-right">
                 <span className="doc-cat-count">{items.length}</span>
                 <ChevronDown
@@ -354,8 +475,8 @@ export default function DocsPage({ slug, onNavigate }) {
   return (
     <div className="doc-shell-page">
       <div className="container doc-container">
-        <div className="doc-layout">
-          {/* Desktop Persistent Left Sidebar (full column height like Prestige UI) */}
+        <div className={`doc-layout ${showRightToc ? '' : 'is-no-toc'}`}>
+          {/* Desktop Persistent Left Sidebar */}
           <aside className="doc-sidebar-col" aria-label="Documentation sidebar">
             <div className="doc-sidebar-sticky">
               <div className="doc-sidebar-head">
@@ -553,18 +674,35 @@ export default function DocsPage({ slug, onNavigate }) {
               ) : (
                 <div className="doc-article-reader">
                   <header className="doc-article-header">
-                    <div className="doc-article-meta-row">
-                      <span className="doc-article-cat">{article.categoryLabel}</span>
-                      <span className={`ff-status-tag ${statusBadgeClass(article.status)}`}>
-                        {article.status}
-                      </span>
+                    <div className="doc-article-header-top">
+                      <div className="doc-article-meta-row">
+                        <span className="doc-article-cat">{article.categoryLabel}</span>
+                        <span className={`ff-status-tag ${statusBadgeClass(article.status)}`}>
+                          {article.status}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        className={`doc-copy-page-btn ${pageCopied ? 'is-copied' : ''}`}
+                        onClick={handleCopyPage}
+                        aria-live="polite"
+                      >
+                        {pageCopied ? (
+                          <Check size={13} aria-hidden="true" />
+                        ) : (
+                          <Copy size={13} aria-hidden="true" />
+                        )}
+                        <span>{pageCopied ? 'Copied page' : 'Copy page'}</span>
+                      </button>
                     </div>
+
                     <h1 className="doc-article-title">{article.title}</h1>
                     <p className="doc-lead">{article.description}</p>
                   </header>
 
                   {/* Collapsible On-this-page TOC for <= 1199px */}
-                  {article.sections.length > 0 && (
+                  {article.sections.length >= 2 && (
                     <div className="doc-inline-toc">
                       <button
                         type="button"
@@ -595,6 +733,37 @@ export default function DocsPage({ slug, onNavigate }) {
                           ))}
                         </ul>
                       )}
+                    </div>
+                  )}
+
+                  {/* Structured Documentation Landing Entry Grid on Overview / Introduction */}
+                  {isLandingOverview && (
+                    <div className="doc-hub-directory" aria-label="Documentation quick entry points">
+                      <div className="doc-hub-grid">
+                        {LANDING_ENTRY_CARDS.map((card) => {
+                          const CardIcon = card.icon;
+                          return (
+                            <a
+                              key={card.id}
+                              href={`/docs/${card.id}`}
+                              className="doc-hub-card"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                navigateArticle(card.id);
+                              }}
+                            >
+                              <div className="doc-hub-card-icon" aria-hidden="true">
+                                <CardIcon size={16} strokeWidth={1.85} />
+                              </div>
+                              <div className="doc-hub-card-title">
+                                <strong>{card.title}</strong>
+                                <ArrowRight size={14} aria-hidden="true" />
+                              </div>
+                              <p>{card.summary}</p>
+                            </a>
+                          );
+                        })}
+                      </div>
                     </div>
                   )}
 
@@ -727,7 +896,7 @@ export default function DocsPage({ slug, onNavigate }) {
                     </div>
                   )}
 
-                  {/* Previous / Next Navigation */}
+                  {/* Previous / Next Pagination */}
                   <nav className="doc-pager" aria-label="Article pagination">
                     {prevArticle ? (
                       <a
@@ -773,8 +942,8 @@ export default function DocsPage({ slug, onNavigate }) {
           </div>
 
           {/* Right Table of Contents */}
-          <aside className="doc-toc-col" aria-label="Table of contents">
-            {article && article.sections.length > 0 && (
+          {showRightToc && (
+            <aside className="doc-toc-col" aria-label="Table of contents">
               <div className="doc-toc-sticky">
                 <span className="doc-toc-heading">On this page</span>
                 <ul className="doc-toc-list">
@@ -804,8 +973,8 @@ export default function DocsPage({ slug, onNavigate }) {
                   <span>Back to top</span>
                 </button>
               </div>
-            )}
-          </aside>
+            </aside>
+          )}
         </div>
       </div>
     </div>
