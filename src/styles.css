@@ -3826,23 +3826,6 @@ svg {
   padding-right: 4px;
 }
 
-.doc-sidebar-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 2px 8px 12px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-.doc-sidebar-kicker {
-  font-size: 0.88rem;
-  font-weight: 590;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
 .doc-sidebar-nav {
   display: flex;
   flex-direction: column;

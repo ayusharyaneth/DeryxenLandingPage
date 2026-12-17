@@ -384,9 +384,6 @@ export default function DocsPage({ slug, onNavigate }) {
           {/* Desktop Persistent Left Sidebar */}
           <aside className="doc-sidebar-col" aria-label="Documentation sidebar">
             <div className="doc-sidebar-sticky">
-              <div className="doc-sidebar-head">
-                <span className="doc-sidebar-kicker">Deryxen Docs</span>
-              </div>
               {renderSidebarTree('desktop')}
             </div>
           </aside>
