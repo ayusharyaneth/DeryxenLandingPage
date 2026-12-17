@@ -9,6 +9,7 @@ import {
   Compass,
   Dock,
   Download,
+  Home,
   Info,
   Layers,
   List,
@@ -437,7 +438,34 @@ export default function DocsPage({ slug, onNavigate }) {
                   <span>Menu</span>
                 </button>
 
-                <span className="doc-utility-title">Deryxen Docs</span>
+                <nav className="doc-breadcrumbs" aria-label="Breadcrumb">
+                  <a
+                    href="/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/');
+                    }}
+                  >
+                    <Home size={13} aria-hidden="true" />
+                    <span className="doc-crumb-home-txt">Home</span>
+                  </a>
+                  <span aria-hidden="true">/</span>
+                  <a
+                    href="/docs"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateArticle('introduction');
+                    }}
+                  >
+                    Docs
+                  </a>
+                  {article && (
+                    <>
+                      <span aria-hidden="true">/</span>
+                      <span className="doc-crumb-current">{article.shortTitle}</span>
+                    </>
+                  )}
+                </nav>
               </div>
 
               {/* Integrated Search Control */}
