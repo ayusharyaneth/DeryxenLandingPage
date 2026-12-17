@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, WrapText } from 'lucide-react';
 
 function renderHighlightedLine(line, language) {
   if (language === 'json') {
@@ -39,6 +39,7 @@ function renderHighlightedLine(line, language) {
 
 export default function CodeBlock({ code, language = 'text', label }) {
   const [copied, setCopied] = useState(false);
+  const [wrapped, setWrapped] = useState(false);
   const timerRef = useRef(null);
 
   useEffect(() => {
@@ -92,19 +93,31 @@ export default function CodeBlock({ code, language = 'text', label }) {
           <span className="doc-code-label">{label || language}</span>
           {label && <span className="doc-code-lang">{language}</span>}
         </div>
-        <button
-          type="button"
-          className={`doc-code-copy ${copied ? 'is-copied' : ''}`}
-          onClick={handleCopy}
-          aria-label={`Copy ${label || language} snippet`}
-          aria-live="polite"
-        >
-          {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-          <span>{copied ? 'Copied' : 'Copy'}</span>
-        </button>
+        <div className="doc-code-actions">
+          <button
+            type="button"
+            className={`doc-code-copy ${wrapped ? 'is-active' : ''}`}
+            onClick={() => setWrapped((w) => !w)}
+            aria-pressed={wrapped}
+            aria-label={wrapped ? 'Disable line wrapping' : 'Enable line wrapping'}
+            title={wrapped ? 'Disable line wrapping' : 'Wrap long lines'}
+          >
+            <WrapText size={13} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={`doc-code-copy ${copied ? 'is-copied' : ''}`}
+            onClick={handleCopy}
+            aria-label={`Copy ${label || language} snippet`}
+            aria-live="polite"
+          >
+            {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+            <span>{copied ? 'Copied' : 'Copy'}</span>
+          </button>
+        </div>
       </div>
       <div className="doc-code-sheet">
-        <pre className="doc-code-pre">
+        <pre className={`doc-code-pre ${wrapped ? 'is-wrapped' : ''}`}>
           <code>
             {lines.map((line, idx) => (
               <span key={idx} className="doc-code-line">
