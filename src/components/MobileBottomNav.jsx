@@ -310,22 +310,22 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
               >
                 <span className="mobile-nav-pill-dot" aria-hidden="true" />
                 <span className="mobile-nav-title-slot">
-                  <AnimatePresence mode="wait" initial={false}>
+                  <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span
                       key={activeItem.label}
                       className="mobile-nav-section-title"
                       initial={
                         reduceMotion
                           ? { opacity: 1 }
-                          : { opacity: 0, y: 5, filter: 'blur(3px)' }
+                          : { opacity: 0, y: 5, filter: 'blur(2px)' }
                       }
                       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                       exit={
                         reduceMotion
                           ? { opacity: 0 }
-                          : { opacity: 0, y: -5, filter: 'blur(3px)' }
+                          : { opacity: 0, y: -5, filter: 'blur(2px)' }
                       }
-                      transition={{ duration: 0.18, ease: AUTH_EASE }}
+                      transition={{ duration: 0.16, ease: AUTH_EASE }}
                     >
                       {activeItem.label}
                     </motion.span>
