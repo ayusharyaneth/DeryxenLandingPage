@@ -55,18 +55,16 @@ export default function Header({
   const currentView = route?.view || 'home';
 
   // Deterministic scroll-spy that handles nested sections (#experience/#capabilities)
-  // on the home route and highlights About / Docs routes accurately.
+  // on the home route and highlights About / Docs / Changelog routes accurately.
   useEffect(() => {
-    if (currentView === 'about') {
-      setActive('/about');
-      setIsScrolled(window.scrollY > 36);
-      const onScrollSub = () => setIsScrolled(window.scrollY > 36);
-      window.addEventListener('scroll', onScrollSub, { passive: true });
-      return () => window.removeEventListener('scroll', onScrollSub);
-    }
+    const routeActiveMap = {
+      about: '/about',
+      docs: '/docs',
+      changelog: '/changelog',
+    };
 
-    if (currentView === 'docs') {
-      setActive('/docs');
+    if (routeActiveMap[currentView]) {
+      setActive(routeActiveMap[currentView]);
       setIsScrolled(window.scrollY > 36);
       const onScrollSub = () => setIsScrolled(window.scrollY > 36);
       window.addEventListener('scroll', onScrollSub, { passive: true });

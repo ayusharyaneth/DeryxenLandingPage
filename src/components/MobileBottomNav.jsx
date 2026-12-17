@@ -7,6 +7,7 @@ import {
   ChevronUp,
   Compass,
   Download,
+  History,
   Home,
   Info,
   Layers,
@@ -35,6 +36,7 @@ const MOBILE_NAV_ITEMS = [
   { id: 'download', href: '#download', label: 'Download', icon: Download },
   { id: 'about', href: '/about', label: 'About', icon: Info },
   { id: 'docs', href: '/docs', label: 'Docs', icon: BookOpen },
+  { id: 'changelog', href: '/changelog', label: 'Changelog', icon: History },
 ];
 
 const RING_RADIUS = 11;
@@ -510,12 +512,13 @@ export default function MobileBottomNav({
       }
       setIsScrolled(y > 80);
 
-      if (currentView === 'about') {
-        setActiveId('about');
-        return;
-      }
-      if (currentView === 'docs') {
-        setActiveId('docs');
+      const viewActiveIds = {
+        about: 'about',
+        docs: 'docs',
+        changelog: 'changelog',
+      };
+      if (viewActiveIds[currentView]) {
+        setActiveId(viewActiveIds[currentView]);
         return;
       }
       if (y < 140) {

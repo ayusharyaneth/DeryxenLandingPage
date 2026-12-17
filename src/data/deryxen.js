@@ -37,6 +37,7 @@ export const NAV_ITEMS = [
   { href: '#capabilities', label: 'Capabilities', kind: 'anchor' },
   { href: '/about', label: 'About', kind: 'route' },
   { href: '/docs', label: 'Docs', kind: 'route' },
+  { href: '/changelog', label: 'Changelog', kind: 'route' },
 ];
 
 export const DOCK_LAUNCHERS = [

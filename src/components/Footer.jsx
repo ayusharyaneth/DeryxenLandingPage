@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Info } from 'lucide-react';
+import { BookOpen, History, Info } from 'lucide-react';
 import { DOC_LINKS } from '../data/deryxen';
 import Brand from './Brand';
 import GitHubMark from './GitHubMark';
@@ -51,13 +51,12 @@ export default function Footer({ onNavigate }) {
               </a>
 
               <a
-                href={DOC_LINKS.releases}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/changelog"
                 className="ff-foot-tile"
+                onClick={(e) => handleInternal(e, '/changelog')}
               >
-                <span>Releases</span>
-                <ArrowUpRight size={13} strokeWidth={1.9} aria-hidden="true" />
+                <History size={14} strokeWidth={1.8} aria-hidden="true" />
+                <span>Changelog</span>
               </a>
             </nav>
           </div>
