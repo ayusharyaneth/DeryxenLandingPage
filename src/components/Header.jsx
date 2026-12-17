@@ -29,7 +29,15 @@ function useDesktopFlag() {
   return isDesktop;
 }
 
-export default function Header({ theme, onToggleTheme, route, onNavigate }) {
+export default function Header({
+  theme,
+  onToggleTheme,
+  route,
+  onNavigate,
+  docsDrawerOpen = false,
+  onToggleDocsDrawer,
+  docsMenuBtnRef,
+}) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -184,10 +192,13 @@ export default function Header({ theme, onToggleTheme, route, onNavigate }) {
   };
 
   const isDark = theme === 'dark';
+  const showMobileDocsMenu = !isDesktop && currentView === 'docs' && Boolean(onToggleDocsDrawer);
 
   return (
     <motion.header
-      className={`site-header${isScrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}
+      className={`site-header${isScrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}${
+        showMobileDocsMenu && docsDrawerOpen ? ' has-docs-drawer' : ''
+      }`}
       initial={reduceMotion ? false : { opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: AUTH_EASE }}
@@ -226,6 +237,26 @@ export default function Header({ theme, onToggleTheme, route, onNavigate }) {
         />
 
         <div className="nav-left">
+          {showMobileDocsMenu && (
+            <button
+              ref={docsMenuBtnRef}
+              type="button"
+              className={`mobile-docs-menu-btn${docsDrawerOpen ? ' is-open' : ''}`}
+              aria-expanded={docsDrawerOpen}
+              aria-controls="doc-mobile-sidebar"
+              aria-label={docsDrawerOpen ? 'Close documentation menu' : 'Open documentation menu'}
+              onClick={onToggleDocsDrawer}
+            >
+              <span
+                className={`mobile-docs-menu-icon${docsDrawerOpen ? ' is-open' : ''}`}
+                aria-hidden="true"
+              >
+                <i />
+                <i />
+                <i />
+              </span>
+            </button>
+          )}
           <Brand onNavigate={onNavigate} />
         </div>
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import BackToTop from './components/BackToTop';
 import CapabilitiesStatusSection from './components/CapabilitiesStatusSection';
@@ -29,6 +29,12 @@ export default function App() {
     parseRoute(typeof window !== 'undefined' ? window.location.pathname : '/'),
   );
   const [pendingHash, setPendingHash] = useState(null);
+  const [docsDrawerOpen, setDocsDrawerOpen] = useState(false);
+  const docsMenuBtnRef = useRef(null);
+
+  useEffect(() => {
+    setDocsDrawerOpen(false);
+  }, [route.view, route.slug]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -179,11 +185,22 @@ export default function App() {
         onToggleTheme={toggleTheme}
         route={route}
         onNavigate={navigate}
+        docsDrawerOpen={docsDrawerOpen}
+        onToggleDocsDrawer={() => setDocsDrawerOpen((v) => !v)}
+        docsMenuBtnRef={docsMenuBtnRef}
       />
 
       <main id="main">
         {route.view === 'about' && <AboutPage onNavigate={navigate} />}
-        {route.view === 'docs' && <DocsPage slug={route.slug} onNavigate={navigate} />}
+        {route.view === 'docs' && (
+          <DocsPage
+            slug={route.slug}
+            onNavigate={navigate}
+            drawerOpen={docsDrawerOpen}
+            setDrawerOpen={setDocsDrawerOpen}
+            mobileMenuBtnRef={docsMenuBtnRef}
+          />
+        )}
         {route.view === 'home' && (
           <>
             <Hero />
