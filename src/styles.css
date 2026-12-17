@@ -2526,7 +2526,8 @@ svg {
   gap: 12px 16px;
 }
 
-.ff-dl-card-actions .cta-pill svg {
+.ff-dl-card-actions .cta-pill svg,
+.ff-dl-card-actions .ff-secondary-btn svg {
   flex: none;
 }
 
@@ -2967,7 +2968,8 @@ svg {
 
   .ff-hero-actions .cta-lg,
   .ff-hero-actions .ff-secondary-btn,
-  .ff-dl-card-actions .cta-lg {
+  .ff-dl-card-actions .cta-lg,
+  .ff-dl-card-actions .ff-secondary-btn {
     width: 100%;
   }
 

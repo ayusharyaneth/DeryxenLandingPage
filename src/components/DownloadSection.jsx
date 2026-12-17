@@ -1,4 +1,4 @@
-import { ArrowUpRight, Package } from 'lucide-react';
+import { ArrowUpRight, Package, Star } from 'lucide-react';
 import { DOC_LINKS } from '../data/deryxen';
 import GitHubMark from './GitHubMark';
 import { SectionReveal } from './MotionPrimitives';
@@ -53,6 +53,17 @@ export default function DownloadSection() {
                   <GitHubMark size={16} />
                   <span>GitHub Release</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+
+                <a
+                  className="ff-secondary-btn"
+                  href={DOC_LINKS.repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Star size={15} strokeWidth={1.8} aria-hidden="true" />
+                  <span>Star on GitHub</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
             </article>
