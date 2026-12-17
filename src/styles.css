@@ -4653,6 +4653,11 @@ svg {
 
 .doc-pager.is-single {
   grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.doc-pager.is-single .doc-pager-link {
+  width: calc((100% - 12px) / 2);
 }
 
 .doc-pager-link {
@@ -4916,6 +4921,10 @@ svg {
 
   .doc-pager {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-pager.is-single .doc-pager-link {
+    width: 100%;
   }
 
   .doc-hub-grid {
