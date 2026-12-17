@@ -143,11 +143,6 @@ export default function DocsPage({
     [controlledSetDrawerOpen],
   );
 
-  const [isMobileView, setIsMobileView] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia
-      ? window.matchMedia('(max-width: 899px)').matches
-      : false,
-  );
   const [tocMobileOpen, setTocMobileOpen] = useState(false);
   const [activeHeadingId, setActiveHeadingId] = useState(article?.sections[0]?.id || null);
 
@@ -162,16 +157,6 @@ export default function DocsPage({
   const programmaticScrollRef = useRef({ targetId: null, timer: null });
 
   const searchResults = useMemo(() => searchDocs(searchQuery, 8), [searchQuery]);
-
-  // Track mobile breakpoint (< 900px) so scroll offsets & IntersectionObserver rootMargins stay exact
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
-    const mq = window.matchMedia('(max-width: 899px)');
-    const sync = () => setIsMobileView(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
 
   const clearProgrammaticLock = useCallback(() => {
     const lock = programmaticScrollRef.current;
@@ -328,7 +313,7 @@ export default function DocsPage({
       window.removeEventListener('wheel', onUserInterrupt);
       window.removeEventListener('touchmove', onUserInterrupt);
     };
-  }, [article, isMobileView, clearProgrammaticLock]);
+  }, [article, clearProgrammaticLock]);
 
   // Global keyboard shortcuts ('/' or Ctrl+K) + outside click close
   useEffect(() => {
