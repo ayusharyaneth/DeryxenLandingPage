@@ -5422,17 +5422,277 @@ svg {
   .theme-dark .mobile-dock-theme {
     color: var(--text);
   }
+
+  /* ========================================================================
+     Mobile Documentation Refinements (<= 899px only; desktop untouched)
+     ======================================================================== */
+
+  .site-header.has-docs-drawer {
+    z-index: 67;
+  }
+
+  .site-header .nav-left {
+    gap: 9px;
+  }
+
+  .mobile-docs-menu-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    flex: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease;
+  }
+
+  .mobile-docs-menu-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-alt);
+  }
+
+  .mobile-docs-menu-btn.is-open {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .mobile-docs-menu-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .mobile-docs-menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .mobile-docs-menu-icon i {
+    display: block;
+    width: 100%;
+    height: 1.6px;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: center;
+    transition: transform 0.24s var(--ease-auth), opacity 0.16s ease;
+  }
+
+  .mobile-docs-menu-icon.is-open i:nth-child(1) {
+    transform: translateY(5.6px) rotate(45deg);
+  }
+
+  .mobile-docs-menu-icon.is-open i:nth-child(2) {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  .mobile-docs-menu-icon.is-open i:nth-child(3) {
+    transform: translateY(-5.6px) rotate(-45deg);
+  }
+
+  .doc-shell-page {
+    padding-top: calc(68px + env(safe-area-inset-top, 0px));
+  }
+
+  .doc-utility-bar {
+    position: sticky;
+    top: calc(68px + env(safe-area-inset-top, 0px));
+    z-index: 52;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-inline: calc(var(--gutter) * -1);
+    margin-bottom: 14px;
+    padding: 8px var(--gutter) 10px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .doc-utility-bar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: calc(70px + env(safe-area-inset-top, 0px));
+    background: var(--bg);
+    pointer-events: none;
+  }
+
+  .doc-breadcrumbs-row,
+  .doc-drawer-trigger {
+    display: none;
+  }
+
+  .doc-search-wrap {
+    width: 100%;
+  }
+
+  .doc-search-input-box {
+    min-height: 40px;
+    border-radius: 11px;
+  }
+
+  .doc-search-dropdown {
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 56;
+    max-height: calc(100dvh - 205px - env(safe-area-inset-bottom, 0px));
+  }
+
+  .doc-section-heading {
+    scroll-margin-top: 142px;
+  }
+
+  .doc-mobile-drawer {
+    top: calc(72px + env(safe-area-inset-top, 0px));
+    left: 10px;
+    bottom: auto;
+    width: min(312px, calc(100vw - 20px));
+    height: auto;
+    max-height: calc(100dvh - 156px - env(safe-area-inset-bottom, 0px));
+    padding: 12px 12px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    overscroll-behavior: contain;
+  }
+
+  .doc-mobile-drawer-head {
+    display: none;
+  }
+
+  .doc-mobile-drawer .doc-sidebar-nav {
+    gap: 10px;
+  }
+
+  .doc-mobile-drawer .doc-cat-toggle {
+    padding: 7px 10px;
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+
+  .doc-mobile-drawer .doc-cat-list {
+    margin-top: 3px;
+    margin-left: 12px;
+    padding-left: 10px;
+    gap: 2px;
+  }
+
+  .doc-mobile-drawer .doc-cat-collapse.is-open .doc-cat-list {
+    padding-bottom: 2px;
+  }
+
+  .doc-mobile-drawer .doc-nav-link {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 0.92rem;
+    line-height: 1.38;
+  }
+
+  .doc-subnav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 4px 0 6px 10px;
+    padding-left: 10px;
+    border-left: 1px solid var(--border);
+  }
+
+  .doc-subnav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+
+  .doc-subnav-link:hover {
+    color: var(--ink);
+    background: rgba(25, 24, 23, 0.04);
+  }
+
+  .theme-dark .doc-subnav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .doc-subnav-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-strong);
+    background: transparent;
+    flex: none;
+    transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease,
+      transform var(--dur-fast) ease;
+  }
+
+  .doc-subnav-link.is-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 590;
+  }
+
+  .doc-subnav-link.is-active .doc-subnav-indicator {
+    border-color: var(--accent);
+    background: var(--accent);
+    transform: scale(1.1);
+  }
 }
 
 @media (max-width: 360px) {
+  .site-header .nav-shell {
+    padding-inline: 10px;
+  }
+
+  .site-header .nav-left {
+    gap: 7px;
+  }
+
+  .mobile-docs-menu-btn,
+  .site-header .nav-github-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .site-header .brand {
+    gap: 6px;
+  }
+
+  .site-header .brand-emblem {
+    width: 25px;
+    height: 25px;
+  }
+
+  .site-header .brand-wordmark {
+    font-size: 0.94rem;
+  }
+
   .site-header .nav-cta {
-    height: 34px;
-    padding-inline: 11px;
-    font-size: 0.78rem;
+    height: 32px;
+    padding-inline: 9px;
+    font-size: 0.75rem;
   }
 
   .site-header .nav-right {
-    gap: 7px;
+    gap: 6px;
   }
 }
 
