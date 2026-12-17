@@ -4959,7 +4959,8 @@ svg {
 }
 
 @media (max-width: 1199px) {
-  .doc-layout {
+  .doc-layout,
+  .doc-layout.is-no-toc {
     grid-template-columns: 220px minmax(0, 1fr);
     gap: 24px;
   }
@@ -5037,7 +5038,8 @@ svg {
     display: inline-flex;
   }
 
-  .doc-layout {
+  .doc-layout,
+  .doc-layout.is-no-toc {
     grid-template-columns: minmax(0, 1fr);
   }
 
