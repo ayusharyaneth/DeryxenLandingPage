@@ -30,6 +30,7 @@ import {
   findDocArticle,
 } from '../data/docsData';
 import { highlightMatches, searchDocs } from '../utils/docsSearch';
+import { setBodyScrollLock } from '../utils/scrollLock';
 
 const SCROLL_OFFSET = 94;
 
@@ -356,18 +357,18 @@ export default function DocsPage({
   useEffect(() => {
     if (drawerOpen) {
       wasDrawerOpenRef.current = true;
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      setBodyScrollLock('docs-drawer', true);
       const onResize = () => {
         if (window.innerWidth > 1024) setDrawerOpen(false);
       };
       window.addEventListener('resize', onResize);
       return () => {
-        document.body.style.overflow = prevOverflow;
+        setBodyScrollLock('docs-drawer', false);
         window.removeEventListener('resize', onResize);
       };
     }
 
+    setBodyScrollLock('docs-drawer', false);
     if (wasDrawerOpenRef.current) {
       wasDrawerOpenRef.current = false;
       const returnTarget =

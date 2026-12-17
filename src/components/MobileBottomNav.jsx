@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { AUTH_EASE } from './MotionPrimitives';
 import { highlightMatches, searchDocs } from '../utils/docsSearch';
+import { setBodyScrollLock } from '../utils/scrollLock';
 
 const QUICK_SEARCH_SHORTCUTS = [
   { id: 'getting-started', title: 'Getting Started', subtitle: 'Windows 11 requirements & first launch' },
@@ -434,8 +435,7 @@ export default function MobileBottomNav({
   useEffect(() => {
     if (isDocsSearchOpen) {
       wasSearchOpenRef.current = true;
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      setBodyScrollLock('mobile-docs-search', true);
       const raf = window.requestAnimationFrame(() => {
         searchInputRef.current?.focus();
       });
@@ -448,11 +448,12 @@ export default function MobileBottomNav({
       window.addEventListener('keydown', onKey);
       return () => {
         window.cancelAnimationFrame(raf);
-        document.body.style.overflow = prevOverflow;
+        setBodyScrollLock('mobile-docs-search', false);
         window.removeEventListener('keydown', onKey);
       };
     }
 
+    setBodyScrollLock('mobile-docs-search', false);
     if (wasSearchOpenRef.current) {
       wasSearchOpenRef.current = false;
       searchTriggerRef.current?.focus({ preventScroll: true });

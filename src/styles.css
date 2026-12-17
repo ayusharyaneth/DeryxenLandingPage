@@ -5558,6 +5558,7 @@ svg {
     gap: 8px;
     padding: 10px 10px 10px 14px;
     border-bottom: 1px solid var(--border);
+    flex: none;
   }
 
   .mobile-docs-search-ico {
@@ -5649,6 +5650,7 @@ svg {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    flex: none;
     width: 100%;
     min-height: 52px;
     padding: 10px 12px;
@@ -5741,6 +5743,7 @@ svg {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    flex: none;
     padding: 8px 14px;
     border-top: 1px solid var(--border);
     background: var(--surface-alt);
