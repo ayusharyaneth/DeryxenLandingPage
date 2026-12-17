@@ -3797,9 +3797,13 @@ svg {
 
 .doc-layout {
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr) 204px;
+  grid-template-columns: 248px minmax(0, 1fr) 206px;
   gap: clamp(24px, 3.4vw, 44px);
   align-items: start;
+}
+
+.doc-layout.is-no-toc {
+  grid-template-columns: 248px minmax(0, 1fr);
 }
 
 /* --- Left Persistent Navigation Rail --- */
@@ -3884,6 +3888,22 @@ svg {
   background: rgba(255, 255, 255, 0.05);
 }
 
+.doc-cat-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doc-cat-icon {
+  color: var(--text-3);
+  flex: none;
+  transition: color var(--dur-fast) ease;
+}
+
+.doc-cat-toggle:hover .doc-cat-icon {
+  color: var(--accent);
+}
+
 .doc-cat-right {
   display: inline-flex;
   align-items: center;
@@ -3926,7 +3946,10 @@ svg {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-top: 4px;
+  margin-top: 4px;
+  margin-left: 14px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
 }
 
 .doc-nav-link {
@@ -3952,14 +3975,14 @@ svg {
 }
 
 .doc-nav-link.is-active {
-  background: rgba(25, 24, 23, 0.075);
-  color: var(--ink);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-weight: 560;
 }
 
 .theme-dark .doc-nav-link.is-active {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: var(--accent-soft);
+  color: #cfe0ff;
 }
 
 .doc-sidebar-foot {
@@ -4219,6 +4242,112 @@ svg {
 .doc-article-header {
   padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
+}
+
+.doc-article-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.doc-copy-page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 0.75rem;
+  font-weight: 520;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.doc-copy-page-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+
+.doc-copy-page-btn.is-copied {
+  border-color: var(--ready-ink);
+  background: var(--ready-bg);
+  color: var(--ready-ink);
+}
+
+.doc-hub-directory {
+  margin-top: 22px;
+}
+
+.doc-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.doc-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-auth);
+}
+
+.doc-hub-card:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-alt);
+  transform: translateY(-1px);
+}
+
+.doc-hub-card-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.doc-hub-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.doc-hub-card-title strong {
+  font-size: 0.92rem;
+  font-weight: 580;
+}
+
+.doc-hub-card-title svg {
+  color: var(--text-3);
+  transition: transform var(--dur-fast) var(--ease-auth), color var(--dur-fast) ease;
+}
+
+.doc-hub-card:hover .doc-hub-card-title svg {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+.doc-hub-card p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-2);
 }
 
 .doc-article-meta-row {
@@ -4539,6 +4668,12 @@ svg {
   color: #9aa7bf;
 }
 
+.doc-code-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .doc-code-copy {
   display: inline-flex;
   align-items: center;
@@ -4556,7 +4691,8 @@ svg {
     background-color var(--dur-fast) ease;
 }
 
-.doc-code-copy:hover {
+.doc-code-copy:hover,
+.doc-code-copy.is-active {
   border-color: var(--border);
   background: var(--surface);
   color: var(--ink);
@@ -4589,6 +4725,11 @@ svg {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   line-height: 1.62;
+}
+
+.doc-code-pre.is-wrapped {
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .tok-key { color: #0550ae; }
@@ -4931,6 +5072,10 @@ svg {
   }
 
   .doc-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-hub-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
