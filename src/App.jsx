@@ -7,6 +7,7 @@ import ExperienceSection from './components/ExperienceSection';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import MobileBottomNav from './components/MobileBottomNav';
 import { findDocArticle } from './data/docsData';
 import AboutPage from './pages/AboutPage';
 import DocsPage from './pages/DocsPage';
@@ -194,6 +195,12 @@ export default function App() {
       </main>
 
       {route.view !== 'docs' && <Footer onNavigate={navigate} />}
+      <MobileBottomNav
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        route={route}
+        onNavigate={navigate}
+      />
       <BackToTop />
     </div>
   );
