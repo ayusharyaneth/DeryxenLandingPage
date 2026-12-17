@@ -4118,6 +4118,13 @@ svg {
   outline: none;
 }
 
+.doc-search-input-box input::-webkit-search-cancel-button,
+.doc-search-input-box input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 .doc-search-clear {
   display: grid;
   place-items: center;
