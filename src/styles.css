@@ -3822,6 +3822,7 @@ svg {
 .doc-sidebar-sticky {
   max-height: calc(100vh - 104px);
   overflow-y: auto;
+  overflow-x: hidden;
   padding-right: 4px;
 }
 
@@ -4767,6 +4768,7 @@ svg {
 .doc-toc-sticky {
   max-height: calc(100vh - 104px);
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 2px 0;
 }
 
@@ -4793,6 +4795,7 @@ svg {
   line-height: 1.4;
   color: var(--text-2);
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
