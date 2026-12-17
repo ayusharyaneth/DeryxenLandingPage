@@ -89,8 +89,8 @@ export default function CodeBlock({ code, language = 'text', label }) {
     <div className="doc-code-block">
       <div className="doc-code-head">
         <div className="doc-code-meta">
-          <span className="doc-code-lang">{language}</span>
-          {label && <span className="doc-code-label">{label}</span>}
+          <span className="doc-code-label">{label || language}</span>
+          {label && <span className="doc-code-lang">{language}</span>}
         </div>
         <button
           type="button"
@@ -103,16 +103,18 @@ export default function CodeBlock({ code, language = 'text', label }) {
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
-      <pre className="doc-code-pre">
-        <code>
-          {lines.map((line, idx) => (
-            <span key={idx} className="doc-code-line">
-              {renderHighlightedLine(line, language)}
-              {idx < lines.length - 1 ? '\n' : ''}
-            </span>
-          ))}
-        </code>
-      </pre>
+      <div className="doc-code-sheet">
+        <pre className="doc-code-pre">
+          <code>
+            {lines.map((line, idx) => (
+              <span key={idx} className="doc-code-line">
+                {renderHighlightedLine(line, language)}
+                {idx < lines.length - 1 ? '\n' : ''}
+              </span>
+            ))}
+          </code>
+        </pre>
+      </div>
     </div>
   );
 }

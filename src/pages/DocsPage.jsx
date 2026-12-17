@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   BookOpen,
   ChevronDown,
-  ChevronRight,
   Home,
   Info,
   List,
@@ -25,7 +24,7 @@ import {
 } from '../data/docsData';
 import { highlightMatches, searchDocs } from '../utils/docsSearch';
 
-const SCROLL_OFFSET = 98;
+const SCROLL_OFFSET = 94;
 
 function statusBadgeClass(status) {
   if (status === 'Available') return 'is-ready';
@@ -77,7 +76,7 @@ export default function DocsPage({ slug, onNavigate }) {
 
   const searchResults = useMemo(() => searchDocs(searchQuery, 8), [searchQuery]);
 
-  // Reset per-article UI state cleanly when switching docs routes
+  // Keep active heading, drawer, and expanded category synced cleanly with active route
   useEffect(() => {
     setActiveHeadingId(article?.sections[0]?.id || null);
     setTocMobileOpen(false);
@@ -88,7 +87,7 @@ export default function DocsPage({ slug, onNavigate }) {
     }
   }, [article?.id]);
 
-  // Ensure direct section hash links scroll cleanly below the fixed header
+  // Support direct section hash links cleanly below the fixed navbar
   useEffect(() => {
     if (!article || typeof window === 'undefined') return;
     const hash = window.location.hash.replace(/^#/, '');
@@ -101,14 +100,14 @@ export default function DocsPage({ slug, onNavigate }) {
     }
   }, [article?.id]);
 
-  // Scroll-spy for Right-Side Table of Contents
+  // Scroll-spy for Right Table of Contents
   useEffect(() => {
     if (!article || article.sections.length === 0) return undefined;
 
     let rafId = 0;
     const computeActive = () => {
       rafId = 0;
-      const offset = 136;
+      const offset = 132;
       let currentId = article.sections[0].id;
       for (const sec of article.sections) {
         const el = document.getElementById(sec.id);
@@ -132,7 +131,7 @@ export default function DocsPage({ slug, onNavigate }) {
     };
   }, [article]);
 
-  // Global keyboard shortcuts ('/' or Ctrl+K to focus Docs search) + outside click close
+  // Keyboard shortcuts ('/' or Ctrl+K) + outside-click search dismissal
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -167,7 +166,7 @@ export default function DocsPage({ slug, onNavigate }) {
     };
   }, []);
 
-  // Lock scroll while mobile sidebar drawer is open and restore focus on close
+  // Lock body scroll while mobile drawer is open and restore focus on close
   useEffect(() => {
     if (drawerOpen) {
       wasDrawerOpenRef.current = true;
@@ -273,16 +272,20 @@ export default function DocsPage({ slug, onNavigate }) {
               <span>{category.label}</span>
               <span className="doc-cat-right">
                 <span className="doc-cat-count">{items.length}</span>
-                {isExpanded ? (
-                  <ChevronDown size={14} aria-hidden="true" />
-                ) : (
-                  <ChevronRight size={14} aria-hidden="true" />
-                )}
+                <ChevronDown
+                  size={14}
+                  className={`doc-cat-chevron ${isExpanded ? 'is-open' : ''}`}
+                  aria-hidden="true"
+                />
               </span>
             </button>
 
-            {isExpanded && (
-              <ul id={groupPanelId} className="doc-cat-list">
+            <div
+              id={groupPanelId}
+              className={`doc-cat-collapse ${isExpanded ? 'is-open' : ''}`}
+              aria-hidden={!isExpanded}
+            >
+              <ul className="doc-cat-list">
                 {items.map((item) => {
                   const isCurrent = article?.id === item.id;
                   return (
@@ -290,6 +293,7 @@ export default function DocsPage({ slug, onNavigate }) {
                       <a
                         href={`/docs/${item.id}`}
                         className={`doc-nav-link ${isCurrent ? 'is-active' : ''}`}
+                        tabIndex={isExpanded ? 0 : -1}
                         aria-current={isCurrent ? 'page' : undefined}
                         onClick={(e) => {
                           e.preventDefault();
@@ -302,7 +306,7 @@ export default function DocsPage({ slug, onNavigate }) {
                   );
                 })}
               </ul>
-            )}
+            </div>
           </div>
         );
       })}
@@ -336,8 +340,8 @@ export default function DocsPage({ slug, onNavigate }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span>GitHub Releases</span>
           <ArrowUpRight size={13} aria-hidden="true" />
+          <span>GitHub Releases</span>
         </a>
       </div>
     </nav>
@@ -349,11 +353,56 @@ export default function DocsPage({ slug, onNavigate }) {
 
   return (
     <div className="doc-shell-page">
-      {/* Compact Editorial Documentation Sub-Header */}
-      <section className="doc-header-band" aria-label="Documentation header">
-        <div className="container">
-          <div className="doc-header-bar">
-            <div className="doc-header-utility">
+      <div className="container doc-container">
+        <div className="doc-layout">
+          {/* Desktop Persistent Left Sidebar (full column height like Prestige UI) */}
+          <aside className="doc-sidebar-col" aria-label="Documentation sidebar">
+            <div className="doc-sidebar-sticky">
+              <div className="doc-sidebar-head">
+                <span className="doc-sidebar-kicker">Deryxen Docs</span>
+                <span className="doc-sidebar-ver">v0.1.0</span>
+              </div>
+              {renderSidebarTree('desktop')}
+            </div>
+          </aside>
+
+          {/* Mobile & Tablet Navigation Drawer */}
+          {drawerOpen && (
+            <>
+              <div
+                className="doc-drawer-scrim"
+                aria-hidden="true"
+                onClick={() => setDrawerOpen(false)}
+              />
+              <div
+                id="doc-mobile-sidebar"
+                className="doc-mobile-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Documentation navigation menu"
+              >
+                <div className="doc-mobile-drawer-head">
+                  <div>
+                    <strong>Deryxen Docs</strong>
+                    <span className="doc-drawer-sub">Guides &amp; Reference</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="doc-drawer-close"
+                    aria-label="Close documentation menu"
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                </div>
+                {renderSidebarTree('mobile')}
+              </div>
+            </>
+          )}
+
+          {/* Main Workspace: Slim Utility Bar + Reading Content */}
+          <div className="doc-main-col">
+            <div className="doc-utility-bar">
               <div className="doc-breadcrumbs-row">
                 <button
                   ref={drawerBtnRef}
@@ -365,7 +414,7 @@ export default function DocsPage({ slug, onNavigate }) {
                   onClick={() => setDrawerOpen((v) => !v)}
                 >
                   <Menu size={15} aria-hidden="true" />
-                  <span>Topics</span>
+                  <span>Menu</span>
                 </button>
 
                 <nav className="doc-breadcrumbs" aria-label="Breadcrumb">
@@ -377,7 +426,7 @@ export default function DocsPage({ slug, onNavigate }) {
                     }}
                   >
                     <Home size={13} aria-hidden="true" />
-                    <span>Home</span>
+                    <span className="doc-crumb-home-txt">Home</span>
                   </a>
                   <span aria-hidden="true">/</span>
                   <a
@@ -398,46 +447,15 @@ export default function DocsPage({ slug, onNavigate }) {
                 </nav>
               </div>
 
-              <div className="doc-header-links">
-                <a
-                  href="/about"
-                  className="doc-top-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/about');
-                  }}
-                >
-                  About
-                </a>
-                <a
-                  href={DOCS_EXTERNAL_LINKS.repository}
-                  className="doc-top-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div className="doc-header-title-row">
-              <div className="doc-brand-block">
-                <span className="doc-hub-brand">Deryxen Documentation</span>
-                <p className="doc-hub-desc">
-                  Guides, Windows 11 requirements, Config v2 schema, and troubleshooting.
-                </p>
-              </div>
-
-              {/* Live Search Control */}
+              {/* Integrated Search Control */}
               <div className="doc-search-wrap" ref={searchBoxRef}>
                 <label className="doc-search-input-box">
-                  <Search size={15} aria-hidden="true" />
+                  <Search size={14} aria-hidden="true" />
                   <input
                     ref={searchInputRef}
                     type="search"
                     value={searchQuery}
-                    placeholder="Search documentation... (/ or Ctrl+K)"
+                    placeholder="Search…"
                     aria-label="Search documentation"
                     aria-expanded={searchOpen && searchQuery.trim().length > 0}
                     aria-controls="doc-search-results"
@@ -511,59 +529,15 @@ export default function DocsPage({ slug, onNavigate }) {
                 )}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Main 3-Column Structural Reading Workspace */}
-      <section className="doc-main-band">
-        <div className="container">
-          <div className="doc-layout">
-            {/* Desktop Left Navigation Rail */}
-            <aside className="doc-sidebar-col" aria-label="Documentation sidebar">
-              <div className="doc-sidebar-sticky">{renderSidebarTree('desktop')}</div>
-            </aside>
-
-            {/* Mobile & Tablet Navigation Drawer */}
-            {drawerOpen && (
-              <>
-                <div
-                  className="doc-drawer-scrim"
-                  aria-hidden="true"
-                  onClick={() => setDrawerOpen(false)}
-                />
-                <div
-                  id="doc-mobile-sidebar"
-                  className="doc-mobile-drawer"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label="Documentation navigation menu"
-                >
-                  <div className="doc-mobile-drawer-head">
-                    <strong>Documentation Topics</strong>
-                    <button
-                      type="button"
-                      className="doc-drawer-close"
-                      aria-label="Close documentation menu"
-                      onClick={() => setDrawerOpen(false)}
-                    >
-                      <X size={16} aria-hidden="true" />
-                    </button>
-                  </div>
-                  {renderSidebarTree('mobile')}
-                </div>
-              </>
-            )}
-
-            {/* Center Editorial Reading Column */}
             <article className="doc-article-col">
               {!article ? (
                 <div className="doc-article-reader">
-                  <span className="ff-eyebrow">404 · Article Not Found</span>
+                  <span className="doc-article-cat">404 · Not Found</span>
                   <h1 className="doc-article-title">Documentation topic not found</h1>
                   <p className="doc-lead">
                     The documentation route <code>/docs/{slug}</code> does not match an existing
-                    article. Select a topic from the sidebar or return to the introduction.
+                    article. Choose a topic from the sidebar or start from the introduction.
                   </p>
                   <div className="doc-notfound-actions">
                     <button
@@ -589,7 +563,7 @@ export default function DocsPage({ slug, onNavigate }) {
                     <p className="doc-lead">{article.description}</p>
                   </header>
 
-                  {/* Compact Collapsible TOC on < 1200px viewports */}
+                  {/* Collapsible On-this-page TOC for <= 1199px */}
                   {article.sections.length > 0 && (
                     <div className="doc-inline-toc">
                       <button
@@ -624,7 +598,7 @@ export default function DocsPage({ slug, onNavigate }) {
                     </div>
                   )}
 
-                  {/* Article Sections */}
+                  {/* Article Body */}
                   <div className="doc-article-body">
                     {article.sections.map((section) => (
                       <section
@@ -659,9 +633,9 @@ export default function DocsPage({ slug, onNavigate }) {
                           >
                             <div className="doc-callout-icon" aria-hidden="true">
                               {section.callout.tone === 'warning' ? (
-                                <AlertTriangle size={16} />
+                                <AlertTriangle size={15} />
                               ) : (
-                                <Info size={16} />
+                                <Info size={15} />
                               )}
                             </div>
                             <div className="doc-callout-copy">
@@ -721,7 +695,7 @@ export default function DocsPage({ slug, onNavigate }) {
                     ))}
                   </div>
 
-                  {/* Related Articles */}
+                  {/* Related Guides */}
                   {relatedArticles.length > 0 && (
                     <div className="doc-related">
                       <span className="doc-related-label">Related guides</span>
@@ -742,7 +716,7 @@ export default function DocsPage({ slug, onNavigate }) {
                         ))}
                         <a
                           href={DOCS_EXTERNAL_LINKS.repository}
-                          className="doc-related-pill is-external"
+                          className="doc-related-pill"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -753,7 +727,7 @@ export default function DocsPage({ slug, onNavigate }) {
                     </div>
                   )}
 
-                  {/* Previous / Next Pagination */}
+                  {/* Previous / Next Navigation */}
                   <nav className="doc-pager" aria-label="Article pagination">
                     {prevArticle ? (
                       <a
@@ -796,46 +770,44 @@ export default function DocsPage({ slug, onNavigate }) {
                 </div>
               )}
             </article>
-
-            {/* Right Table of Contents */}
-            <aside className="doc-toc-col" aria-label="Table of contents">
-              {article && article.sections.length > 0 && (
-                <div className="doc-toc-sticky">
-                  <span className="doc-toc-heading">On this page</span>
-                  <ul className="doc-toc-list">
-                    {article.sections.map((sec) => {
-                      const isActive = activeHeadingId === sec.id;
-                      return (
-                        <li key={sec.id}>
-                          <a
-                            href={`#${sec.id}`}
-                            className={`doc-toc-link ${isActive ? 'is-active' : ''}`}
-                            aria-current={isActive ? 'location' : undefined}
-                            onClick={(e) => handleAnchorClick(e, sec.id)}
-                          >
-                            {sec.heading}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-
-                  <button
-                    type="button"
-                    className="doc-toc-top"
-                    onClick={() =>
-                      window.scrollTo({ top: 0, behavior: scrollBehavior() })
-                    }
-                  >
-                    <ArrowUp size={12} aria-hidden="true" />
-                    <span>Back to top</span>
-                  </button>
-                </div>
-              )}
-            </aside>
           </div>
+
+          {/* Right Table of Contents */}
+          <aside className="doc-toc-col" aria-label="Table of contents">
+            {article && article.sections.length > 0 && (
+              <div className="doc-toc-sticky">
+                <span className="doc-toc-heading">On this page</span>
+                <ul className="doc-toc-list">
+                  {article.sections.map((sec) => {
+                    const isActive = activeHeadingId === sec.id;
+                    return (
+                      <li key={sec.id}>
+                        <a
+                          href={`#${sec.id}`}
+                          className={`doc-toc-link ${isActive ? 'is-active' : ''}`}
+                          aria-current={isActive ? 'location' : undefined}
+                          onClick={(e) => handleAnchorClick(e, sec.id)}
+                        >
+                          {sec.heading}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <button
+                  type="button"
+                  className="doc-toc-top"
+                  onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
+                >
+                  <ArrowUp size={12} aria-hidden="true" />
+                  <span>Back to top</span>
+                </button>
+              </div>
+            )}
+          </aside>
         </div>
-      </section>
+      </div>
     </div>
   );
 }
