@@ -31,14 +31,10 @@ import {
 } from '../data/docsData';
 import { highlightMatches, searchDocs } from '../utils/docsSearch';
 
-const DESKTOP_SCROLL_OFFSET = 94;
-const MOBILE_SCROLL_OFFSET = 142;
+const SCROLL_OFFSET = 94;
 
 function getDocsScrollOffset() {
-  if (typeof window !== 'undefined' && window.innerWidth <= 899) {
-    return MOBILE_SCROLL_OFFSET;
-  }
-  return DESKTOP_SCROLL_OFFSET;
+  return SCROLL_OFFSET;
 }
 
 const CATEGORY_ICONS = {
@@ -296,7 +292,6 @@ export default function DocsPage({
       setActiveHeadingId(fallbackId);
     };
 
-    const topMargin = isMobileView ? 138 : 98;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -305,7 +300,7 @@ export default function DocsPage({
         pickActiveFromState();
       },
       {
-        rootMargin: `-${topMargin}px 0px -48% 0px`,
+        rootMargin: '-98px 0px -48% 0px',
         threshold: [0, 0.2, 0.5, 1],
       },
     );
@@ -338,11 +333,13 @@ export default function DocsPage({
   // Global keyboard shortcuts ('/' or Ctrl+K) + outside click close
   useEffect(() => {
     const onKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      const isDesktopDocs = typeof window === 'undefined' || window.innerWidth > 899;
+      if (isDesktopDocs && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         searchInputRef.current?.focus();
         setSearchOpen(true);
       } else if (
+        isDesktopDocs &&
         e.key === '/' &&
         document.activeElement?.tagName !== 'INPUT' &&
         document.activeElement?.tagName !== 'TEXTAREA'

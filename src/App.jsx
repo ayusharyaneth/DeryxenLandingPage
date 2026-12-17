@@ -217,6 +217,8 @@ export default function App() {
         onToggleTheme={toggleTheme}
         route={route}
         onNavigate={navigate}
+        docsDrawerOpen={docsDrawerOpen}
+        onCloseDocsDrawer={() => setDocsDrawerOpen(false)}
       />
       <BackToTop />
     </div>
