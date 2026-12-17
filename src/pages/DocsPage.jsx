@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
-  ArrowUpRight,
   BookOpen,
   Check,
   ChevronDown,
@@ -29,7 +28,6 @@ import RichText from '../components/RichText';
 import {
   DOCS_ARTICLES,
   DOCS_CATEGORIES,
-  DOCS_EXTERNAL_LINKS,
   findDocArticle,
 } from '../data/docsData';
 import { copyPlainText } from '../utils/clipboard';
@@ -431,40 +429,6 @@ export default function DocsPage({ slug, onNavigate }) {
           </div>
         );
       })}
-
-      <div className="doc-sidebar-foot">
-        <a
-          href="/"
-          className="doc-sidebar-ext"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/');
-          }}
-        >
-          <ArrowLeft size={13} aria-hidden="true" />
-          <span>Main Site</span>
-        </a>
-        <a
-          href="/about"
-          className="doc-sidebar-ext"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/about');
-          }}
-        >
-          <BookOpen size={13} aria-hidden="true" />
-          <span>About Deryxen</span>
-        </a>
-        <a
-          href={DOCS_EXTERNAL_LINKS.releases}
-          className="doc-sidebar-ext"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <ArrowUpRight size={13} aria-hidden="true" />
-          <span>GitHub Releases</span>
-        </a>
-      </div>
     </nav>
   );
 
