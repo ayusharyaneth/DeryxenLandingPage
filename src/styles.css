@@ -5587,30 +5587,37 @@ svg {
     display: none;
   }
 
-  .mobile-docs-search-clear,
+  .mobile-docs-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--border);
+    color: var(--text-2);
+    font-size: 0.72rem;
+    font-weight: 540;
+    cursor: pointer;
+    flex: none;
+    transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+
   .mobile-docs-search-close {
     display: grid;
     place-items: center;
     width: 32px;
     height: 32px;
     padding: 0;
+    border: 1px solid var(--border);
     border-radius: 9px;
+    background: var(--surface-alt);
+    color: var(--ink);
     cursor: pointer;
     flex: none;
     transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease,
       border-color var(--dur-fast) ease;
-  }
-
-  .mobile-docs-search-clear {
-    border: 0;
-    background: var(--border);
-    color: var(--text-2);
-  }
-
-  .mobile-docs-search-close {
-    border: 1px solid var(--border);
-    background: var(--surface-alt);
-    color: var(--ink);
   }
 
   .mobile-docs-search-clear:focus-visible,

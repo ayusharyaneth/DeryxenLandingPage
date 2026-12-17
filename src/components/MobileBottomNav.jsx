@@ -1100,7 +1100,7 @@ export default function MobileBottomNav({
                       searchInputRef.current?.focus();
                     }}
                   >
-                    <X size={14} aria-hidden="true" />
+                    Clear
                   </button>
                 )}
                 <button
