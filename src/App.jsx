@@ -193,7 +193,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer onNavigate={navigate} />
+      {route.view !== 'docs' && <Footer onNavigate={navigate} />}
       <BackToTop />
     </div>
   );
