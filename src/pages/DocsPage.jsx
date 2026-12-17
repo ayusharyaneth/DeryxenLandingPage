@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Activity,
   AlertTriangle,
@@ -21,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import CodeBlock from '../components/CodeBlock';
+import { AUTH_EASE } from '../components/MotionPrimitives';
 import RichText from '../components/RichText';
 import {
   DOCS_ARTICLES,
@@ -29,7 +31,15 @@ import {
 } from '../data/docsData';
 import { highlightMatches, searchDocs } from '../utils/docsSearch';
 
-const SCROLL_OFFSET = 94;
+const DESKTOP_SCROLL_OFFSET = 94;
+const MOBILE_SCROLL_OFFSET = 142;
+
+function getDocsScrollOffset() {
+  if (typeof window !== 'undefined' && window.innerWidth <= 899) {
+    return MOBILE_SCROLL_OFFSET;
+  }
+  return DESKTOP_SCROLL_OFFSET;
+}
 
 const CATEGORY_ICONS = {
   'getting-started': Rocket,
@@ -105,7 +115,13 @@ function Highlighted({ text, query }) {
   );
 }
 
-export default function DocsPage({ slug, onNavigate }) {
+export default function DocsPage({
+  slug,
+  onNavigate,
+  drawerOpen: controlledDrawerOpen,
+  setDrawerOpen: controlledSetDrawerOpen,
+  mobileMenuBtnRef,
+}) {
   const article = findDocArticle(slug);
   const articleIndex = article ? DOCS_ARTICLES.findIndex((a) => a.id === article.id) : -1;
   const prevArticle = articleIndex > 0 ? DOCS_ARTICLES[articleIndex - 1] : null;
@@ -116,11 +132,26 @@ export default function DocsPage({ slug, onNavigate }) {
 
   const isLandingOverview = article?.id === 'introduction';
   const showRightToc = Boolean(article && article.sections.length >= 2);
+  const reduceMotion = useReducedMotion();
 
   const [expandedCats, setExpandedCats] = useState(() =>
     Object.fromEntries(DOCS_CATEGORIES.map((c) => [c.id, true])),
   );
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [internalDrawerOpen, setInternalDrawerOpen] = useState(false);
+  const drawerOpen = controlledSetDrawerOpen ? Boolean(controlledDrawerOpen) : internalDrawerOpen;
+  const setDrawerOpen = useCallback(
+    (next) => {
+      if (controlledSetDrawerOpen) controlledSetDrawerOpen(next);
+      else setInternalDrawerOpen(next);
+    },
+    [controlledSetDrawerOpen],
+  );
+
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(max-width: 899px)').matches
+      : false,
+  );
   const [tocMobileOpen, setTocMobileOpen] = useState(false);
   const [activeHeadingId, setActiveHeadingId] = useState(article?.sections[0]?.id || null);
 
@@ -132,11 +163,44 @@ export default function DocsPage({ slug, onNavigate }) {
   const searchBoxRef = useRef(null);
   const drawerBtnRef = useRef(null);
   const wasDrawerOpenRef = useRef(false);
+  const programmaticScrollRef = useRef({ targetId: null, timer: null });
 
   const searchResults = useMemo(() => searchDocs(searchQuery, 8), [searchQuery]);
 
+  // Track mobile breakpoint (< 900px) so scroll offsets & IntersectionObserver rootMargins stay exact
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(max-width: 899px)');
+    const sync = () => setIsMobileView(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  const clearProgrammaticLock = useCallback(() => {
+    const lock = programmaticScrollRef.current;
+    if (lock.timer) {
+      window.clearTimeout(lock.timer);
+      lock.timer = null;
+    }
+    lock.targetId = null;
+  }, []);
+
+  const lockProgrammaticScroll = useCallback(
+    (sectionId) => {
+      clearProgrammaticLock();
+      programmaticScrollRef.current.targetId = sectionId;
+      programmaticScrollRef.current.timer = window.setTimeout(() => {
+        programmaticScrollRef.current.targetId = null;
+        programmaticScrollRef.current.timer = null;
+      }, 900);
+    },
+    [clearProgrammaticLock],
+  );
+
   // Synchronize active heading, drawer, and expanded group with active route
   useEffect(() => {
+    clearProgrammaticLock();
     setActiveHeadingId(article?.sections[0]?.id || null);
     setTocMobileOpen(false);
     setSearchOpen(false);
@@ -144,51 +208,132 @@ export default function DocsPage({ slug, onNavigate }) {
     if (article) {
       setExpandedCats((prev) => ({ ...prev, [article.categoryId]: true }));
     }
-  }, [article?.id]);
+  }, [article?.id, clearProgrammaticLock, setDrawerOpen]);
 
-  // Scroll cleanly to URL hash targets beneath sticky navbar
+  // Scroll cleanly to URL hash targets on load and on browser Back/Forward hash changes
   useEffect(() => {
-    if (!article || typeof window === 'undefined') return;
-    const hash = window.location.hash.replace(/^#/, '');
-    if (!hash) return;
-    const target = document.getElementById(hash);
-    if (target) {
-      const y = target.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
-      setActiveHeadingId(hash);
+    if (!article || typeof window === 'undefined') return undefined;
+
+    const scrollToCurrentHash = (behavior = 'auto') => {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (!hash) {
+        const firstId = article.sections[0]?.id || null;
+        if (firstId) setActiveHeadingId(firstId);
+        return;
+      }
+      const target = document.getElementById(hash);
+      if (target) {
+        lockProgrammaticScroll(hash);
+        const y = target.getBoundingClientRect().top + window.scrollY - getDocsScrollOffset();
+        window.scrollTo({ top: Math.max(0, y), behavior });
+        setActiveHeadingId(hash);
+      }
+    };
+
+    scrollToCurrentHash('auto');
+
+    const onHashRouteChange = () => {
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      scrollToCurrentHash(reduced ? 'auto' : 'smooth');
+    };
+
+    window.addEventListener('hashchange', onHashRouteChange);
+    window.addEventListener('popstate', onHashRouteChange);
+    return () => {
+      window.removeEventListener('hashchange', onHashRouteChange);
+      window.removeEventListener('popstate', onHashRouteChange);
+    };
+  }, [article, lockProgrammaticScroll]);
+
+  // Scroll-spy using IntersectionObserver for both desktop TOC and mobile Docs drawer
+  useEffect(() => {
+    if (!article || article.sections.length === 0 || typeof window === 'undefined') {
+      return undefined;
     }
-  }, [article?.id]);
 
-  // Scroll-spy for Right Table of Contents
-  useEffect(() => {
-    if (!article || article.sections.length === 0) return undefined;
+    const sectionIds = article.sections.map((s) => s.id);
+    const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    if (elements.length === 0) return undefined;
 
-    let rafId = 0;
-    const computeActive = () => {
-      rafId = 0;
-      const offset = 132;
-      let currentId = article.sections[0].id;
-      for (const sec of article.sections) {
-        const el = document.getElementById(sec.id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= offset) {
-          currentId = sec.id;
+    const visibleMap = new Map();
+
+    const pickActiveFromState = () => {
+      if (programmaticScrollRef.current.targetId) {
+        setActiveHeadingId(programmaticScrollRef.current.targetId);
+        return;
+      }
+
+      const y = window.scrollY || 0;
+      if (y <= 32) {
+        setActiveHeadingId(sectionIds[0]);
+        return;
+      }
+
+      const atBottom =
+        window.innerHeight + y >= document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        setActiveHeadingId(sectionIds[sectionIds.length - 1]);
+        return;
+      }
+
+      // Highest intersecting section in document order
+      for (const id of sectionIds) {
+        if (visibleMap.get(id)) {
+          setActiveHeadingId(id);
+          return;
         }
       }
-      setActiveHeadingId(currentId);
+
+      // Upward/gap fallback when scrolling quickly between sparse headings
+      const readingY = getDocsScrollOffset() + 28;
+      let fallbackId = sectionIds[0];
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= readingY) {
+          fallbackId = id;
+        }
+      }
+      setActiveHeadingId(fallbackId);
     };
 
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(computeActive);
+    const topMargin = isMobileView ? 138 : 98;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleMap.set(entry.target.id, entry.isIntersecting);
+        }
+        pickActiveFromState();
+      },
+      {
+        rootMargin: `-${topMargin}px 0px -48% 0px`,
+        threshold: [0, 0.2, 0.5, 1],
+      },
+    );
+
+    for (const el of elements) observer.observe(el);
+
+    const onScrollEnd = () => {
+      clearProgrammaticLock();
+      pickActiveFromState();
+    };
+    const onUserInterrupt = () => {
+      if (programmaticScrollRef.current.targetId) {
+        clearProgrammaticLock();
+        pickActiveFromState();
+      }
     };
 
-    computeActive();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scrollend', onScrollEnd, { passive: true });
+    window.addEventListener('wheel', onUserInterrupt, { passive: true });
+    window.addEventListener('touchmove', onUserInterrupt, { passive: true });
+
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+      window.removeEventListener('scrollend', onScrollEnd);
+      window.removeEventListener('wheel', onUserInterrupt);
+      window.removeEventListener('touchmove', onUserInterrupt);
     };
-  }, [article]);
+  }, [article, isMobileView, clearProgrammaticLock]);
 
   // Global keyboard shortcuts ('/' or Ctrl+K) + outside click close
   useEffect(() => {
@@ -223,9 +368,9 @@ export default function DocsPage({ slug, onNavigate }) {
       window.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('mousedown', onClickOutside);
     };
-  }, []);
+  }, [setDrawerOpen]);
 
-  // Lock body scroll while mobile drawer is open and restore focus on close
+  // Lock body scroll while mobile drawer is open and restore focus to active toggle button on close
   useEffect(() => {
     if (drawerOpen) {
       wasDrawerOpenRef.current = true;
@@ -243,10 +388,14 @@ export default function DocsPage({ slug, onNavigate }) {
 
     if (wasDrawerOpenRef.current) {
       wasDrawerOpenRef.current = false;
-      drawerBtnRef.current?.focus();
+      const returnTarget =
+        (typeof window !== 'undefined' && window.innerWidth <= 899
+          ? mobileMenuBtnRef?.current
+          : null) || drawerBtnRef.current;
+      returnTarget?.focus();
     }
     return undefined;
-  }, [drawerOpen]);
+  }, [drawerOpen, mobileMenuBtnRef, setDrawerOpen]);
 
   useEffect(() => {
     setActiveResultIdx(0);
@@ -264,10 +413,11 @@ export default function DocsPage({ slug, onNavigate }) {
     setSearchOpen(false);
     onNavigate(to, { preserveScrollOnHash: Boolean(sectionId) });
     if (sectionId) {
+      lockProgrammaticScroll(sectionId);
       window.setTimeout(() => {
         const el = document.getElementById(sectionId);
         if (el) {
-          const y = el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+          const y = el.getBoundingClientRect().top + window.scrollY - getDocsScrollOffset();
           window.scrollTo({ top: Math.max(0, y), behavior: scrollBehavior() });
           setActiveHeadingId(sectionId);
         }
@@ -278,13 +428,16 @@ export default function DocsPage({ slug, onNavigate }) {
   const handleAnchorClick = (e, sectionId) => {
     e.preventDefault();
     setTocMobileOpen(false);
+    setDrawerOpen(false);
     const el = document.getElementById(sectionId);
     if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+      lockProgrammaticScroll(sectionId);
+      const y = el.getBoundingClientRect().top + window.scrollY - getDocsScrollOffset();
       window.scrollTo({ top: Math.max(0, y), behavior: scrollBehavior() });
       setActiveHeadingId(sectionId);
-      if (window.history?.replaceState && article) {
-        window.history.replaceState(null, '', `/docs/${article.id}#${sectionId}`);
+      const nextUrl = `/docs/${article.id}#${sectionId}`;
+      if (window.history?.pushState && article && window.location.hash !== `#${sectionId}`) {
+        window.history.pushState(null, '', nextUrl);
       }
     }
   };
@@ -365,6 +518,28 @@ export default function DocsPage({ slug, onNavigate }) {
                       >
                         <span>{item.shortTitle}</span>
                       </a>
+
+                      {idPrefix === 'mobile' && isCurrent && item.sections.length > 0 && (
+                        <ul className="doc-subnav-list" aria-label={`${item.shortTitle} sections`}>
+                          {item.sections.map((sec) => {
+                            const isActiveSec = activeHeadingId === sec.id;
+                            return (
+                              <li key={sec.id}>
+                                <a
+                                  href={`/docs/${item.id}#${sec.id}`}
+                                  className={`doc-subnav-link ${isActiveSec ? 'is-active' : ''}`}
+                                  tabIndex={isExpanded ? 0 : -1}
+                                  aria-current={isActiveSec ? 'location' : undefined}
+                                  onClick={(e) => handleAnchorClick(e, sec.id)}
+                                >
+                                  <span className="doc-subnav-indicator" aria-hidden="true" />
+                                  <span>{sec.heading}</span>
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
                     </li>
                   );
                 })}
@@ -387,39 +562,59 @@ export default function DocsPage({ slug, onNavigate }) {
             </div>
           </aside>
 
-          {/* Mobile & Tablet Navigation Drawer */}
-          {drawerOpen && (
-            <>
-              <div
-                className="doc-drawer-scrim"
-                aria-hidden="true"
-                onClick={() => setDrawerOpen(false)}
-              />
-              <div
-                id="doc-mobile-sidebar"
-                className="doc-mobile-drawer"
-                role="dialog"
-                aria-modal="true"
-                aria-label="Documentation navigation menu"
-              >
-                <div className="doc-mobile-drawer-head">
-                  <div>
-                    <strong>Deryxen Docs</strong>
-                    <span className="doc-drawer-sub">Guides &amp; Reference</span>
+          {/* Mobile & Tablet Animated Navigation Drawer */}
+          <AnimatePresence>
+            {drawerOpen && (
+              <>
+                <motion.div
+                  key="doc-drawer-scrim"
+                  className="doc-drawer-scrim"
+                  aria-hidden="true"
+                  initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  onClick={() => setDrawerOpen(false)}
+                />
+                <motion.div
+                  key="doc-mobile-sidebar"
+                  id="doc-mobile-sidebar"
+                  className="doc-mobile-drawer"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Documentation navigation menu"
+                  initial={
+                    reduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, x: -16, scale: 0.985 }
+                  }
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={
+                    reduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: -14, scale: 0.985 }
+                  }
+                  transition={{ duration: 0.22, ease: AUTH_EASE }}
+                >
+                  <div className="doc-mobile-drawer-head">
+                    <div>
+                      <strong>Deryxen Docs</strong>
+                      <span className="doc-drawer-sub">Guides &amp; Reference</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="doc-drawer-close"
+                      aria-label="Close documentation menu"
+                      onClick={() => setDrawerOpen(false)}
+                    >
+                      <X size={16} aria-hidden="true" />
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    className="doc-drawer-close"
-                    aria-label="Close documentation menu"
-                    onClick={() => setDrawerOpen(false)}
-                  >
-                    <X size={16} aria-hidden="true" />
-                  </button>
-                </div>
-                {renderSidebarTree('mobile')}
-              </div>
-            </>
-          )}
+                  {renderSidebarTree('mobile')}
+                </motion.div>
+              </>
+            )}
+          </AnimatePresence>
 
           {/* Main Workspace: Slim Utility Bar + Reading Content */}
           <div className="doc-main-col">
