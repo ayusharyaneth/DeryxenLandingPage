@@ -468,10 +468,6 @@ export default function DocsPage({ slug, onNavigate }) {
     </nav>
   );
 
-  const relatedArticles = (article?.relatedIds || [])
-    .map((id) => findDocArticle(id))
-    .filter(Boolean);
-
   return (
     <div className="doc-shell-page">
       <div className="container doc-container">
@@ -863,38 +859,6 @@ export default function DocsPage({ slug, onNavigate }) {
                       </section>
                     ))}
                   </div>
-
-                  {/* Related Guides */}
-                  {relatedArticles.length > 0 && (
-                    <div className="doc-related">
-                      <span className="doc-related-label">Related guides</span>
-                      <div className="doc-related-links">
-                        {relatedArticles.map((rel) => (
-                          <a
-                            key={rel.id}
-                            href={`/docs/${rel.id}`}
-                            className="doc-related-pill"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              navigateArticle(rel.id);
-                            }}
-                          >
-                            <span>{rel.shortTitle}</span>
-                            <ArrowRight size={13} aria-hidden="true" />
-                          </a>
-                        ))}
-                        <a
-                          href={DOCS_EXTERNAL_LINKS.repository}
-                          className="doc-related-pill"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>View Source on GitHub</span>
-                          <ArrowUpRight size={13} aria-hidden="true" />
-                        </a>
-                      </div>
-                    </div>
-                  )}
 
                   {/* Previous / Next Pagination */}
                   <nav className="doc-pager" aria-label="Article pagination">
