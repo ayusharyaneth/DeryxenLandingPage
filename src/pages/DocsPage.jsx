@@ -477,7 +477,6 @@ export default function DocsPage({ slug, onNavigate }) {
             <div className="doc-sidebar-sticky">
               <div className="doc-sidebar-head">
                 <span className="doc-sidebar-kicker">Deryxen Docs</span>
-                <span className="doc-sidebar-ver">v0.1.0</span>
               </div>
               {renderSidebarTree('desktop')}
             </div>
