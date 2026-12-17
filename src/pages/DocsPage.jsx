@@ -6,10 +6,8 @@ import {
   ArrowRight,
   ArrowUp,
   BookOpen,
-  Check,
   ChevronDown,
   Compass,
-  Copy,
   Dock,
   Download,
   Home,
@@ -30,7 +28,6 @@ import {
   DOCS_CATEGORIES,
   findDocArticle,
 } from '../data/docsData';
-import { copyPlainText } from '../utils/clipboard';
 import { highlightMatches, searchDocs } from '../utils/docsSearch';
 
 const SCROLL_OFFSET = 94;
@@ -92,37 +89,6 @@ function statusBadgeClass(status) {
   return 'is-planned-pill';
 }
 
-function formatArticleMarkdown(article) {
-  if (!article) return '';
-  const lines = [`# ${article.title}`, '', article.description, ''];
-  for (const sec of article.sections) {
-    lines.push(`## ${sec.heading}`, '');
-    if (sec.paragraphs) {
-      lines.push(...sec.paragraphs.map((p) => `${p}\n`));
-    }
-    if (sec.callout) {
-      lines.push(`> **${sec.callout.title}**: ${sec.callout.body}`, '');
-    }
-    if (sec.list) {
-      lines.push(...sec.list.map((item) => `- ${item}`), '');
-    }
-    if (sec.table) {
-      lines.push(`| ${sec.table.headers.join(' | ')} |`);
-      lines.push(`| ${sec.table.headers.map(() => '---').join(' | ')} |`);
-      for (const row of sec.table.rows) {
-        lines.push(`| ${row.join(' | ')} |`);
-      }
-      lines.push('');
-    }
-    if (sec.codeBlock) {
-      lines.push(`\`\`\`${sec.codeBlock.language || ''}`);
-      lines.push(sec.codeBlock.code);
-      lines.push('```', '');
-    }
-  }
-  return lines.join('\n').trim();
-}
-
 function Highlighted({ text, query }) {
   const segments = highlightMatches(text, query);
   return (
@@ -158,7 +124,6 @@ export default function DocsPage({ slug, onNavigate }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [tocMobileOpen, setTocMobileOpen] = useState(false);
   const [activeHeadingId, setActiveHeadingId] = useState(article?.sections[0]?.id || null);
-  const [pageCopied, setPageCopied] = useState(false);
 
   // Search state
   const [searchQuery, setSearchQuery] = useState('');
@@ -168,7 +133,6 @@ export default function DocsPage({ slug, onNavigate }) {
   const searchBoxRef = useRef(null);
   const drawerBtnRef = useRef(null);
   const wasDrawerOpenRef = useRef(false);
-  const pageCopyTimerRef = useRef(null);
 
   const searchResults = useMemo(() => searchDocs(searchQuery, 8), [searchQuery]);
 
@@ -178,17 +142,10 @@ export default function DocsPage({ slug, onNavigate }) {
     setTocMobileOpen(false);
     setSearchOpen(false);
     setDrawerOpen(false);
-    setPageCopied(false);
     if (article) {
       setExpandedCats((prev) => ({ ...prev, [article.categoryId]: true }));
     }
   }, [article?.id]);
-
-  useEffect(() => {
-    return () => {
-      if (pageCopyTimerRef.current) window.clearTimeout(pageCopyTimerRef.current);
-    };
-  }, []);
 
   // Scroll cleanly to URL hash targets beneath sticky navbar
   useEffect(() => {
@@ -330,18 +287,6 @@ export default function DocsPage({ slug, onNavigate }) {
       if (window.history?.replaceState && article) {
         window.history.replaceState(null, '', `/docs/${article.id}#${sectionId}`);
       }
-    }
-  };
-
-  const handleCopyPage = async () => {
-    const ok = await copyPlainText(formatArticleMarkdown(article));
-    if (ok) {
-      setPageCopied(true);
-      if (pageCopyTimerRef.current) window.clearTimeout(pageCopyTimerRef.current);
-      pageCopyTimerRef.current = window.setTimeout(() => {
-        setPageCopied(false);
-        pageCopyTimerRef.current = null;
-      }, 2000);
     }
   };
 
@@ -633,27 +578,11 @@ export default function DocsPage({ slug, onNavigate }) {
               ) : (
                 <div className="doc-article-reader">
                   <header className="doc-article-header">
-                    <div className="doc-article-header-top">
-                      <div className="doc-article-meta-row">
-                        <span className="doc-article-cat">{article.categoryLabel}</span>
-                        <span className={`ff-status-tag ${statusBadgeClass(article.status)}`}>
-                          {article.status}
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        className={`doc-copy-page-btn ${pageCopied ? 'is-copied' : ''}`}
-                        onClick={handleCopyPage}
-                        aria-live="polite"
-                      >
-                        {pageCopied ? (
-                          <Check size={13} aria-hidden="true" />
-                        ) : (
-                          <Copy size={13} aria-hidden="true" />
-                        )}
-                        <span>{pageCopied ? 'Copied page' : 'Copy page'}</span>
-                      </button>
+                    <div className="doc-article-meta-row">
+                      <span className="doc-article-cat">{article.categoryLabel}</span>
+                      <span className={`ff-status-tag ${statusBadgeClass(article.status)}`}>
+                        {article.status}
+                      </span>
                     </div>
 
                     <h1 className="doc-article-title">{article.title}</h1>

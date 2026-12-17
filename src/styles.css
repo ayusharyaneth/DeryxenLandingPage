@@ -4211,43 +4211,6 @@ svg {
   border-bottom: 1px solid var(--border);
 }
 
-.doc-article-header-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-}
-
-.doc-copy-page-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: 7px;
-  background: var(--surface);
-  color: var(--text-2);
-  font-size: 0.75rem;
-  font-weight: 520;
-  cursor: pointer;
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease,
-    background-color var(--dur-fast) ease;
-}
-
-.doc-copy-page-btn:hover {
-  border-color: var(--accent-border);
-  color: var(--ink);
-  background: var(--surface-alt);
-}
-
-.doc-copy-page-btn.is-copied {
-  border-color: var(--ready-ink);
-  background: var(--ready-bg);
-  color: var(--ready-ink);
-}
-
 .doc-hub-directory {
   margin-top: 22px;
 }
