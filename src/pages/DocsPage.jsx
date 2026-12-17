@@ -4,7 +4,6 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  ArrowUp,
   BookOpen,
   ChevronDown,
   Compass,
@@ -792,15 +791,6 @@ export default function DocsPage({ slug, onNavigate }) {
                     );
                   })}
                 </ul>
-
-                <button
-                  type="button"
-                  className="doc-toc-top"
-                  onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
-                >
-                  <ArrowUp size={12} aria-hidden="true" />
-                  <span>Back to top</span>
-                </button>
               </div>
             </aside>
           )}

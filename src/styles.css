@@ -4745,24 +4745,6 @@ svg {
   color: #ffffff;
 }
 
-.doc-toc-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 14px;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-3);
-  font-size: 0.76rem;
-  cursor: pointer;
-  transition: color var(--dur-fast) ease;
-}
-
-.doc-toc-top:hover {
-  color: var(--ink);
-}
-
 /* --- Mobile Drawer --- */
 
 .doc-drawer-scrim {
