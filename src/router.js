@@ -21,6 +21,17 @@ export function parseRoute(pathname) {
     const slug = path.slice('/docs/'.length).split('/')[0];
     return { view: 'docs', path: `/docs/${slug}`, slug: slug || 'introduction' };
   }
+  if (path === '/changelog') {
+    return { view: 'changelog', path: '/changelog', slug: null };
+  }
+  if (path.startsWith('/changelog/')) {
+    const slug = path.slice('/changelog/'.length).split('/')[0];
+    return {
+      view: 'changelog',
+      path: slug ? `/changelog/${slug}` : '/changelog',
+      slug: slug || null,
+    };
+  }
   return { view: 'home', path: '/' };
 }
 

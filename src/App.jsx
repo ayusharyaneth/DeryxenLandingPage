@@ -10,6 +10,7 @@ import Hero from './components/Hero';
 import MobileBottomNav from './components/MobileBottomNav';
 import { findDocArticle } from './data/docsData';
 import AboutPage from './pages/AboutPage';
+import ChangelogPage from './pages/ChangelogPage';
 import DocsPage from './pages/DocsPage';
 import { applyRouteMetadata, normalizePathname, parseRoute } from './router';
 
@@ -85,6 +86,16 @@ export default function App() {
         description:
           article?.description ||
           'Guides, Windows 11 system requirements, Config v2 schema, and troubleshooting for Deryxen.',
+        canonicalPath: route.path,
+      });
+      return;
+    }
+
+    if (route.view === 'changelog') {
+      applyRouteMetadata({
+        title: "What's new in Deryxen — Changelog",
+        description:
+          'Follow the latest improvements, features, refinements, and releases as Deryxen evolves.',
         canonicalPath: route.path,
       });
       return;
@@ -192,6 +203,7 @@ export default function App() {
 
       <main id="main">
         {route.view === 'about' && <AboutPage onNavigate={navigate} />}
+        {route.view === 'changelog' && <ChangelogPage slug={route.slug} onNavigate={navigate} />}
         {route.view === 'docs' && (
           <DocsPage
             slug={route.slug}
