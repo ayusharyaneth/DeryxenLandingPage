@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
+  ArrowRight,
   ArrowUp,
   BookOpen,
   ChevronUp,
@@ -10,8 +11,21 @@ import {
   Info,
   Layers,
   Moon,
+  Search,
   Sun,
+  X,
 } from 'lucide-react';
+import { AUTH_EASE } from './MotionPrimitives';
+import { highlightMatches, searchDocs } from '../utils/docsSearch';
+
+const QUICK_SEARCH_SHORTCUTS = [
+  { id: 'getting-started', title: 'Getting Started', subtitle: 'Windows 11 requirements & first launch' },
+  { id: 'application-dock', title: 'Application Dock', subtitle: 'Pinned launchers, shell folders & AppBar' },
+  { id: 'desktop-widgets', title: 'Desktop Widgets', subtitle: 'Lazy Clock modules & planned surfaces' },
+  { id: 'system-insights', title: 'System Insights', subtitle: 'CPU, memory & network meters' },
+  { id: 'settings-and-preferences', title: 'Settings & Preferences', subtitle: '9-tab live configuration workspace' },
+  { id: 'technical-reference', title: 'Technical Reference', subtitle: 'Cargo workspace & Config v2 schema' },
+];
 
 const MOBILE_NAV_ITEMS = [
   { id: 'home', href: '/', label: 'Home', icon: Home },
@@ -290,7 +304,31 @@ function buildLiquidNeckGeometry({
   };
 }
 
-export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigate }) {
+function Highlighted({ text, query }) {
+  const segments = highlightMatches(text, query);
+  return (
+    <>
+      {segments.map((seg, i) =>
+        seg.match ? (
+          <mark key={i} className="doc-search-mark">
+            {seg.text}
+          </mark>
+        ) : (
+          <Fragment key={i}>{seg.text}</Fragment>
+        ),
+      )}
+    </>
+  );
+}
+
+export default function MobileBottomNav({
+  theme,
+  onToggleTheme,
+  route,
+  onNavigate,
+  docsDrawerOpen = false,
+  onCloseDocsDrawer,
+}) {
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(max-width: 899px)').matches
@@ -298,6 +336,9 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
   );
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeResultIdx, setActiveResultIdx] = useState(0);
   const [activeId, setActiveId] = useState(() => {
     if (route?.view === 'about') return 'about';
     if (route?.view === 'docs') return 'docs';
@@ -312,6 +353,9 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
   const progressBarRef = useRef(null);
   const pillRef = useRef(null);
   const triggerRef = useRef(null);
+  const searchTriggerRef = useRef(null);
+  const searchInputRef = useRef(null);
+  const wasSearchOpenRef = useRef(false);
   const panelRef = useRef(null);
   const stageRef = useRef(null);
   const clipPathRef = useRef(null);
@@ -319,6 +363,8 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
   const rimPathRef = useRef(null);
   const focusMenuOnOpenRef = useRef(false);
   const itemRefs = useRef([]);
+
+  const searchResults = useMemo(() => searchDocs(searchQuery, 8), [searchQuery]);
 
   const physicsRef = useRef({
     open: { x: 0, v: 0 },
@@ -336,7 +382,9 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
 
   const currentView = route?.view || 'home';
   const isDark = theme === 'dark';
+  const isDocsView = currentView === 'docs';
   const isOpen = isMobile && open;
+  const isDocsSearchOpen = isMobile && isDocsView && searchOpen;
   const showMenuStage = isMobile && (isOpen || (closing && !reduceMotion));
 
   const closeMenu = useCallback(() => {
@@ -345,6 +393,10 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
     }
     setOpen(false);
   }, [isOpen, reduceMotion]);
+
+  const closeSearch = useCallback(() => {
+    setSearchOpen(false);
+  }, []);
 
   // Match Header.jsx mobile cutoff (< 900px) cleanly
   useEffect(() => {
@@ -355,6 +407,7 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
       if (!mq.matches) {
         setClosing(false);
         setOpen(false);
+        setSearchOpen(false);
       }
     };
     sync();
@@ -362,11 +415,78 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Close menu drawer when navigating routes cleanly
+  // Close overlays cleanly when switching top-level views
   useEffect(() => {
     setClosing(false);
     setOpen(false);
-  }, [currentView, route?.slug]);
+    if (!isDocsView) setSearchOpen(false);
+  }, [isDocsView, route?.slug]);
+
+  // Keep mobile Docs search overlay & Docs sidebar drawer mutually exclusive
+  useEffect(() => {
+    if (docsDrawerOpen) {
+      setSearchOpen(false);
+      closeMenu();
+    }
+  }, [docsDrawerOpen, closeMenu]);
+
+  // Lock background scroll, autofocus input, bind Escape & restore focus for mobile Docs search
+  useEffect(() => {
+    if (isDocsSearchOpen) {
+      wasSearchOpenRef.current = true;
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const raf = window.requestAnimationFrame(() => {
+        searchInputRef.current?.focus();
+      });
+      const onKey = (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeSearch();
+        }
+      };
+      window.addEventListener('keydown', onKey);
+      return () => {
+        window.cancelAnimationFrame(raf);
+        document.body.style.overflow = prevOverflow;
+        window.removeEventListener('keydown', onKey);
+      };
+    }
+
+    if (wasSearchOpenRef.current) {
+      wasSearchOpenRef.current = false;
+      searchTriggerRef.current?.focus({ preventScroll: true });
+    }
+    return undefined;
+  }, [isDocsSearchOpen, closeSearch]);
+
+  // Mobile keyboard shortcuts ('/' or Ctrl+K) open bottom-dock Docs search on /docs
+  useEffect(() => {
+    if (!isMobile || !isDocsView) return undefined;
+    const onShortcut = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        closeMenu();
+        onCloseDocsDrawer?.();
+        setSearchOpen(true);
+      } else if (
+        e.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        e.preventDefault();
+        closeMenu();
+        onCloseDocsDrawer?.();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onShortcut);
+    return () => window.removeEventListener('keydown', onShortcut);
+  }, [isMobile, isDocsView, closeMenu, onCloseDocsDrawer]);
+
+  useEffect(() => {
+    setActiveResultIdx(0);
+  }, [searchQuery]);
 
   // Synchronize active section/route + continuous SVG scroll-progress ring
   useEffect(() => {
@@ -774,11 +894,61 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
       closeMenu();
       return;
     }
+    closeSearch();
+    onCloseDocsDrawer?.();
     if (e?.detail === 0) {
       focusMenuOnOpenRef.current = true;
     }
     setClosing(false);
     setOpen(true);
+  };
+
+  const handleToggleSearch = () => {
+    if (isDocsSearchOpen) {
+      closeSearch();
+      return;
+    }
+    closeMenu();
+    onCloseDocsDrawer?.();
+    setSearchOpen(true);
+  };
+
+  const handleSelectSearchTarget = (articleId, sectionId = null) => {
+    closeSearch();
+    const to = `/docs/${articleId}${sectionId ? `#${sectionId}` : ''}`;
+    onNavigate?.(to, { preserveScrollOnHash: Boolean(sectionId) });
+    if (sectionId) {
+      window.setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - 94;
+          window.scrollTo({
+            top: Math.max(0, y),
+            behavior: reduceMotion ? 'auto' : 'smooth',
+          });
+        }
+      }, 45);
+    }
+  };
+
+  const handleSearchKeyDown = (e) => {
+    const trimmed = searchQuery.trim();
+    const listLen = trimmed ? searchResults.length : QUICK_SEARCH_SHORTCUTS.length;
+    if (e.key === 'ArrowDown' && listLen > 0) {
+      e.preventDefault();
+      setActiveResultIdx((prev) => (prev + 1) % listLen);
+    } else if (e.key === 'ArrowUp' && listLen > 0) {
+      e.preventDefault();
+      setActiveResultIdx((prev) => (prev - 1 + listLen) % listLen);
+    } else if (e.key === 'Enter' && listLen > 0) {
+      e.preventDefault();
+      if (trimmed && searchResults[activeResultIdx]) {
+        const r = searchResults[activeResultIdx];
+        handleSelectSearchTarget(r.articleId, r.sectionId);
+      } else if (!trimmed && QUICK_SEARCH_SHORTCUTS[activeResultIdx]) {
+        handleSelectSearchTarget(QUICK_SEARCH_SHORTCUTS[activeResultIdx].id);
+      }
+    }
   };
 
   const handleSelectItem = (e, item) => {
@@ -851,11 +1021,14 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
 
   const handleScrollTop = () => {
     closeMenu();
+    closeSearch();
     window.scrollTo({
       top: 0,
       behavior: reduceMotion ? 'auto' : 'smooth',
     });
   };
+
+  const trimmedQuery = searchQuery.trim();
 
   return (
     <>
@@ -871,6 +1044,149 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
             transition={{ duration: 0.2 }}
             onClick={closeMenu}
           />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {isDocsSearchOpen && (
+          <>
+            <motion.div
+              key="mobile-docs-search-backdrop"
+              className="mobile-docs-search-backdrop"
+              aria-hidden="true"
+              initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={closeSearch}
+            />
+            <motion.div
+              key="mobile-docs-search-dialog"
+              id="mobile-docs-search-dialog"
+              className="mobile-docs-search-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Search documentation"
+              initial={
+                reduceMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.97 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.975 }
+              }
+              transition={{ duration: 0.22, ease: AUTH_EASE }}
+            >
+              <div className="mobile-docs-search-head">
+                <Search size={16} strokeWidth={1.9} className="mobile-docs-search-ico" aria-hidden="true" />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  className="mobile-docs-search-input"
+                  value={searchQuery}
+                  placeholder="Search documentation…"
+                  aria-label="Search documentation"
+                  aria-controls="mobile-docs-search-listbox"
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={handleSearchKeyDown}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="mobile-docs-search-clear"
+                    aria-label="Clear search query"
+                    onClick={() => {
+                      setSearchQuery('');
+                      searchInputRef.current?.focus();
+                    }}
+                  >
+                    <X size={14} aria-hidden="true" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="mobile-docs-search-close"
+                  aria-label="Close documentation search"
+                  onClick={closeSearch}
+                >
+                  <X size={15} aria-hidden="true" />
+                </button>
+              </div>
+
+              <div
+                id="mobile-docs-search-listbox"
+                className="mobile-docs-search-body"
+                role="listbox"
+                aria-label="Documentation search results"
+              >
+                {!trimmedQuery ? (
+                  <div className="mobile-docs-search-group">
+                    <span className="mobile-docs-search-section-label">Quick Guides</span>
+                    {QUICK_SEARCH_SHORTCUTS.map((item, idx) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="option"
+                        aria-selected={idx === activeResultIdx}
+                        className={`mobile-docs-search-item${
+                          idx === activeResultIdx ? ' is-selected' : ''
+                        }`}
+                        onMouseEnter={() => setActiveResultIdx(idx)}
+                        onClick={() => handleSelectSearchTarget(item.id)}
+                      >
+                        <div className="mobile-docs-search-item-copy">
+                          <strong>{item.title}</strong>
+                          <span>{item.subtitle}</span>
+                        </div>
+                        <ArrowRight size={14} strokeWidth={1.85} aria-hidden="true" />
+                      </button>
+                    ))}
+                  </div>
+                ) : searchResults.length > 0 ? (
+                  searchResults.map((res, idx) => (
+                    <button
+                      key={res.id}
+                      type="button"
+                      role="option"
+                      aria-selected={idx === activeResultIdx}
+                      className={`mobile-docs-search-item${
+                        idx === activeResultIdx ? ' is-selected' : ''
+                      }`}
+                      onMouseEnter={() => setActiveResultIdx(idx)}
+                      onClick={() => handleSelectSearchTarget(res.articleId, res.sectionId)}
+                    >
+                      <div className="mobile-docs-search-item-copy">
+                        <div className="mobile-docs-search-item-top">
+                          <strong>
+                            <Highlighted text={res.title} query={searchQuery} />
+                          </strong>
+                          <span className="mobile-docs-search-item-cat">{res.subtitle}</span>
+                        </div>
+                        <p>
+                          <Highlighted text={res.snippet} query={searchQuery} />
+                        </p>
+                      </div>
+                    </button>
+                  ))
+                ) : (
+                  <div className="mobile-docs-search-empty">
+                    <strong>No matching articles for “{searchQuery}”</strong>
+                    <p>
+                      Try searching for dock, widgets, telemetry, config, shortcuts, or Windows 11.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div className="mobile-docs-search-foot">
+                <span>
+                  {trimmedQuery
+                    ? `${searchResults.length} match${searchResults.length === 1 ? '' : 'es'}`
+                    : 'Type to search guides, settings, & architecture'}
+                </span>
+                <span className="mobile-docs-search-hint">Esc to close</span>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
 
@@ -1008,6 +1324,23 @@ export default function MobileBottomNav({ theme, onToggleTheme, route, onNavigat
               </button>
             </div>
           </div>
+
+          {isDocsView && (
+            <button
+              ref={searchTriggerRef}
+              type="button"
+              className={`mobile-dock-btn mobile-dock-search${
+                isDocsSearchOpen ? ' is-active' : ''
+              }`}
+              aria-label="Search documentation"
+              title="Search documentation"
+              aria-expanded={isDocsSearchOpen}
+              aria-controls="mobile-docs-search-dialog"
+              onClick={handleToggleSearch}
+            >
+              <Search size={15} strokeWidth={1.9} aria-hidden="true" />
+            </button>
+          )}
 
           <button
             type="button"
