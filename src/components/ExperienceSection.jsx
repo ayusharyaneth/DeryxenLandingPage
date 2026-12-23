@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { STORY_STEPS } from '../data/deryxen';
-import DockStage from './DockStage';
+import { EXPERIENCE_WORKFLOWS } from '../data/deryxen';
 import MobileExperienceView from './MobileExperienceView';
-import StudioWorkbench from './StudioWorkbench';
 import { AUTH_EASE, SectionReveal } from './MotionPrimitives';
 
 const MOBILE_EXPERIENCE_QUERY = '(max-width: 767px)';
@@ -37,10 +35,13 @@ export default function ExperienceSection() {
   const reduceMotion = useReducedMotion();
   const isMobile = useIsMobileExperience();
 
-  const currentStep = STORY_STEPS[activeStepIdx] || STORY_STEPS[0];
+  const currentStep = EXPERIENCE_WORKFLOWS[activeStepIdx] || EXPERIENCE_WORKFLOWS[0];
+  const ActiveIcon = currentStep.icon;
 
   const handleStepChange = (delta) => {
-    setActiveStepIdx((prev) => (prev + delta + STORY_STEPS.length) % STORY_STEPS.length);
+    setActiveStepIdx(
+      (prev) => (prev + delta + EXPERIENCE_WORKFLOWS.length) % EXPERIENCE_WORKFLOWS.length,
+    );
   };
 
   return (
@@ -56,35 +57,24 @@ export default function ExperienceSection() {
             <div className="ff-section-pad ff-exp-pad">
               <SectionReveal className="ff-split-header">
                 <div>
-                  <span className="ff-eyebrow">Desktop Experience</span>
+                  <span className="ff-eyebrow">System Maintenance Experience</span>
                   <h2 id="experience-heading" className="ff-section-title">
-                    Designed for Windows workflows—and shaped around your setup
+                    Built for clear, direct system upkeep on Windows 11
                   </h2>
                 </div>
                 <p className="ff-section-lead">
-                  Explore how Deryxen launches apps, surfaces lazy inline telemetry, and places
-                  docks across monitor edges, then customize every visual token interactively.
+                  Switch between Deryxen&apos;s two core tools to see how Memory Optimizer and Drive
+                  Cleaner organize everyday maintenance into focused, predictable steps.
                 </p>
               </SectionReveal>
 
-              {/* Part 01: Core Desktop Workflow Showcase */}
               <div className="ff-exp-part">
-                <div className="ff-exp-part-head">
-                  <span className="ff-exp-part-num">01</span>
-                  <div className="ff-exp-part-copy">
-                    <h3 className="ff-exp-part-title">Workflow Walkthrough</h3>
-                    <p className="ff-exp-part-sub">
-                      Inspect task enumeration, on-demand telemetry polling, and reserved appbar space.
-                    </p>
-                  </div>
-                </div>
-
                 <div
                   className="ff-exp-tabs"
                   role="tablist"
-                  aria-label="Deryxen desktop experience workflows"
+                  aria-label="Deryxen core maintenance tools"
                 >
-                  {STORY_STEPS.map((step, index) => {
+                  {EXPERIENCE_WORKFLOWS.map((step, index) => {
                     const active = index === activeStepIdx;
                     return (
                       <button
@@ -111,15 +101,40 @@ export default function ExperienceSection() {
                 </div>
 
                 <div className="ff-exp-workbench">
-                  <div className="ff-exp-stage-pane">
-                    <DockStage
-                      edge={currentStep.edge}
-                      effect={currentStep.effect}
-                      showModules={currentStep.showModules}
-                      showSettingsOverlay={currentStep.showSettingsOverlay}
-                      activeSettingTab="Appearance"
-                      caption={`${currentStep.num} · ${currentStep.meta}`}
-                    />
+                  <div className="ff-exp-flow-pane">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={currentStep.id}
+                        className="ff-exp-flow-card"
+                        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                        transition={{ duration: 0.2, ease: AUTH_EASE }}
+                      >
+                        <div className="ff-exp-flow-head">
+                          <span className="ff-cap-duo-icon" aria-hidden="true">
+                            <ActiveIcon size={17} strokeWidth={1.75} />
+                          </span>
+                          <div>
+                            <span className="ff-exp-flow-kicker">{currentStep.meta}</span>
+                            <h3 className="ff-exp-flow-name">{currentStep.tabLabel} Workflow</h3>
+                          </div>
+                          <span className="ff-status-tag is-ready">Available</span>
+                        </div>
+
+                        <ol className="ff-exp-flow-steps">
+                          {currentStep.stages.map((stage) => (
+                            <li key={stage.step} className="ff-exp-flow-step">
+                              <span className="ff-exp-flow-step-num">{stage.step}</span>
+                              <div>
+                                <strong>{stage.label}</strong>
+                                <p>{stage.detail}</p>
+                              </div>
+                            </li>
+                          ))}
+                        </ol>
+                      </motion.div>
+                    </AnimatePresence>
                   </div>
 
                   <div className="ff-exp-spec-pane">
@@ -133,7 +148,7 @@ export default function ExperienceSection() {
                         transition={{ duration: 0.2, ease: AUTH_EASE }}
                       >
                         <span className="ff-exp-spec-kicker">
-                          {currentStep.num} / 0{STORY_STEPS.length} · {currentStep.meta}
+                          {currentStep.num} / 0{EXPERIENCE_WORKFLOWS.length} · {currentStep.meta}
                         </span>
                         <h4 className="ff-exp-spec-title">{currentStep.title}</h4>
                         <p className="ff-exp-spec-copy">{currentStep.summary}</p>
@@ -151,13 +166,13 @@ export default function ExperienceSection() {
 
                     <div className="ff-exp-pager">
                       <span className="ff-exp-pager-count">
-                        Workflow {currentStep.num} of 0{STORY_STEPS.length}
+                        Tool {currentStep.num} of 0{EXPERIENCE_WORKFLOWS.length}
                       </span>
                       <div className="ff-exp-pager-btns">
                         <button
                           type="button"
                           className="ff-exp-arrow-btn"
-                          aria-label="Previous workflow"
+                          aria-label="Previous tool"
                           onClick={() => handleStepChange(-1)}
                         >
                           <ChevronLeft size={16} aria-hidden="true" />
@@ -165,7 +180,7 @@ export default function ExperienceSection() {
                         <button
                           type="button"
                           className="ff-exp-arrow-btn"
-                          aria-label="Next workflow"
+                          aria-label="Next tool"
                           onClick={() => handleStepChange(1)}
                         >
                           <ChevronRight size={16} aria-hidden="true" />
@@ -174,22 +189,6 @@ export default function ExperienceSection() {
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Part 02: Interactive Dock & Token Studio */}
-              <div className="ff-exp-part ff-exp-part-studio">
-                <div className="ff-exp-part-head">
-                  <span className="ff-exp-part-num">02</span>
-                  <div className="ff-exp-part-copy">
-                    <h3 className="ff-exp-part-title">Interactive Customization Studio</h3>
-                    <p className="ff-exp-part-sub">
-                      Tune dock edges, hover transforms, --accent hex presets, opacity sliders, and
-                      inspect the 9-tab Settings shell live.
-                    </p>
-                  </div>
-                </div>
-
-                <StudioWorkbench />
               </div>
             </div>
           )}

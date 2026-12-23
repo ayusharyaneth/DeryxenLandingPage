@@ -104,7 +104,7 @@ export default function App() {
     applyRouteMetadata({
       title: 'Deryxen — Shape your desktop. Your way.',
       description:
-        'Deryxen — Shape your desktop. Your way. A Windows 11 desktop customization project built with Rust and Tauri 2.',
+        'Deryxen — Shape your desktop. Your way. A Windows 11 system optimization and maintenance application featuring Memory Optimizer and Drive Cleaner.',
       canonicalPath: '/',
     });
   }, [route]);

@@ -30,10 +30,19 @@ export default function Hero() {
           <div className="ff-sky-grid" aria-hidden="true" />
 
           <div className="ff-hero-copy">
+            <motion.p
+              className="ff-hero-tagline"
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, ease: AUTH_EASE }}
+            >
+              Shape your desktop. Your way.
+            </motion.p>
+
             <h1 className="ff-hero-title">
-              <MaskedLine delay={0}>Shape your desktop.</MaskedLine>
+              <MaskedLine delay={0}>Keep your Windows</MaskedLine>
               <MaskedLine delay={0.06} className="ff-title-accent">
-                Your way.
+                system optimized.
               </MaskedLine>
             </h1>
 
@@ -43,8 +52,8 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.42, delay: 0.1, ease: AUTH_EASE }}
             >
-              A lightweight, native-integrated Windows dock, modular insight bar, and live
-              token settings workspace built from the ground up in Rust and Tauri 2.
+              Deryxen brings practical system maintenance tools together, helping you optimize
+              memory usage and clean unnecessary files from your drives.
             </motion.p>
 
             <motion.div

@@ -4,7 +4,7 @@ import { SITE_URL } from '../data/deryxen';
 
 const SHARE_TITLE = 'Deryxen — Shape your desktop. Your way.';
 const SHARE_TEXT =
-  'Explore the interactive Deryxen desktop experience built for Windows 11 with Rust and Tauri 2.';
+  'Explore Deryxen — a Windows 11 system optimization and maintenance application featuring Memory Optimizer and Drive Cleaner.';
 
 const FALLBACK_SHARE_TARGETS = [
   {
@@ -132,14 +132,14 @@ export default function MobileExperienceView() {
         <span className="ff-exp-mob-badge" aria-hidden="true">
           <Monitor size={18} strokeWidth={1.8} />
         </span>
-        <span className="ff-eyebrow">Experience &amp; Customize</span>
+        <span className="ff-eyebrow">System Maintenance Experience</span>
         <h2 id="experience-heading" className="ff-exp-mob-title">
           The full experience is better on desktop.
         </h2>
         <p className="ff-exp-mob-lead">
-          Deryxen&apos;s Experience and Customize interfaces are designed for larger screens. Switch
-          your mobile browser to Desktop Site mode or open this page on your laptop or PC to explore
-          them as intended.
+          Deryxen&apos;s Memory Optimizer and Drive Cleaner workflow overview is designed for
+          larger screens. Switch your mobile browser to Desktop Site mode or open this page on your
+          laptop or PC to explore it as intended.
         </p>
       </div>
 

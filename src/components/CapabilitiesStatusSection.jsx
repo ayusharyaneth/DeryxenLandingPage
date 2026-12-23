@@ -1,226 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
-import { PRODUCT_AREAS } from '../data/deryxen';
+import { Check } from 'lucide-react';
+import { CORE_FEATURES } from '../data/deryxen';
 import { SectionReveal } from './MotionPrimitives';
 
-const CARD_META = {
-  dock: { layer: 'deryxen-platform · Win32', tag: '44px tiles · 4 edges' },
-  personalization: { layer: 'Config v2 · 9 Tabs', tag: 'Live CSS tokens' },
-  widgets: { layer: 'ModulesConfig · Lazy', tag: 'Zero idle polling' },
-  insights: { layer: 'stats.rs · Telemetry', tag: 'CPU · RAM · Net' },
-  shortcuts: { layer: 'Global Hotkey & Tray', tag: 'Ctrl+Space · Ctrl+F11' },
-  platform: { layer: 'Cargo v0.1.0 · MIT', tag: 'Win 11 x86-64 / ARM64' },
-};
-
-function statusBadgeClass(state) {
-  if (state === 'Available') return 'is-ready';
-  if (state === 'In Development' || state === 'Early Dev') return 'is-partial';
-  return 'is-planned-pill';
-}
-
 export default function CapabilitiesStatusSection() {
-  const trackRef = useRef(null);
-  const cardRefs = useRef([]);
-  const animRafRef = useRef(0);
-  const lockSyncRef = useRef(false);
-  const dragRef = useRef({
-    active: false,
-    moved: false,
-    startX: 0,
-    startScrollLeft: 0,
-  });
-
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const reduceMotion = useReducedMotion();
-
-  const totalCards = PRODUCT_AREAS.length;
-  const canPrev = activeIndex > 0;
-  const canNext = activeIndex < totalCards - 1;
-
-  const cancelScrollAnim = useCallback(() => {
-    if (animRafRef.current) {
-      window.cancelAnimationFrame(animRafRef.current);
-      animRafRef.current = 0;
-    }
-    lockSyncRef.current = false;
-    if (trackRef.current) {
-      trackRef.current.style.scrollSnapType = '';
-    }
-  }, []);
-
-  const syncFromScroll = useCallback(() => {
-    const track = trackRef.current;
-    if (!track || lockSyncRef.current) return;
-
-    const cards = cardRefs.current.filter(Boolean);
-    if (cards.length === 0) return;
-
-    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-    const left = track.scrollLeft;
-
-    if (maxScroll > 4 && left >= maxScroll - 4) {
-      setActiveIndex((prev) => (prev >= cards.length - 2 ? prev : cards.length - 1));
-      return;
-    }
-
-    let closest = 0;
-    let minDiff = Infinity;
-    for (let i = 0; i < cards.length; i++) {
-      const diff = Math.abs(cards[i].offsetLeft - left);
-      if (diff < minDiff) {
-        minDiff = diff;
-        closest = i;
-      }
-    }
-    setActiveIndex(closest);
-  }, []);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return undefined;
-
-    let scrollRaf = 0;
-    const onScroll = () => {
-      if (!scrollRaf) {
-        scrollRaf = window.requestAnimationFrame(() => {
-          scrollRaf = 0;
-          syncFromScroll();
-        });
-      }
-    };
-
-    track.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      cancelScrollAnim();
-      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
-      track.removeEventListener('scroll', onScroll);
-    };
-  }, [cancelScrollAnim, syncFromScroll]);
-
-  const scrollToIndex = useCallback(
-    (nextIndex) => {
-      const track = trackRef.current;
-      const cards = cardRefs.current;
-      if (!track || !cards[nextIndex]) return;
-
-      const clamped = Math.max(0, Math.min(totalCards - 1, nextIndex));
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      const targetLeft = Math.min(cards[clamped].offsetLeft, maxScroll);
-
-      cancelScrollAnim();
-      setActiveIndex(clamped);
-
-      if (reduceMotion) {
-        lockSyncRef.current = true;
-        track.scrollLeft = targetLeft;
-        window.requestAnimationFrame(() => {
-          lockSyncRef.current = false;
-        });
-        return;
-      }
-
-      const startLeft = track.scrollLeft;
-      const delta = targetLeft - startLeft;
-      if (Math.abs(delta) < 1) {
-        return;
-      }
-
-      lockSyncRef.current = true;
-      track.style.scrollSnapType = 'none';
-      const duration = 380;
-      const startTime = performance.now();
-
-      const step = (now) => {
-        const t = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        track.scrollLeft = startLeft + delta * eased;
-
-        if (t < 1) {
-          animRafRef.current = window.requestAnimationFrame(step);
-        } else {
-          animRafRef.current = 0;
-          track.scrollLeft = targetLeft;
-          track.style.scrollSnapType = '';
-          window.requestAnimationFrame(() => {
-            lockSyncRef.current = false;
-          });
-        }
-      };
-
-      animRafRef.current = window.requestAnimationFrame(step);
-    },
-    [cancelScrollAnim, reduceMotion, totalCards],
-  );
-
-  const handleStep = (dir) => {
-    scrollToIndex(activeIndex + dir);
-  };
-
-  // Mouse drag-to-slide for desktop pointers (touches rely on native swipe)
-  const handlePointerDown = (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    if (e.target.closest('button, a')) return;
-    const track = trackRef.current;
-    if (!track) return;
-
-    cancelScrollAnim();
-    dragRef.current = {
-      active: true,
-      moved: false,
-      startX: e.clientX,
-      startScrollLeft: track.scrollLeft,
-    };
-  };
-
-  const handlePointerMove = (e) => {
-    const drag = dragRef.current;
-    const track = trackRef.current;
-    if (!drag.active || !track) return;
-
-    const dx = e.clientX - drag.startX;
-    if (!drag.moved && Math.abs(dx) > 5) {
-      drag.moved = true;
-      setIsDragging(true);
-      track.style.scrollSnapType = 'none';
-      track.setPointerCapture?.(e.pointerId);
-    }
-
-    if (drag.moved) {
-      track.scrollLeft = drag.startScrollLeft - dx;
-    }
-  };
-
-  const endPointerDrag = (e) => {
-    const drag = dragRef.current;
-    const track = trackRef.current;
-    if (!drag.active) return;
-
-    const wasMoved = drag.moved;
-    drag.active = false;
-    drag.moved = false;
-    setIsDragging(false);
-
-    if (track) {
-      track.style.scrollSnapType = '';
-      if (wasMoved && track.hasPointerCapture?.(e.pointerId)) {
-        track.releasePointerCapture(e.pointerId);
-      }
-      syncFromScroll();
-    }
-  };
-
-  const handleTrackKeyDown = (e) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      if (canNext) handleStep(1);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      if (canPrev) handleStep(-1);
-    }
-  };
-
   return (
     <section id="capabilities" className="ff-framed-band" aria-labelledby="cap-status-heading">
       <div className="container">
@@ -231,143 +13,53 @@ export default function CapabilitiesStatusSection() {
           <div className="ff-section-pad ff-cap-pad">
             <SectionReveal className="ff-cap-head-band">
               <div>
-                <span className="ff-eyebrow">Capabilities &amp; Release Status</span>
+                <span className="ff-eyebrow">Available Capabilities</span>
                 <h2 id="cap-status-heading" className="ff-section-title">
-                  What Deryxen brings to Windows 11
+                  Two focused tools for Windows 11
                 </h2>
               </div>
 
               <div className="ff-cap-head-right">
                 <p className="ff-section-lead">
-                  Core launching and token personalization are active in the v0.1.0 workspace,
-                  while modular desktop widgets, telemetry popouts, and automation remain underway.
+                  Deryxen currently focuses exclusively on Memory Optimizer and Drive Cleaner—giving
+                  you practical system maintenance without unnecessary extras.
                 </p>
-                <div className="ff-cap-legend" aria-label="Capability status legend">
-                  <span className="ff-status-tag is-ready">Available</span>
-                  <span className="ff-status-tag is-partial">In Development</span>
-                  <span className="ff-status-tag is-planned-pill">Planned</span>
-                </div>
               </div>
             </SectionReveal>
 
-            <div
-              className="ff-cap-carousel"
-              role="region"
-              aria-roledescription="carousel"
-              aria-label="Deryxen capabilities and implementation status"
-            >
-              <div
-                ref={trackRef}
-                className={`ff-cap-track ${isDragging ? 'is-dragging' : ''}`}
-                tabIndex={0}
-                onKeyDown={handleTrackKeyDown}
-                onTouchStart={cancelScrollAnim}
-                onWheel={cancelScrollAnim}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={endPointerDrag}
-                onPointerCancel={endPointerDrag}
-              >
-                {PRODUCT_AREAS.map((area, idx) => {
-                  const Icon = area.icon;
-                  const meta = CARD_META[area.id];
-                  const isActive = idx === activeIndex;
+            <div className="ff-cap-duo-grid">
+              {CORE_FEATURES.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <article key={feature.id} className="ff-cap-duo-card">
+                    <div className="ff-cap-card-top">
+                      <span className="ff-cap-card-index">{feature.index}</span>
+                      <span className="ff-status-tag is-ready">{feature.status}</span>
+                    </div>
 
-                  return (
-                    <article
-                      key={area.id}
-                      ref={(el) => {
-                        cardRefs.current[idx] = el;
-                      }}
-                      className={`ff-cap-card ${isActive ? 'is-active' : ''}`}
-                      onClick={() => {
-                        if (!dragRef.current.moved) scrollToIndex(idx);
-                      }}
-                    >
-                      <div className="ff-cap-card-top">
-                        <span className="ff-cap-card-index">{area.index}</span>
-                        <span className={`ff-status-tag ${statusBadgeClass(area.status)}`}>
-                          {area.status}
-                        </span>
+                    <div className="ff-cap-duo-head">
+                      <span className="ff-cap-duo-icon" aria-hidden="true">
+                        <Icon size={18} strokeWidth={1.75} />
+                      </span>
+                      <div>
+                        <h3 className="ff-cap-duo-title">{feature.title}</h3>
+                        <span className="ff-cap-duo-sub">{feature.subtitle}</span>
                       </div>
+                    </div>
 
-                      <div className="ff-cap-card-title-row">
-                        <span className="ff-cap-icon" aria-hidden="true">
-                          <Icon size={16} strokeWidth={1.75} />
-                        </span>
-                        <h3 className="ff-cap-card-title">{area.title}</h3>
-                      </div>
+                    <p className="ff-cap-duo-summary">{feature.summary}</p>
 
-                      {meta && (
-                        <div className="ff-cap-card-meta">
-                          <code>{meta.layer}</code>
-                          <span>{meta.tag}</span>
-                        </div>
-                      )}
-
-                      <p className="ff-cap-card-summary">{area.summary}</p>
-
-                      <ul className="ff-cap-spec-list">
-                        {area.items.map((item) => (
-                          <li key={item.label} className="ff-cap-spec-row">
-                            <span className="ff-cap-spec-name">{item.label}</span>
-                            <span className={`ff-status-tag ${statusBadgeClass(item.state)}`}>
-                              {item.state}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  );
-                })}
-              </div>
-
-              <div className="ff-cap-controls">
-                <div className="ff-cap-dots" role="tablist" aria-label="Capability card pagination">
-                  {PRODUCT_AREAS.map((area, idx) => {
-                    const isCurrent = idx === activeIndex;
-                    return (
-                      <button
-                        key={area.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isCurrent}
-                        aria-label={`Slide ${idx + 1} of ${totalCards}: ${area.title}`}
-                        className={`ff-cap-dot-btn ${isCurrent ? 'is-active' : ''}`}
-                        onClick={() => scrollToIndex(idx)}
-                      >
-                        <span className="ff-cap-dot-pill" aria-hidden="true" />
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="ff-cap-nav-right">
-                  <span className="ff-cap-counter" aria-live="polite">
-                    0{activeIndex + 1} / 0{totalCards}
-                  </span>
-                  <div className="ff-cap-arrows">
-                    <button
-                      type="button"
-                      className="ff-cap-arrow-btn"
-                      aria-label="Previous capability card"
-                      disabled={!canPrev}
-                      onClick={() => handleStep(-1)}
-                    >
-                      <ChevronLeft size={16} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      className="ff-cap-arrow-btn"
-                      aria-label="Next capability card"
-                      disabled={!canNext}
-                      onClick={() => handleStep(1)}
-                    >
-                      <ChevronRight size={16} aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </div>
+                    <ul className="ff-cap-duo-list">
+                      {feature.highlights.map((item) => (
+                        <li key={item}>
+                          <Check size={14} strokeWidth={2.2} aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>
