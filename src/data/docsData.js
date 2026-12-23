@@ -5,16 +5,19 @@ export const DOCS_CATEGORIES = [
     id: 'getting-started',
     label: 'Getting Started',
     description: 'Overview, Windows 11 requirements, and official release installation.',
+    articleIds: ['introduction', 'getting-started', 'installation-and-updates'],
   },
   {
     id: 'core-features',
     label: 'Core Features',
     description: 'Memory Optimizer and Drive Cleaner guides for Windows 11 maintenance.',
+    articleIds: ['memory-optimizer', 'drive-cleaner'],
   },
   {
     id: 'configuration-reference',
     label: 'Reference & Support',
     description: 'Troubleshooting, platform details, release status, and frequently asked questions.',
+    articleIds: ['troubleshooting', 'technical-reference', 'development-status-and-faq'],
   },
 ];
 
