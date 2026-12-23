@@ -6790,6 +6790,251 @@ svg {
   }
 }
 
+/* ==========================================================================
+   Updated Product Direction: Memory Optimizer & Drive Cleaner
+   ========================================================================== */
+
+.ff-hero-tagline {
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #203247;
+  opacity: 0.86;
+}
+
+.theme-dark .ff-hero-tagline {
+  color: #a9c4f5;
+}
+
+/* Balanced 2-Column Capabilities Showcase */
+.ff-cap-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 20px);
+  align-items: stretch;
+}
+
+.ff-cap-duo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.8vw, 28px);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.ff-cap-duo-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.ff-cap-duo-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ff-cap-duo-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.theme-dark .ff-cap-duo-icon {
+  color: #9ec0ff;
+}
+
+.ff-cap-duo-title {
+  font-size: 1.16rem;
+  font-weight: 590;
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+.ff-cap-duo-sub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.ff-cap-duo-summary {
+  color: var(--text-2);
+  font-size: 0.92rem;
+  line-height: 1.62;
+  max-width: 52ch;
+}
+
+.ff-cap-duo-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.ff-cap-duo-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.ff-cap-duo-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ff-cap-duo-list svg {
+  flex: none;
+  color: var(--ready-ink);
+}
+
+/* Experience Workflow Panel (Memory Optimizer & Drive Cleaner) */
+.ff-exp-flow-pane {
+  display: flex;
+  align-items: stretch;
+  padding: clamp(18px, 2.5vw, 26px);
+  border-right: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.ff-exp-flow-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  padding: clamp(18px, 2.5vw, 24px);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.ff-exp-flow-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ff-exp-flow-head > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ff-exp-flow-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.ff-exp-flow-name {
+  margin-top: 2px;
+  font-size: 1rem;
+  font-weight: 590;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.ff-exp-flow-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.ff-exp-flow-step {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 13px 0;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.ff-exp-flow-step:first-child {
+  padding-top: 2px;
+}
+
+.ff-exp-flow-step:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.ff-exp-flow-step-num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.theme-dark .ff-exp-flow-step-num {
+  color: #9ec0ff;
+}
+
+.ff-exp-flow-step strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 580;
+  color: var(--ink);
+}
+
+.ff-exp-flow-step p {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  line-height: 1.54;
+  color: var(--text-2);
+}
+
+@media (max-width: 1024px) {
+  .ff-exp-flow-pane {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 767px) {
+  .ff-cap-duo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ff-exp-flow-pane {
+    padding: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
