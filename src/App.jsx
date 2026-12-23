@@ -71,7 +71,7 @@ export default function App() {
       applyRouteMetadata({
         title: 'About Deryxen — Shape your desktop. Your way.',
         description:
-          'Learn how Deryxen unifies a Rust + Tauri 2 application dock, inline widgets, system insights, and live appearance customization for Windows 11.',
+          'Learn how Deryxen focuses on practical Windows 11 system optimization and maintenance with Memory Optimizer and Drive Cleaner.',
         canonicalPath: '/about',
       });
       return;
@@ -85,7 +85,7 @@ export default function App() {
           : 'Deryxen Documentation — Shape your desktop. Your way.',
         description:
           article?.description ||
-          'Guides, Windows 11 system requirements, Config v2 schema, and troubleshooting for Deryxen.',
+          'Guides, Windows 11 system requirements, Memory Optimizer and Drive Cleaner documentation, and troubleshooting for Deryxen.',
         canonicalPath: route.path,
       });
       return;
