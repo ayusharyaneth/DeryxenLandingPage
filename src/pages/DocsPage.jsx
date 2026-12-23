@@ -1,21 +1,20 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
-  Activity,
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
   ChevronDown,
   Compass,
-  Dock,
+  Cpu,
   Download,
+  HardDrive,
   Home,
   Info,
   Layers,
   List,
   Menu,
-  PanelsTopLeft,
   Rocket,
   Search,
   Terminal,
@@ -49,42 +48,42 @@ const LANDING_ENTRY_CARDS = [
     id: 'getting-started',
     title: 'Getting Started',
     summary:
-      'Windows 11 x86-64 & ARM64 requirements, initial defaults, and navigating the dual-window shell.',
+      'Windows 11 x86-64 & ARM64 requirements and overview of Deryxen’s two focused maintenance tools.',
     icon: Compass,
   },
   {
     id: 'installation-and-updates',
     title: 'Installation & Updates',
     summary:
-      'Pre-built GitHub Releases distribution policy, upcoming setup steps, and clean removal.',
+      'Official pre-built GitHub Releases distribution policy, upcoming setup steps, and clean removal.',
     icon: Download,
   },
   {
-    id: 'application-dock',
-    title: 'Application Dock',
+    id: 'memory-optimizer',
+    title: 'Memory Optimizer',
     summary:
-      'Pinned apps, folders, edge anchoring, Windows AppBar spacing, and open-window tracking.',
-    icon: Dock,
+      'Monitor Windows 11 memory usage and trigger on-demand memory optimization from a focused view.',
+    icon: Cpu,
   },
   {
-    id: 'desktop-widgets',
-    title: 'Desktop Widgets',
+    id: 'drive-cleaner',
+    title: 'Drive Cleaner',
     summary:
-      'Lazy-activated Clock modules (analog & digital) and planned Recycler, Email, and Weather surfaces.',
-    icon: PanelsTopLeft,
+      'Scan drives to identify unnecessary files and run controlled storage cleanup operations.',
+    icon: HardDrive,
   },
   {
-    id: 'system-insights',
-    title: 'System Insights',
+    id: 'troubleshooting',
+    title: 'Troubleshooting',
     summary:
-      'Real-time CPU, memory, and per-adapter network meters supplied by deryxen-platform.',
-    icon: Activity,
+      'Answers on release availability, Windows 11 compatibility, and reporting issues on GitHub.',
+    icon: Info,
   },
   {
     id: 'technical-reference',
-    title: 'Technical Reference',
+    title: 'Platform Reference',
     summary:
-      'Cargo crate layout, Config v2 local JSON defaults, validation rules, and Tauri IPC boundaries.',
+      'Verified platform targets, architecture support, MIT License details, and repository links.',
     icon: Terminal,
   },
 ];
@@ -719,7 +718,7 @@ export default function DocsPage({
                       <div className="doc-search-empty">
                         <strong>No matching articles for “{searchQuery}”</strong>
                         <p>
-                          Try searching for dock, modules, telemetry, config, shortcuts, or Windows
+                          Try searching for memory, optimizer, drive, cleaner, install, or Windows
                           11.
                         </p>
                       </div>
