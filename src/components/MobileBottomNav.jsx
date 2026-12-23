@@ -1175,7 +1175,7 @@ export default function MobileBottomNav({
                   <div className="mobile-docs-search-empty">
                     <strong>No matching articles for “{searchQuery}”</strong>
                     <p>
-                      Try searching for dock, widgets, telemetry, config, shortcuts, or Windows 11.
+                      Try searching for memory, optimizer, drive, cleaner, install, or Windows 11.
                     </p>
                   </div>
                 )}
