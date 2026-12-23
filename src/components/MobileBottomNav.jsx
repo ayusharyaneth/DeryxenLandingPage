@@ -21,12 +21,12 @@ import { highlightMatches, searchDocs } from '../utils/docsSearch';
 import { setBodyScrollLock } from '../utils/scrollLock';
 
 const QUICK_SEARCH_SHORTCUTS = [
-  { id: 'getting-started', title: 'Getting Started', subtitle: 'Windows 11 requirements & first launch' },
-  { id: 'application-dock', title: 'Application Dock', subtitle: 'Pinned launchers, shell folders & AppBar' },
-  { id: 'desktop-widgets', title: 'Desktop Widgets', subtitle: 'Lazy Clock modules & planned surfaces' },
-  { id: 'system-insights', title: 'System Insights', subtitle: 'CPU, memory & network meters' },
-  { id: 'settings-and-preferences', title: 'Settings & Preferences', subtitle: '9-tab live configuration workspace' },
-  { id: 'technical-reference', title: 'Technical Reference', subtitle: 'Cargo workspace & Config v2 schema' },
+  { id: 'getting-started', title: 'Getting Started', subtitle: 'Windows 11 requirements & overview' },
+  { id: 'installation-and-updates', title: 'Installation & Updates', subtitle: 'Official GitHub Releases distribution' },
+  { id: 'memory-optimizer', title: 'Memory Optimizer', subtitle: 'Memory monitoring & optimization' },
+  { id: 'drive-cleaner', title: 'Drive Cleaner', subtitle: 'Drive scanning & file cleanup' },
+  { id: 'troubleshooting', title: 'Troubleshooting', subtitle: 'Compatibility & release availability' },
+  { id: 'technical-reference', title: 'Platform Reference', subtitle: 'Windows 11 targets & MIT License' },
 ];
 
 const MOBILE_NAV_ITEMS = [
