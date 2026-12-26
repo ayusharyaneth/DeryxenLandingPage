@@ -36,7 +36,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.36, ease: AUTH_EASE }}
             >
-              Shape your desktop. Your way.
+              Crafted for Seamless Efficiency.
             </motion.p>
 
             <h1 className="ff-hero-title">

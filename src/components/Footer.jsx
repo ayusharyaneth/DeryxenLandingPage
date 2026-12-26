@@ -18,7 +18,7 @@ export default function Footer({ onNavigate }) {
             <div className="ff-footer-brand">
               <Brand onNavigate={onNavigate} />
               <span className="ff-footer-divider" aria-hidden="true" />
-              <p className="ff-footer-tagline">Shape your desktop. Your way.</p>
+              <p className="ff-footer-tagline">Crafted for Seamless Efficiency.</p>
             </div>
 
             <nav className="ff-footer-links" aria-label="Footer navigation">

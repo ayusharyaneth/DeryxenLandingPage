@@ -129,7 +129,7 @@ export default function AboutPage({ onNavigate }) {
                 Routine maintenance shouldn’t feel noisy or complicated.
               </h2>
               <blockquote className="ab-tagline-quote">
-                “Shape your desktop. Your way.”
+                “Crafted for Seamless Efficiency.”
               </blockquote>
             </div>
 

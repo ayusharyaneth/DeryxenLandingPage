@@ -40,7 +40,7 @@ export const DOCS_ARTICLES = [
         id: 'what-is-deryxen',
         heading: 'What is Deryxen?',
         paragraphs: [
-          '**Deryxen** is a focused Windows 11 utility designed to help you keep your system tidy and responsive without bloated maintenance suites or distracting clutter. *Shape your desktop. Your way.*',
+          '**Deryxen** is a focused Windows 11 utility designed to help you keep your system tidy and responsive without bloated maintenance suites or distracting clutter. *Crafted for Seamless Efficiency.*',
           'The current product direction centers strictly on two practical capabilities: **Memory Optimizer** for monitoring and optimizing memory usage, and **Drive Cleaner** for scanning drives and cleaning unnecessary files.',
         ],
         callout: {

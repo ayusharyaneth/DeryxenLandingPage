@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Laptop, Mail, Monitor, Share2 } from 'lucide-react';
 import { SITE_URL } from '../data/deryxen';
 
-const SHARE_TITLE = 'Deryxen — Shape your desktop. Your way.';
+const SHARE_TITLE = 'Deryxen — Crafted for Seamless Efficiency.';
 const SHARE_TEXT =
   'Explore Deryxen — a Windows 11 system optimization and maintenance application featuring Memory Optimizer and Drive Cleaner.';
 

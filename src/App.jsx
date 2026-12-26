@@ -69,7 +69,7 @@ export default function App() {
   useEffect(() => {
     if (route.view === 'about') {
       applyRouteMetadata({
-        title: 'About Deryxen — Shape your desktop. Your way.',
+        title: 'About Deryxen — Crafted for Seamless Efficiency.',
         description:
           'Learn how Deryxen focuses on practical Windows 11 system optimization and maintenance with Memory Optimizer and Drive Cleaner.',
         canonicalPath: '/about',
@@ -82,7 +82,7 @@ export default function App() {
       applyRouteMetadata({
         title: article
           ? `${article.title} — Deryxen Docs`
-          : 'Deryxen Documentation — Shape your desktop. Your way.',
+          : 'Deryxen Documentation — Crafted for Seamless Efficiency.',
         description:
           article?.description ||
           'Guides, Windows 11 system requirements, Memory Optimizer and Drive Cleaner documentation, and troubleshooting for Deryxen.',
@@ -102,9 +102,9 @@ export default function App() {
     }
 
     applyRouteMetadata({
-      title: 'Deryxen — Shape your desktop. Your way.',
+      title: 'Deryxen — Crafted for Seamless Efficiency.',
       description:
-        'Deryxen — Shape your desktop. Your way. A Windows 11 system optimization and maintenance application featuring Memory Optimizer and Drive Cleaner.',
+        'Deryxen — Crafted for Seamless Efficiency. A Windows 11 system optimization and maintenance application featuring Memory Optimizer and Drive Cleaner.',
       canonicalPath: '/',
     });
   }, [route]);
